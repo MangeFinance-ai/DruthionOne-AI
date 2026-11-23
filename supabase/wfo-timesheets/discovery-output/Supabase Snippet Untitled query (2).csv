@@ -1,0 +1,6 @@
+interface_id,interface_code,interface_name,interface_type,route,component_key,is_navigable,display_order,module_code
+115,WFO_ATS_OPENING,Job Openings,PAGE,/wfo/talent/openings,wfo.coming-soon,true,10,WFO_TALENT
+113,WFO_ATS_CANDIDATE,Candidates,PAGE,/wfo/talent/candidates,wfo.coming-soon,true,20,WFO_TALENT
+111,WFO_ATS_PIPELINE,Pipeline,PAGE,/wfo/talent/pipeline,wfo.coming-soon,true,30,WFO_TALENT
+112,WFO_ATS_INTERVIEW,Interviews,PAGE,/wfo/talent/interviews,wfo.coming-soon,true,40,WFO_TALENT
+114,WFO_ATS_OFFER,Offers,PAGE,/wfo/talent/offers,wfo.coming-soon,true,50,WFO_TALENT

@@ -1,0 +1,3 @@
+-- READ-ONLY SNAPSHOT for file 66. Run BEFORE applying. Both columns must be null (the functions do not exist yet); the counts show what the screens will have to show.
+select to_regprocedure('wfo.fn_leave_admin_balances(integer,uuid,uuid,text)') as must_be_null_1, to_regprocedure('wfo.fn_leave_admin_adjustments(integer,uuid,uuid,uuid,integer,integer)') as must_be_null_2;
+select (select count(*) from wfo.wfo_employee where employment_status in ('active', 'on_leave', 'on_notice')) as active_employees, (select count(*) from wfo.wfo_leave_type where is_active) as active_leave_types, (select count(*) from wfo.wfo_leave_ledger) as ledger_rows;

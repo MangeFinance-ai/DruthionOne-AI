@@ -1,0 +1,2 @@
+function_name,function_owner,security_definer,function_settings
+wfo.fn_wfo_operations_stamp_audit(),postgres,true,"[""search_path=wfo, pg_temp""]"

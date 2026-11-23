@@ -1,0 +1,4759 @@
+[
+  {
+    "id": "authentication/sign-in",
+    "group": "authentication",
+    "group_title": "Authentication",
+    "name": "sign_in",
+    "title": "Sign in and get a token",
+    "summary": "Exchange an email and password for an access token. Send that token with every other request.",
+    "method": "POST",
+    "path": "/auth/v1/token",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/authentication/sign-in",
+    "requires": null,
+    "calls": "Supabase Auth POST /auth/v1/token",
+    "needs_access_token": false,
+    "profile_header": null,
+    "profile": null,
+    "success_status": 200,
+    "success_note": "Success. Keep access_token and refresh_token. expires_in is the token lifetime in seconds.",
+    "example": {
+      "query": {
+        "grant_type": "password"
+      },
+      "body": {
+        "email": "<email>",
+        "password": "<password>"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in"
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Invalid login credentials"
+      }
+    ],
+    "sample": {
+      "access_token": "<your access token>",
+      "token_type": "bearer",
+      "expires_in": 3600,
+      "refresh_token": "<your refresh token>",
+      "user": {
+        "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "email": "jordan.lee@example.com"
+      }
+    }
+  },
+  {
+    "id": "authentication/refresh-token",
+    "group": "authentication",
+    "group_title": "Authentication",
+    "name": "refresh_token",
+    "title": "Refresh your token",
+    "summary": "Get a new access token without signing in again.",
+    "method": "POST",
+    "path": "/auth/v1/token",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/authentication/refresh-token",
+    "requires": null,
+    "calls": "Supabase Auth POST /auth/v1/token",
+    "needs_access_token": false,
+    "profile_header": null,
+    "profile": null,
+    "success_status": 200,
+    "success_note": "Success. Each refresh returns a new refresh token. Use the newest one next time.",
+    "example": {
+      "query": {
+        "grant_type": "refresh_token"
+      },
+      "body": {
+        "refresh_token": "<refreshToken>"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in"
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Invalid Refresh Token"
+      }
+    ],
+    "sample": {
+      "access_token": "<your new access token>",
+      "token_type": "bearer",
+      "expires_in": 3600,
+      "refresh_token": "<your new refresh token>"
+    }
+  },
+  {
+    "id": "authentication/current-account",
+    "group": "authentication",
+    "group_title": "Authentication",
+    "name": "current_account",
+    "title": "Get the signed-in account",
+    "summary": "Confirm which account a token belongs to.",
+    "method": "GET",
+    "path": "/auth/v1/user",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/authentication/current-account",
+    "requires": null,
+    "calls": "Supabase Auth GET /auth/v1/user",
+    "needs_access_token": true,
+    "profile_header": null,
+    "profile": null,
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": null
+    },
+    "error_responses": [
+      {
+        "status": 401,
+        "text": "Not signed in"
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 401,
+        "text": "Invalid or expired token"
+      }
+    ],
+    "sample": {
+      "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "email": "jordan.lee@example.com",
+      "app_metadata": {
+        "must_change_password": false
+      }
+    }
+  },
+  {
+    "id": "authentication/sign-out",
+    "group": "authentication",
+    "group_title": "Authentication",
+    "name": "sign_out",
+    "title": "Sign out",
+    "summary": "End the session that this token belongs to.",
+    "method": "POST",
+    "path": "/auth/v1/logout",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/authentication/sign-out",
+    "requires": null,
+    "calls": "Supabase Auth POST /auth/v1/logout",
+    "needs_access_token": true,
+    "profile_header": null,
+    "profile": null,
+    "success_status": 204,
+    "success_note": "Success, no content. No response body.",
+    "example": {
+      "query": {},
+      "body": null
+    },
+    "error_responses": [
+      {
+        "status": 401,
+        "text": "Not signed in"
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 401,
+        "text": "Invalid or expired token"
+      }
+    ]
+  },
+  {
+    "id": "authentication/replace-temporary-password",
+    "group": "authentication",
+    "group_title": "Authentication",
+    "name": "replace_temporary_password",
+    "title": "Replace a temporary password",
+    "summary": "A new account must replace its temporary password before any other call will work.",
+    "method": "POST",
+    "path": "/functions/v1/change-own-password",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/authentication/replace-temporary-password",
+    "requires": null,
+    "calls": "Edge Function change-own-password",
+    "needs_access_token": true,
+    "profile_header": null,
+    "profile": null,
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "password": "<newPassword>"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in"
+      },
+      {
+        "status": 409,
+        "text": "Conflict"
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Use at least 6 characters including a letter and a number."
+      },
+      {
+        "status": 401,
+        "text": "Your session is not valid. Sign in again."
+      },
+      {
+        "status": 409,
+        "text": "No password change is required for this account."
+      }
+    ],
+    "sample": {
+      "success": true
+    }
+  },
+  {
+    "id": "session/current-access",
+    "group": "session",
+    "group_title": "Session and context",
+    "name": "current_access",
+    "title": "Get my identity and access",
+    "summary": "See who you are, your organizations, your active organization and the applications you can open.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_current_identity_and_access",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/session/current-access",
+    "requires": null,
+    "calls": "admin.fn_current_identity_and_access",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_organization_id": null
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 403,
+        "text": "You must change your temporary password first"
+      },
+      {
+        "status": 403,
+        "text": "Not authenticated"
+      },
+      {
+        "status": 403,
+        "text": "This account is not active"
+      },
+      {
+        "status": 403,
+        "text": "Organization is not one of the caller's accessible organizations"
+      }
+    ],
+    "sample": {
+      "principal": {
+        "auth_user_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "login_email": "jordan.lee@example.com",
+        "is_system_administrator": false
+      },
+      "has_access": true,
+      "access_blockers": [],
+      "organizations": [
+        {
+          "organization_id": 1042,
+          "organization_name": "Acme Operations"
+        }
+      ],
+      "active_context": {
+        "organization_id": 1042,
+        "application_id": 2
+      },
+      "applications": []
+    }
+  },
+  {
+    "id": "session/switch-organization",
+    "group": "session",
+    "group_title": "Session and context",
+    "name": "switch_organization",
+    "title": "Switch active organization",
+    "summary": "Choose the organization your next calls apply to. Most calls act on your active organization.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_switch_organization",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/session/switch-organization",
+    "requires": null,
+    "calls": "admin.fn_switch_organization",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 204,
+    "success_note": "Success, no content. No response body.",
+    "example": {
+      "query": {},
+      "body": {
+        "p_organization_id": 1042
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Authentication is required."
+      },
+      {
+        "status": 400,
+        "text": "An organization is required."
+      },
+      {
+        "status": 400,
+        "text": "Organization {value} is unknown."
+      },
+      {
+        "status": 400,
+        "text": "No active access was found for the current session."
+      },
+      {
+        "status": 400,
+        "text": "Your organization is inactive. Contact your organization administrator or platform support."
+      },
+      {
+        "status": 400,
+        "text": "You are not a member of this organization."
+      },
+      {
+        "status": 403,
+        "text": "You must change your temporary password before using this service."
+      }
+    ]
+  },
+  {
+    "id": "session/switch-application",
+    "group": "session",
+    "group_title": "Session and context",
+    "name": "switch_application",
+    "title": "Switch active application",
+    "summary": "Choose the application your next calls apply to.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_switch_application",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/session/switch-application",
+    "requires": null,
+    "calls": "admin.fn_switch_application",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 204,
+    "success_note": "Success, no content. No response body.",
+    "example": {
+      "query": {},
+      "body": {
+        "p_application_id": 2
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Authentication is required."
+      },
+      {
+        "status": 400,
+        "text": "An application is required."
+      },
+      {
+        "status": 400,
+        "text": "No active access was found for the current session."
+      },
+      {
+        "status": 400,
+        "text": "No active organization. Switch organization before selecting an application."
+      },
+      {
+        "status": 400,
+        "text": "Your organization is inactive. Contact your organization administrator or platform support."
+      },
+      {
+        "status": 400,
+        "text": "Application {value} is not available to the active organization."
+      },
+      {
+        "status": 400,
+        "text": "Platform administrators use an application explicitly granted to them, or provisioned to the active organization."
+      },
+      {
+        "status": 400,
+        "text": "You are not authorized to use this application in the active organization."
+      },
+      {
+        "status": 403,
+        "text": "You must change your temporary password before using this service."
+      }
+    ]
+  },
+  {
+    "id": "organizations/list-organizations",
+    "group": "organizations",
+    "group_title": "Organizations",
+    "name": "list_organizations",
+    "title": "List my organizations",
+    "summary": "List every organization you are allowed to see, with its parent organization and level.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_authorized_organizations",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/organizations/list-organizations",
+    "requires": "Organizations: Read",
+    "calls": "admin.fn_authorized_organizations",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {}
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": [
+      {
+        "organization_id": 1001,
+        "parent_organization_id": null,
+        "organization_code": "ACME",
+        "organization_name": "Acme Group",
+        "status": true,
+        "depth": 0
+      },
+      {
+        "organization_id": 1042,
+        "parent_organization_id": 1001,
+        "organization_code": "ACME-01",
+        "organization_name": "Acme Operations",
+        "status": true,
+        "depth": 1
+      }
+    ]
+  },
+  {
+    "id": "organizations/get-organization",
+    "group": "organizations",
+    "group_title": "Organizations",
+    "name": "get_organization",
+    "title": "Get one organization",
+    "summary": "Read a single organization by its ID.",
+    "method": "GET",
+    "path": "/rest/v1/organization",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/organizations/get-organization",
+    "requires": "Organizations: Read",
+    "calls": "admin.organization (select)",
+    "needs_access_token": true,
+    "profile_header": "Accept-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {
+        "organization_id": "eq.1042",
+        "select": "organization_id,organization_code,organization_name,status,parent_organization_id"
+      },
+      "body": null
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the address and the profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": [
+      {
+        "organization_id": 1042,
+        "organization_code": "ACME-01",
+        "organization_name": "Acme Operations",
+        "status": true,
+        "parent_organization_id": 1001
+      }
+    ]
+  },
+  {
+    "id": "organizations/create-organization",
+    "group": "organizations",
+    "group_title": "Organizations",
+    "name": "create_organization",
+    "title": "Create an organization with its administrator",
+    "summary": "The complete setup in one call: creates the organization, its first administrator and its applications. If it fails, nothing is saved, and it is safe to send again.",
+    "method": "POST",
+    "path": "/functions/v1/onboard-organization",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/organizations/create-organization",
+    "requires": "Organizations: Create",
+    "calls": "Edge Function onboard-organization",
+    "needs_access_token": true,
+    "profile_header": null,
+    "profile": null,
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "parentOrganizationId": 1001,
+        "organizationCode": "ACME-01",
+        "organizationName": "Acme Operations",
+        "organizationType": "OPERATING_ENTITY",
+        "countryId": 101,
+        "stateId": 36,
+        "cityId": 4460,
+        "timeZone": "Asia/Kolkata",
+        "currencyCode": "INR",
+        "currencySymbol": "₹",
+        "applicationIds": [
+          1,
+          2
+        ],
+        "adminEmail": "admin@example.com",
+        "adminDisplayName": "Jordan Lee",
+        "adminFirstName": "Jordan",
+        "adminLastName": "Lee",
+        "adminEmploymentType": "employee",
+        "adminEmploymentStatus": "active",
+        "adminHireDate": "2026-11-02",
+        "adminPassword": "<tempPassword>"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in"
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 409,
+        "text": "Conflict"
+      },
+      {
+        "status": 500,
+        "text": "Server error"
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "An organization code and name, and the administrator's first and last name, login email, display name and hire date, are required."
+      },
+      {
+        "status": 400,
+        "text": "Use at least 6 characters including a letter and a number."
+      },
+      {
+        "status": 401,
+        "text": "Your session is not valid. Sign in again."
+      },
+      {
+        "status": 403,
+        "text": "You must change your temporary password before using this service."
+      },
+      {
+        "status": 403,
+        "text": "You are not authorized to create an organization there."
+      },
+      {
+        "status": 409,
+        "text": "That email address cannot be used for a new administrator account."
+      },
+      {
+        "status": 500,
+        "text": "The organization could not be completed. Nothing was saved; check the details and try again."
+      }
+    ],
+    "sample": {
+      "success": true,
+      "organization_id": 1042,
+      "organization_code": "ACME-01",
+      "organization_name": "Acme Operations",
+      "parent_organization_id": 1001,
+      "employee_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "employee_number": "EMP-000001",
+      "org_admin_role_id": 7,
+      "applications": [
+        {
+          "application_id": 1,
+          "application_code": "ROOT",
+          "application_name": "Administration Hub",
+          "admin_role_granted": true
+        }
+      ],
+      "resumed": false
+    }
+  },
+  {
+    "id": "organizations/create-child-organization",
+    "group": "organizations",
+    "group_title": "Organizations",
+    "name": "create_child_organization",
+    "title": "Create a child organization",
+    "summary": "Add an organization under one you administer. This creates the organization only, with no administrator or applications.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_create_descendant_organization",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/organizations/create-child-organization",
+    "requires": "Organizations: Create",
+    "calls": "admin.fn_create_descendant_organization",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_parent_organization_id": 1001,
+        "p_organization_code": "ACME-01",
+        "p_organization_name": "Acme Operations",
+        "p_organization_type": "OPERATING_ENTITY",
+        "p_country_id": 101,
+        "p_state_id": 36,
+        "p_city_id": 4460,
+        "p_time_zone": "Asia/Kolkata",
+        "p_currency_code": "INR",
+        "p_currency_symbol": "₹"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Organization code is required."
+      },
+      {
+        "status": 400,
+        "text": "Organization name is required."
+      },
+      {
+        "status": 400,
+        "text": "Country, state, and city are required."
+      },
+      {
+        "status": 400,
+        "text": "Organization code {value} is already in use."
+      },
+      {
+        "status": 400,
+        "text": "No active account was found for the current session."
+      },
+      {
+        "status": 400,
+        "text": "Parent organization {value} does not exist or is not active."
+      },
+      {
+        "status": 400,
+        "text": "You are not authorized to administer organization {value}."
+      },
+      {
+        "status": 400,
+        "text": "You are not authorized to create organizations under organization {value}."
+      },
+      {
+        "status": 400,
+        "text": "Organization type {value} is not permitted. This platform currently allows only OPERATING_ENTITY."
+      }
+    ],
+    "sample": {
+      "organization_id": 1042,
+      "organization_code": "ACME-01",
+      "organization_name": "Acme Operations",
+      "organization_type": "OPERATING_ENTITY",
+      "parent_organization_id": 1001,
+      "tenant_root_organization_id": 1001,
+      "status": true,
+      "display_order": 3
+    }
+  },
+  {
+    "id": "organizations/create-and-entitle-organization",
+    "group": "organizations",
+    "group_title": "Organizations",
+    "name": "create_and_entitle_organization",
+    "title": "Create an organization and add applications",
+    "summary": "Create an organization and make applications available in one step.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_provision_organization",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/organizations/create-and-entitle-organization",
+    "requires": "Organizations: Create",
+    "calls": "admin.fn_provision_organization",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_parent_organization_id": 1001,
+        "p_organization_code": "ACME-01",
+        "p_organization_name": "Acme Operations",
+        "p_organization_type": "OPERATING_ENTITY",
+        "p_country_id": 101,
+        "p_state_id": 36,
+        "p_city_id": 4460,
+        "p_time_zone": "Asia/Kolkata",
+        "p_currency_code": "INR",
+        "p_currency_symbol": "₹",
+        "p_application_ids": [
+          1,
+          2
+        ]
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Parent organization {value} is unknown or inactive."
+      },
+      {
+        "status": 400,
+        "text": "You are not authorized to create an organization under that parent."
+      },
+      {
+        "status": 400,
+        "text": "The parent organization is not entitled to one or more of the requested applications."
+      },
+      {
+        "status": 400,
+        "text": "The global ORG_ADMIN template is missing or inactive."
+      }
+    ],
+    "sample": {
+      "organization_id": 1042,
+      "organization_code": "ACME-01",
+      "organization_name": "Acme Operations",
+      "organization_type": "OPERATING_ENTITY",
+      "parent_organization_id": 1001,
+      "tenant_root_organization_id": 1001,
+      "status": true,
+      "display_order": 3,
+      "applications_provisioned": 2,
+      "org_admin_role_id": 7
+    }
+  },
+  {
+    "id": "organizations/create-top-level-organization",
+    "group": "organizations",
+    "group_title": "Organizations",
+    "name": "create_top_level_organization",
+    "title": "Create a top-level organization",
+    "summary": "For platform administrators only: add a new top-level company.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_provider_create_organization",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/organizations/create-top-level-organization",
+    "requires": "Platform administrator",
+    "calls": "admin.fn_provider_create_organization",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_organization_code": "ACME-01",
+        "p_organization_name": "Acme Operations",
+        "p_organization_type": "OPERATING_ENTITY",
+        "p_country_id": 101,
+        "p_state_id": 36,
+        "p_city_id": 4460,
+        "p_time_zone": "Asia/Kolkata",
+        "p_currency_code": "INR",
+        "p_currency_symbol": "₹"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "No active account was found for the current session."
+      }
+    ],
+    "sample": {
+      "organization_id": 1042,
+      "organization_code": "ACME-01",
+      "organization_name": "Acme Operations",
+      "organization_type": "OPERATING_ENTITY",
+      "parent_organization_id": 1001,
+      "tenant_root_organization_id": 1001,
+      "status": true,
+      "display_order": 3
+    }
+  },
+  {
+    "id": "organizations/update-organization",
+    "group": "organizations",
+    "group_title": "Organizations",
+    "name": "update_organization",
+    "title": "Update an organization",
+    "summary": "Change an organization's name, location, time zone or currency. Send only the fields you are changing.",
+    "method": "PATCH",
+    "path": "/rest/v1/organization",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/organizations/update-organization",
+    "requires": "Organizations: Update",
+    "calls": "admin.organization (update)",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success. Returned because the request sends Prefer: return=representation.",
+    "example": {
+      "query": {
+        "organization_id": "eq.1042"
+      },
+      "body": {
+        "organization_name": "Acme Operations India",
+        "time_zone": "Asia/Kolkata",
+        "currency_code": "INR",
+        "currency_symbol": "₹"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the address and the profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": [
+      {
+        "organization_id": 1042,
+        "organization_name": "Acme Operations India",
+        "time_zone": "Asia/Kolkata",
+        "currency_code": "INR",
+        "currency_symbol": "₹"
+      }
+    ]
+  },
+  {
+    "id": "organizations/reorder-organization",
+    "group": "organizations",
+    "group_title": "Organizations",
+    "name": "reorder_organization",
+    "title": "Reorder an organization",
+    "summary": "Move an organization up or down among those that share its parent organization.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_move_organization_sibling",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/organizations/reorder-organization",
+    "requires": "Organizations: Update",
+    "calls": "admin.fn_move_organization_sibling",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_organization_id": 1042,
+        "p_direction": "up"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Direction must be 'up' or 'down'."
+      },
+      {
+        "status": 400,
+        "text": "Organization {value} was not found."
+      },
+      {
+        "status": 400,
+        "text": "You do not have permission to reorder organizations."
+      }
+    ],
+    "sample": {
+      "ok": true,
+      "organization_id": 1042,
+      "swapped_with_organization_id": 1043,
+      "direction": "up"
+    }
+  },
+  {
+    "id": "organizations/organization-status-impact",
+    "group": "organizations",
+    "group_title": "Organizations",
+    "name": "organization_status_impact",
+    "title": "Preview a status change",
+    "summary": "See how many people and child organizations a status change would affect.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_organization_status_impact",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/organizations/organization-status-impact",
+    "requires": null,
+    "calls": "admin.fn_organization_status_impact",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_organization_id": 1042
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Organization {value} was not found."
+      },
+      {
+        "status": 400,
+        "text": "You do not have permission to view this organization."
+      }
+    ],
+    "sample": {
+      "organization_id": 1042,
+      "organization_code": "ACME-01",
+      "organization_name": "Acme Operations",
+      "current_status": true,
+      "effectively_active": true,
+      "descendant_count": 2,
+      "affected_user_count": 18,
+      "active_application_count": 2
+    }
+  },
+  {
+    "id": "organizations/set-organization-status",
+    "group": "organizations",
+    "group_title": "Organizations",
+    "name": "set_organization_status",
+    "title": "Activate or deactivate an organization",
+    "summary": "Turn an organization on or off. An inactive organization also stops its child organizations.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_set_organization_status",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/organizations/set-organization-status",
+    "requires": "Organizations: Update",
+    "calls": "admin.fn_set_organization_status",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_organization_id": 1042,
+        "p_status": false,
+        "p_reason": "Business unit closed"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "An organization and a status are required."
+      },
+      {
+        "status": 400,
+        "text": "No active account was found for the current session."
+      },
+      {
+        "status": 400,
+        "text": "Organization {value} was not found."
+      },
+      {
+        "status": 403,
+        "text": "You must change your temporary password before using this service."
+      }
+    ],
+    "sample": {
+      "changed": true,
+      "previous_status": true,
+      "new_status": false,
+      "audit_reference": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10"
+    }
+  },
+  {
+    "id": "organizations/preview-organization-deletion",
+    "group": "organizations",
+    "group_title": "Organizations",
+    "name": "preview_organization_deletion",
+    "title": "Preview a deletion",
+    "summary": "See exactly what a permanent deletion would remove before you confirm it.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_preview_organization_deletion",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/organizations/preview-organization-deletion",
+    "requires": null,
+    "calls": "admin.fn_preview_organization_deletion",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_organization_id": 1042
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Only a confirmed System Administrator may preview or perform a permanent organization deletion."
+      },
+      {
+        "status": 400,
+        "text": "Organization {value} was not found."
+      },
+      {
+        "status": 400,
+        "text": "Druthion Platform Operations cannot be deleted."
+      }
+    ],
+    "sample": {
+      "organization_id": 1042,
+      "organization_code": "ACME-01",
+      "organization_name": "Acme Operations",
+      "descendant_count": 0,
+      "login_count": 4,
+      "employee_count": 4,
+      "organization_owned_role_count": 1,
+      "application_assignment_count": 2,
+      "location_count": 1,
+      "already_deletion_pending": false
+    }
+  },
+  {
+    "id": "organizations/delete-organization-permanently",
+    "group": "organizations",
+    "group_title": "Organizations",
+    "name": "delete_organization_permanently",
+    "title": "Permanently delete an organization",
+    "summary": "Permanently removes an organization, its child organizations and their data. This cannot be undone.",
+    "method": "POST",
+    "path": "/functions/v1/delete-organization",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/organizations/delete-organization-permanently",
+    "requires": null,
+    "calls": "Edge Function delete-organization",
+    "needs_access_token": true,
+    "profile_header": null,
+    "profile": null,
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "organizationId": 1042,
+        "confirmation": "ACME-01",
+        "reason": "Created by mistake"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in"
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "organizationId, confirmation, and reason are required."
+      },
+      {
+        "status": 401,
+        "text": "Your session is not valid. Sign in again."
+      },
+      {
+        "status": 403,
+        "text": "You must change your temporary password before using this service."
+      }
+    ],
+    "sample": {
+      "success": true,
+      "organization_id": 1042,
+      "organization_code": "ACME-01",
+      "organization_name": "Acme Operations",
+      "auth_cleanup": [],
+      "auth_cleanup_failures": 0,
+      "auth_cleanup_recorded": true
+    }
+  },
+  {
+    "id": "organizations/delete-organization",
+    "group": "organizations",
+    "group_title": "Organizations",
+    "name": "delete_organization",
+    "title": "Delete an empty organization",
+    "summary": "Remove an organization that has no child organizations.",
+    "method": "DELETE",
+    "path": "/rest/v1/organization",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/organizations/delete-organization",
+    "requires": "Organizations: Delete",
+    "calls": "admin.organization (delete)",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 204,
+    "success_note": "Success, no content. No response body.",
+    "example": {
+      "query": {
+        "organization_id": "eq.1042"
+      },
+      "body": null
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the address and the profile header."
+      },
+      {
+        "status": 409,
+        "text": "Conflict"
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 409,
+        "text": "The organization still has child organizations. Remove or move them first."
+      }
+    ]
+  },
+  {
+    "id": "applications/list-organization-applications",
+    "group": "organization_applications",
+    "group_title": "Organization applications",
+    "name": "list_organization_applications",
+    "title": "List an organization's applications",
+    "summary": "See which applications are available to an organization.",
+    "method": "GET",
+    "path": "/rest/v1/organization_application",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/applications/list-organization-applications",
+    "requires": "Organization Applications: Read",
+    "calls": "admin.organization_application (select)",
+    "needs_access_token": true,
+    "profile_header": "Accept-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {
+        "organization_id": "eq.1042",
+        "select": "*"
+      },
+      "body": null
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the address and the profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": [
+      {
+        "organization_application_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "organization_id": 1042,
+        "application_id": 2,
+        "status": true,
+        "is_default": false,
+        "provisioned_at": "2026-11-02T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "applications/save-organization-application",
+    "group": "organization_applications",
+    "group_title": "Organization applications",
+    "name": "save_organization_application",
+    "title": "Add or update an application",
+    "summary": "Make an application available to an organization, or change its status and default setting.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_save_organization_application",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/applications/save-organization-application",
+    "requires": "Organization Applications: Create or Update",
+    "calls": "admin.fn_save_organization_application",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_organization_application_id": null,
+        "p_organization_id": 1042,
+        "p_application_id": 2,
+        "p_status": true,
+        "p_is_default": false,
+        "p_provisioned_at": "2026-11-02T09:30:00Z",
+        "p_launch_settings": {}
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Authentication is required."
+      },
+      {
+        "status": 400,
+        "text": "Organization and application are required."
+      },
+      {
+        "status": 400,
+        "text": "This organization already has that application."
+      },
+      {
+        "status": 400,
+        "text": "Organization does not exist."
+      },
+      {
+        "status": 400,
+        "text": "Application does not exist."
+      },
+      {
+        "status": 400,
+        "text": "Organization application does not exist."
+      },
+      {
+        "status": 400,
+        "text": "Organization and application cannot be changed after provisioning."
+      },
+      {
+        "status": 403,
+        "text": "You must change your temporary password before using this service."
+      }
+    ],
+    "sample": [
+      {
+        "organization_application_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "organization_id": 1042,
+        "application_id": 2,
+        "status": true,
+        "is_default": false,
+        "provisioned_at": "2026-11-02T09:30:00Z"
+      }
+    ]
+  },
+  {
+    "id": "employees/list-employees",
+    "group": "employees",
+    "group_title": "Employees",
+    "name": "list_employees",
+    "title": "List employees",
+    "summary": "List the employees in your active organization.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_employee_directory",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/employees/list-employees",
+    "requires": "Employees: Read",
+    "calls": "wfo.fn_employee_directory",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_platform_wide": false
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 403,
+        "text": "Authentication is required."
+      },
+      {
+        "status": 403,
+        "text": "You must change your temporary password before using this service."
+      },
+      {
+        "status": 403,
+        "text": "You do not have permission to view employees in the active organization."
+      }
+    ],
+    "sample": [
+      {
+        "employee_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "organization_id": 1042,
+        "organization_name": "Acme Operations",
+        "employee_number": "EMP-000001",
+        "first_name": "Jordan",
+        "last_name": "Lee",
+        "work_email": "jordan.lee@example.com",
+        "title": "Operations Manager"
+      }
+    ]
+  },
+  {
+    "id": "employees/create-employee-with-login",
+    "group": "employees",
+    "group_title": "Employees",
+    "name": "create_employee_with_login",
+    "title": "Create an employee with a sign-in",
+    "summary": "Creates the employee, their sign-in and their roles together. If any part fails, nothing is saved.",
+    "method": "POST",
+    "path": "/functions/v1/provision-employee",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/employees/create-employee-with-login",
+    "requires": "Employees: Create",
+    "calls": "Edge Function provision-employee",
+    "needs_access_token": true,
+    "profile_header": null,
+    "profile": null,
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "employee": {
+          "first_name": "Jordan",
+          "middle_name": null,
+          "last_name": "Lee",
+          "preferred_name": null,
+          "work_email": "jordan.lee@example.com",
+          "work_phone": null,
+          "title": "Operations Manager",
+          "department_id": null,
+          "job_id": null,
+          "manager_employee_id": null,
+          "employment_type": "employee",
+          "employment_status": "active",
+          "hire_date": "2026-11-02",
+          "work_location_id": null
+        },
+        "loginEmail": "jordan.lee@example.com",
+        "password": "<tempPassword>",
+        "access": [
+          {
+            "applicationId": 2,
+            "roleId": 7
+          }
+        ],
+        "clientRequestId": "16fd2706-8baf-433b-82eb-8c7fada847da"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in"
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 409,
+        "text": "Conflict"
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Use at least 6 characters including a letter and a number."
+      },
+      {
+        "status": 401,
+        "text": "Your session is not valid. Sign in again."
+      },
+      {
+        "status": 403,
+        "text": "You must change your temporary password before using this service."
+      },
+      {
+        "status": 403,
+        "text": "You are not authorized to create this employee."
+      },
+      {
+        "status": 409,
+        "text": "That email address cannot be used for a new login."
+      }
+    ],
+    "sample": {
+      "success": true,
+      "employee_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "employee_number": "EMP-000001",
+      "login_mode": "new",
+      "auth_user_id": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+      "roles_granted": 1
+    }
+  },
+  {
+    "id": "employees/create-employee",
+    "group": "employees",
+    "group_title": "Employees",
+    "name": "create_employee",
+    "title": "Create an employee without a sign-in",
+    "summary": "Create an employee record only. You can add a sign-in later.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_provision_employee",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/employees/create-employee",
+    "requires": "Employees: Create",
+    "calls": "wfo.fn_provision_employee",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_payload": {
+          "employee": {
+            "first_name": "Jordan",
+            "middle_name": null,
+            "last_name": "Lee",
+            "preferred_name": null,
+            "work_email": "jordan.lee@example.com",
+            "work_phone": null,
+            "title": "Operations Manager",
+            "department_id": null,
+            "job_id": null,
+            "manager_employee_id": null,
+            "employment_type": "employee",
+            "employment_status": "active",
+            "hire_date": "2026-11-02",
+            "work_location_id": null
+          },
+          "login": {
+            "mode": "none"
+          },
+          "access": [],
+          "client_request_id": "16fd2706-8baf-433b-82eb-8c7fada847da"
+        }
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 409,
+        "text": "Conflict"
+      },
+      {
+        "status": 500,
+        "text": "Server error"
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "An employee is required."
+      },
+      {
+        "status": 400,
+        "text": "Employee details are required."
+      },
+      {
+        "status": 400,
+        "text": "A login identity is required."
+      },
+      {
+        "status": 400,
+        "text": "A login email is required."
+      },
+      {
+        "status": 400,
+        "text": "A login email is required."
+      },
+      {
+        "status": 400,
+        "text": "Unsupported login mode."
+      },
+      {
+        "status": 400,
+        "text": "Application roles require an application login."
+      },
+      {
+        "status": 400,
+        "text": "Every access entry needs an application and a role."
+      },
+      {
+        "status": 400,
+        "text": "A terminated employee cannot be given a login."
+      },
+      {
+        "status": 400,
+        "text": "Role {value} could not be granted for application {value}."
+      },
+      {
+        "status": 403,
+        "text": "No active organization for the current session."
+      },
+      {
+        "status": 403,
+        "text": "Not authorized to create an employee{value}."
+      },
+      {
+        "status": 403,
+        "text": "Application {value} is not provisioned to this organization."
+      },
+      {
+        "status": 403,
+        "text": "Role {value} cannot be assigned for application {value} in this organization."
+      }
+    ],
+    "sample": {
+      "employee_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "employee_number": "EMP-000001",
+      "login_mode": "none",
+      "auth_user_id": null,
+      "roles_granted": 0
+    }
+  },
+  {
+    "id": "employees/update-employee",
+    "group": "employees",
+    "group_title": "Employees",
+    "name": "update_employee",
+    "title": "Update an employee",
+    "summary": "Change an employee's details. Send only the fields you are changing.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_update_employee",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/employees/update-employee",
+    "requires": "Employees: Update",
+    "calls": "wfo.fn_update_employee",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_employee_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "p_changes": {
+          "title": "Senior Operations Manager",
+          "work_phone": "+91 80000 00000"
+        }
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error"
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "An employee and an object of changes are required."
+      },
+      {
+        "status": 400,
+        "text": "First name is required."
+      },
+      {
+        "status": 400,
+        "text": "Last name is required."
+      },
+      {
+        "status": 400,
+        "text": "These fields cannot be changed here: {value}"
+      },
+      {
+        "status": 403,
+        "text": "Authentication is required."
+      },
+      {
+        "status": 403,
+        "text": "You must change your temporary password before using this service."
+      },
+      {
+        "status": 403,
+        "text": "No active organization."
+      },
+      {
+        "status": 403,
+        "text": "You do not have permission to update employees in the active organization."
+      },
+      {
+        "status": 500,
+        "text": "Employee not found in the active organization."
+      }
+    ],
+    "sample": {
+      "employee_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "title": "Senior Operations Manager"
+    }
+  },
+  {
+    "id": "employees/employee-access",
+    "group": "employees",
+    "group_title": "Employees",
+    "name": "employee_access",
+    "title": "Get an employee's roles",
+    "summary": "See which roles an employee holds in each application.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_employee_access",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/employees/employee-access",
+    "requires": null,
+    "calls": "wfo.fn_employee_access",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_employee_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error"
+      }
+    ],
+    "messages": [
+      {
+        "status": 403,
+        "text": "No active organization for the current session."
+      },
+      {
+        "status": 403,
+        "text": "You are not authorized to view application access in this organization."
+      },
+      {
+        "status": 500,
+        "text": "Employee not found in this organization."
+      }
+    ],
+    "sample": [
+      {
+        "application_id": 2,
+        "application_code": "WFO",
+        "application_name": "Workforce Ops",
+        "role_id": 7,
+        "role_code": "EMPLOYEE",
+        "role_name": "Employee",
+        "role_scope": "GLOBAL",
+        "can_change": true
+      }
+    ]
+  },
+  {
+    "id": "employees/assignable-roles",
+    "group": "employees",
+    "group_title": "Employees",
+    "name": "assignable_roles",
+    "title": "List roles you can give",
+    "summary": "List the roles you are allowed to give, with a preview of what each one allows.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_assignable_roles",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/employees/assignable-roles",
+    "requires": null,
+    "calls": "wfo.fn_assignable_roles",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {}
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 403,
+        "text": "No active organization for the current session."
+      },
+      {
+        "status": 403,
+        "text": "You are not authorized to assign application roles in this organization."
+      }
+    ],
+    "sample": [
+      {
+        "application_id": 2,
+        "application_code": "WFO",
+        "application_name": "Workforce Ops",
+        "role_id": 7,
+        "role_code": "EMPLOYEE",
+        "role_name": "Employee",
+        "role_scope": "GLOBAL",
+        "is_default": true,
+        "can_assign": true,
+        "access_preview": []
+      }
+    ]
+  },
+  {
+    "id": "employees/grant-employee-role",
+    "group": "employees",
+    "group_title": "Employees",
+    "name": "grant_employee_role",
+    "title": "Give an employee a role",
+    "summary": "Add a role to an employee who has a sign-in.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_grant_employee_role",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/employees/grant-employee-role",
+    "requires": null,
+    "calls": "wfo.fn_grant_employee_role",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_employee_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "p_application_id": 2,
+        "p_role_id": 7
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error"
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "That employee has no login; add one first."
+      },
+      {
+        "status": 400,
+        "text": "A terminated employee's access cannot be changed."
+      },
+      {
+        "status": 400,
+        "text": "Role {value} could not be granted."
+      },
+      {
+        "status": 403,
+        "text": "No active organization for the current session."
+      },
+      {
+        "status": 403,
+        "text": "You are not authorized to change application access in this organization."
+      },
+      {
+        "status": 403,
+        "text": "You cannot change your own application access."
+      },
+      {
+        "status": 403,
+        "text": "Role {value} cannot be assigned for application {value} in this organization."
+      },
+      {
+        "status": 403,
+        "text": "Role {value} would make this login equal or exceed your own authority and cannot be granted."
+      },
+      {
+        "status": 500,
+        "text": "Employee not found in this organization."
+      }
+    ],
+    "sample": {
+      "employee_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "role_id": 7,
+      "rows_created": 1,
+      "role_ids": [
+        7
+      ]
+    }
+  },
+  {
+    "id": "employees/revoke-employee-role",
+    "group": "employees",
+    "group_title": "Employees",
+    "name": "revoke_employee_role",
+    "title": "Remove an employee's role",
+    "summary": "Take a role away from an employee.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_revoke_employee_role",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/employees/revoke-employee-role",
+    "requires": null,
+    "calls": "wfo.fn_revoke_employee_role",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_employee_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "p_role_id": 7
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error"
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "That employee has no login."
+      },
+      {
+        "status": 403,
+        "text": "No active organization for the current session."
+      },
+      {
+        "status": 403,
+        "text": "You are not authorized to change application access in this organization."
+      },
+      {
+        "status": 403,
+        "text": "You cannot change the access of this login: it equals or exceeds your own, or you may not manage users in this organization."
+      },
+      {
+        "status": 500,
+        "text": "Employee not found in this organization."
+      }
+    ],
+    "sample": {
+      "employee_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "role_id": 7,
+      "rows_deactivated": 1
+    }
+  },
+  {
+    "id": "roles/list-roles",
+    "group": "roles",
+    "group_title": "Roles and access",
+    "name": "list_roles",
+    "title": "List roles",
+    "summary": "List the roles you can see, with their organization and application.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_role_directory",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/roles/list-roles",
+    "requires": null,
+    "calls": "admin.fn_role_directory",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {}
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 403,
+        "text": "Authentication is required."
+      },
+      {
+        "status": 403,
+        "text": "You must change your temporary password before using this service."
+      }
+    ],
+    "sample": [
+      {
+        "role_id": 7,
+        "role_code": "EMPLOYEE",
+        "role_name": "Employee",
+        "role_description": "Self-service access.",
+        "organization_id": null,
+        "organization_name": null,
+        "application_id": 2,
+        "application_name": "Workforce Ops",
+        "status": true,
+        "scope": "GLOBAL",
+        "is_protected": false
+      }
+    ]
+  },
+  {
+    "id": "roles/create-role",
+    "group": "roles",
+    "group_title": "Roles and access",
+    "name": "create_role",
+    "title": "Create a role",
+    "summary": "Create a role, set what it can do and optionally give it to people, all in one step.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_create_role_and_assign",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/roles/create-role",
+    "requires": "Access Control: Create",
+    "calls": "admin.fn_create_role_and_assign",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_organization_id": 1042,
+        "p_application_id": 2,
+        "p_role_code": "FIELD_LEAD",
+        "p_role_name": "Field Lead",
+        "p_role_description": "Leads field teams.",
+        "p_grants": [
+          {
+            "interface_id": 41,
+            "privilege_id": 2
+          }
+        ],
+        "p_auth_user_ids": [
+          "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+        ]
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "An organization is required."
+      },
+      {
+        "status": 400,
+        "text": "An application is required."
+      },
+      {
+        "status": 400,
+        "text": "A role code is required."
+      },
+      {
+        "status": 400,
+        "text": "A role name is required."
+      },
+      {
+        "status": 400,
+        "text": "Role code must contain only uppercase letters, numbers, and underscores and must begin with a letter."
+      },
+      {
+        "status": 400,
+        "text": "Interface grants must be a JSON array (use an empty array to create a role with no grants yet)."
+      },
+      {
+        "status": 400,
+        "text": "A role with code {value} already exists."
+      },
+      {
+        "status": 400,
+        "text": "Every grant must contain numeric interface_id and privilege_id."
+      },
+      {
+        "status": 400,
+        "text": "Every assigned user must be an active member of the target organization."
+      },
+      {
+        "status": 400,
+        "text": "No active account was found for the current session."
+      },
+      {
+        "status": 400,
+        "text": "You do not have permission to create a role for organization {value} and application {value}."
+      },
+      {
+        "status": 400,
+        "text": "One or more requested privileges are invalid or inactive."
+      },
+      {
+        "status": 400,
+        "text": "One or more interfaces do not belong to the requested active application."
+      },
+      {
+        "status": 400,
+        "text": "Application {value} is not provisioned to organization {value}."
+      }
+    ],
+    "sample": {
+      "role_id": 88,
+      "role_code": "FIELD_LEAD",
+      "organization_id": 1042,
+      "application_id": 2,
+      "grants_added": 1,
+      "users_processed": 1,
+      "organizations_processed": 1,
+      "rows_created": 1,
+      "rows_skipped_existing": 0
+    }
+  },
+  {
+    "id": "roles/save-role-permissions",
+    "group": "roles",
+    "group_title": "Roles and access",
+    "name": "save_role_permissions",
+    "title": "Update what a role can do",
+    "summary": "Add and remove permissions on a role in one step.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_save_role_grants",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/roles/save-role-permissions",
+    "requires": "Access Control: Update",
+    "calls": "admin.fn_save_role_grants",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_role_id": 88,
+        "p_insert": [
+          {
+            "interface_id": 41,
+            "privilege_id": 3
+          }
+        ],
+        "p_delete_ids": [
+          5120
+        ]
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Role {value} is unknown or inactive."
+      },
+      {
+        "status": 400,
+        "text": "p_insert must be a JSON array."
+      },
+      {
+        "status": 400,
+        "text": "Every inserted grant must contain numeric interface_id and privilege_id."
+      },
+      {
+        "status": 400,
+        "text": "No active account was found for the current session."
+      },
+      {
+        "status": 400,
+        "text": "System roles may only be modified by a Platform Administrator."
+      },
+      {
+        "status": 400,
+        "text": "You do not have permission to modify grants for role {value}."
+      },
+      {
+        "status": 400,
+        "text": "ADMIN grants cannot be modified through fn_save_role_grants()."
+      },
+      {
+        "status": 400,
+        "text": "One or more requested privileges are invalid or inactive."
+      },
+      {
+        "status": 400,
+        "text": "One or more interfaces cannot be granted to this role."
+      },
+      {
+        "status": 400,
+        "text": "One or more requested grant IDs do not belong to role {value}."
+      }
+    ],
+    "sample": {
+      "grants_added": 1,
+      "grants_removed": 1
+    }
+  },
+  {
+    "id": "roles/assign-access",
+    "group": "roles",
+    "group_title": "Roles and access",
+    "name": "assign_access",
+    "title": "Give a role to people",
+    "summary": "Give one role to several people across one or more organizations. People who already hold it are skipped.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_assign_access",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/roles/assign-access",
+    "requires": "Access Control: Create",
+    "calls": "admin.fn_assign_access",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_auth_user_ids": [
+          "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+        ],
+        "p_organization_ids": [
+          1042
+        ],
+        "p_role_id": 88
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "At least one user is required."
+      },
+      {
+        "status": 400,
+        "text": "At least one organization is required."
+      },
+      {
+        "status": 400,
+        "text": "A role is required."
+      },
+      {
+        "status": 400,
+        "text": "Authentication is required."
+      },
+      {
+        "status": 400,
+        "text": "Role {value} is unknown or inactive."
+      },
+      {
+        "status": 400,
+        "text": "No active account was found for the current session."
+      },
+      {
+        "status": 400,
+        "text": "Only a confirmed System Administrator may assign the ADMIN role."
+      },
+      {
+        "status": 400,
+        "text": "One or more requested users are invalid or inactive."
+      },
+      {
+        "status": 400,
+        "text": "One or more requested organizations are invalid or inactive."
+      },
+      {
+        "status": 400,
+        "text": "You do not have permission to assign access in organization {value}."
+      },
+      {
+        "status": 400,
+        "text": "Role {value} is not enabled for organization {value}."
+      },
+      {
+        "status": 400,
+        "text": "Role {value} grants no interface in organization {value} (it has no active interface grants, or none of its applications is provisioned there); nothing was assigned."
+      },
+      {
+        "status": 400,
+        "text": "User {value} is not an active member of organization {value}."
+      }
+    ],
+    "sample": {
+      "role_id": 88,
+      "users_processed": 1,
+      "organizations_processed": 1,
+      "rows_created": 1,
+      "rows_skipped_existing": 0
+    }
+  },
+  {
+    "id": "roles/remove-access",
+    "group": "roles",
+    "group_title": "Roles and access",
+    "name": "remove_access",
+    "title": "Remove a role from a person",
+    "summary": "Remove one role from one person in one organization.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_remove_access",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/roles/remove-access",
+    "requires": "Access Control: Delete",
+    "calls": "admin.fn_remove_access",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "admin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_auth_user_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "p_organization_id": 1042,
+        "p_role_id": 88
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "A user, an organization, and a role are all required."
+      },
+      {
+        "status": 400,
+        "text": "Authentication is required."
+      },
+      {
+        "status": 400,
+        "text": "No active account was found for the current session."
+      },
+      {
+        "status": 400,
+        "text": "You do not have permission to remove access in organization {value}."
+      },
+      {
+        "status": 400,
+        "text": "That user holds no active assignment for this role in this organization."
+      }
+    ],
+    "sample": {
+      "ok": true,
+      "action": "REMOVE",
+      "audit_reference": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+      "auth_user_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "organization_id": 1042,
+      "role_id": 88,
+      "rows_deactivated": 1,
+      "completed_at": "2026-11-02T09:30:00Z"
+    }
+  },
+  {
+    "id": "workforce/my-profile",
+    "group": "workforce",
+    "group_title": "Workforce Operations",
+    "name": "my_profile",
+    "title": "Get my profile",
+    "summary": "Read the signed-in employee's own profile.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_my_profile",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/workforce/my-profile",
+    "requires": "My Profile: Read",
+    "calls": "wfo.fn_my_profile",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {}
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 403,
+        "text": "You must change your temporary password before using this service."
+      },
+      {
+        "status": 403,
+        "text": "No active organization for the current session."
+      },
+      {
+        "status": 403,
+        "text": "You are not authorized to view My Profile in this organization."
+      }
+    ],
+    "sample": {
+      "organization": {
+        "organization_id": 1042,
+        "name": "Acme Operations"
+      },
+      "summary": {
+        "employee_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "employee_number": "EMP-000001",
+        "first_name": "Jordan",
+        "last_name": "Lee",
+        "work_email": "jordan.lee@example.com",
+        "title": "Operations Manager",
+        "employment_status": "active"
+      },
+      "employment": {
+        "employment_type": "employee",
+        "hire_date": "2026-11-02"
+      }
+    }
+  },
+  {
+    "id": "workforce/update-my-profile",
+    "group": "workforce",
+    "group_title": "Workforce Operations",
+    "name": "update_my_profile",
+    "title": "Update my profile",
+    "summary": "Change the signed-in employee's own details. Fields you may not change are refused.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_update_my_profile",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/workforce/update-my-profile",
+    "requires": "My Profile: Update",
+    "calls": "wfo.fn_update_my_profile",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_payload": {
+          "personal": {
+            "personal_email": "jordan@example.com"
+          }
+        }
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 409,
+        "text": "Conflict"
+      },
+      {
+        "status": 500,
+        "text": "Server error"
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "A profile update must be an object."
+      },
+      {
+        "status": 400,
+        "text": "The employee section must be an object."
+      },
+      {
+        "status": 400,
+        "text": "A profile field is too long."
+      },
+      {
+        "status": 400,
+        "text": "The personal section must be an object."
+      },
+      {
+        "status": 400,
+        "text": "Personal email is not valid."
+      },
+      {
+        "status": 400,
+        "text": "Contacts must be a list of at most five entries."
+      },
+      {
+        "status": 400,
+        "text": "A contact must be an object."
+      },
+      {
+        "status": 400,
+        "text": "A phone number may contain only digits, spaces and + ( ) . - and must have 5 to 20 digits."
+      },
+      {
+        "status": 400,
+        "text": "Addresses must be a list of at most five entries."
+      },
+      {
+        "status": 400,
+        "text": "An address must be an object."
+      },
+      {
+        "status": 400,
+        "text": "An address field is too long."
+      },
+      {
+        "status": 400,
+        "text": "An address needs an active country."
+      },
+      {
+        "status": 400,
+        "text": "An address needs a first line and a city."
+      },
+      {
+        "status": 400,
+        "text": "An address needs an active country."
+      }
+    ],
+    "sample": {
+      "employee_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+    }
+  },
+  {
+    "id": "workforce/my-timesheet",
+    "group": "workforce",
+    "group_title": "Workforce Operations",
+    "name": "my_timesheet",
+    "title": "Get my timesheet",
+    "summary": "Read one week of the signed-in employee's timesheet, with assigned projects.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_my_timesheet",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/workforce/my-timesheet",
+    "requires": "My Timesheet: Read",
+    "calls": "wfo.fn_my_timesheet",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_week_start": "2026-11-09"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error"
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "week_start must be a Monday."
+      },
+      {
+        "status": 403,
+        "text": "Not authorized to view timesheets."
+      },
+      {
+        "status": 500,
+        "text": "No employee record for the signed-in user in the active organization."
+      }
+    ],
+    "sample": {
+      "week_start": "2026-11-09",
+      "timesheet": {
+        "timesheet_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "status": "draft",
+        "total_hours": 8,
+        "note": null,
+        "editable": true
+      },
+      "entries": [
+        {
+          "entry_id": "16fd2706-8baf-433b-82eb-8c7fada847da",
+          "project_id": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+          "project_code": "PRJ-1",
+          "project_name": "Website rollout",
+          "work_date": "2026-11-09",
+          "hours": 8,
+          "description": "Planning",
+          "is_billable": true
+        }
+      ],
+      "assigned_projects": []
+    }
+  },
+  {
+    "id": "workforce/save-my-timesheet",
+    "group": "workforce",
+    "group_title": "Workforce Operations",
+    "name": "save_my_timesheet",
+    "title": "Save my timesheet",
+    "summary": "Save a week of time as a draft. You can keep editing it until it is submitted.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_save_my_timesheet",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/workforce/save-my-timesheet",
+    "requires": "My Timesheet: Update",
+    "calls": "wfo.fn_save_my_timesheet",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_week_start": "2026-11-09",
+        "p_entries": [
+          {
+            "project_id": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+            "row_kind": "project",
+            "work_date": "2026-11-09",
+            "hours": 8,
+            "description": "Planning",
+            "is_billable": true
+          }
+        ],
+        "p_note": null
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error"
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "week_start must be a Monday."
+      },
+      {
+        "status": 400,
+        "text": "Timesheet cannot be edited (status: {value})."
+      },
+      {
+        "status": 403,
+        "text": "You must change your temporary password before using this service."
+      },
+      {
+        "status": 403,
+        "text": "No active session."
+      },
+      {
+        "status": 403,
+        "text": "Not authorized to save timesheets."
+      },
+      {
+        "status": 500,
+        "text": "No employee record found for the signed-in user."
+      }
+    ],
+    "sample": {
+      "timesheet_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "status": "draft",
+      "total_hours": 8
+    }
+  },
+  {
+    "id": "workforce/team-timesheets",
+    "group": "workforce",
+    "group_title": "Workforce Operations",
+    "name": "team_timesheets",
+    "title": "Get my team's timesheets",
+    "summary": "Read one week of timesheets from your direct reports.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_team_timesheets",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/workforce/team-timesheets",
+    "requires": "Team Timesheets: Read",
+    "calls": "wfo.fn_team_timesheets",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_week_start": "2026-11-09",
+        "p_status": "submitted"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "week_start must be a Monday."
+      },
+      {
+        "status": 400,
+        "text": "Unknown status filter."
+      },
+      {
+        "status": 403,
+        "text": "Not authorized to view team timesheets."
+      }
+    ],
+    "sample": [
+      {
+        "timesheet_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "employee_id": "16fd2706-8baf-433b-82eb-8c7fada847da",
+        "employee_number": "EMP-000002",
+        "first_name": "Sam",
+        "last_name": "Rivera",
+        "week_start": "2026-11-09",
+        "status": "submitted",
+        "total_hours": 40,
+        "can_approve": true,
+        "entries": []
+      }
+    ]
+  },
+  {
+    "id": "workforce/pending-approvals",
+    "group": "workforce",
+    "group_title": "Workforce Operations",
+    "name": "pending_approvals",
+    "title": "Get my pending approvals",
+    "summary": "See the timesheets, leave requests and tasks waiting for your decision.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_pending_approvals",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/workforce/pending-approvals",
+    "requires": null,
+    "calls": "wfo.fn_pending_approvals",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {}
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 403,
+        "text": "Active organization or employee not found."
+      }
+    ],
+    "sample": {
+      "timesheets": [
+        {
+          "timesheet_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "employee_name": "Sam Rivera",
+          "week_start": "2026-11-09",
+          "total_hours": 40
+        }
+      ],
+      "leave_requests": [
+        {
+          "leave_request_id": "16fd2706-8baf-433b-82eb-8c7fada847da",
+          "employee_name": "Sam Rivera",
+          "leave_type": "Casual Leave",
+          "start_date": "2026-11-20",
+          "end_date": "2026-11-21",
+          "days": 2
+        }
+      ],
+      "lifecycle_tasks": []
+    }
+  },
+  {
+    "id": "workforce/my-leave",
+    "group": "workforce",
+    "group_title": "Workforce Operations",
+    "name": "my_leave",
+    "title": "Get my leave",
+    "summary": "Read the signed-in employee's leave balances and request history.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_my_leave_dashboard",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/workforce/my-leave",
+    "requires": "My Leave: Read",
+    "calls": "wfo.fn_my_leave_dashboard",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {}
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 403,
+        "text": "Active organization or employee not found."
+      }
+    ],
+    "sample": {
+      "balances": [
+        {
+          "leave_type_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "leave_type_code": "CL",
+          "leave_type_name": "Casual Leave",
+          "is_paid": true,
+          "leave_year": 2026,
+          "accrued": 12,
+          "used": 2,
+          "balance": 10,
+          "pending_days": 0
+        }
+      ],
+      "history": []
+    }
+  },
+  {
+    "id": "workforce/team-leave-calendar",
+    "group": "workforce",
+    "group_title": "Workforce Operations",
+    "name": "team_leave_calendar",
+    "title": "Get the team leave calendar",
+    "summary": "See approved leave for your team between two dates.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_wfo_team_leave_calendar",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/workforce/team-leave-calendar",
+    "requires": null,
+    "calls": "wfo.fn_wfo_team_leave_calendar",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_start": "2026-11-01",
+        "p_end": "2026-11-30"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": [
+      {
+        "leave_request_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "employee_id": "16fd2706-8baf-433b-82eb-8c7fada847da",
+        "employee_name": "Sam Rivera",
+        "leave_type": "Casual Leave",
+        "start_date": "2026-11-20",
+        "end_date": "2026-11-21",
+        "days": 2,
+        "status": "approved"
+      }
+    ]
+  },
+  {
+    "id": "workforce/start-journey",
+    "group": "workforce",
+    "group_title": "Workforce Operations",
+    "name": "start_journey",
+    "title": "Start an onboarding or offboarding journey",
+    "summary": "Start a journey for an employee. Sending the same request ID again returns the existing journey.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_start_employee_journey",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/workforce/start-journey",
+    "requires": "Onboarding or Offboarding: Create",
+    "calls": "wfo.fn_start_employee_journey",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_employee_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "p_journey_type": "onboarding",
+        "p_client_request_id": "16fd2706-8baf-433b-82eb-8c7fada847da",
+        "p_context": {
+          "country_code": "IN",
+          "worker_type": "FULL_TIME",
+          "planned_start_date": "2026-11-16",
+          "is_urgent_revocation": false
+        }
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error"
+      }
+    ],
+    "messages": [
+      {
+        "status": 403,
+        "text": "Not authorized to start journeys."
+      },
+      {
+        "status": 500,
+        "text": "Employee not found in the active organization."
+      },
+      {
+        "status": 500,
+        "text": "No eligible published template for this context."
+      }
+    ],
+    "sample": {
+      "employee_process_id": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+      "replayed": false,
+      "tasks_created": 12
+    }
+  },
+  {
+    "id": "workforce/complete-task",
+    "group": "workforce",
+    "group_title": "Workforce Operations",
+    "name": "complete_task",
+    "title": "Complete a journey task",
+    "summary": "Mark an onboarding or offboarding task as done.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_complete_lifecycle_task",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/workforce/complete-task",
+    "requires": null,
+    "calls": "wfo.fn_complete_lifecycle_task",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_lifecycle_task_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "p_urgent_override_reason": null
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error"
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Required evidence is missing, rejected, expired or unreviewed."
+      },
+      {
+        "status": 400,
+        "text": "Approval is required before completion."
+      },
+      {
+        "status": 400,
+        "text": "Journey is not active."
+      },
+      {
+        "status": 400,
+        "text": "Dependencies are not satisfied."
+      },
+      {
+        "status": 403,
+        "text": "Not authorized to complete this task."
+      },
+      {
+        "status": 403,
+        "text": "Urgent override requires lifecycle APPROVE."
+      },
+      {
+        "status": 500,
+        "text": "Task not found."
+      }
+    ],
+    "sample": {
+      "lifecycle_task_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "status": "done",
+      "done": true,
+      "urgent_override": false
+    }
+  },
+  {
+    "id": "workforce/decide-task-approval",
+    "group": "workforce",
+    "group_title": "Workforce Operations",
+    "name": "decide_task_approval",
+    "title": "Approve or reject a journey task",
+    "summary": "Record a decision on a task that is waiting for approval. A rejection needs a reason.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_decide_lifecycle_task_approval",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/workforce/decide-task-approval",
+    "requires": "Approve permission",
+    "calls": "wfo.fn_decide_lifecycle_task_approval",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "wfo",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_lifecycle_task_approval_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "p_decision": "approved",
+        "p_reason": null
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error"
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Decision must be approved or rejected."
+      },
+      {
+        "status": 400,
+        "text": "A reason is required to reject."
+      },
+      {
+        "status": 403,
+        "text": "You must change your temporary password before using this service."
+      },
+      {
+        "status": 403,
+        "text": "No active organization."
+      },
+      {
+        "status": 403,
+        "text": "No signed-in application user."
+      },
+      {
+        "status": 403,
+        "text": "Not authorized to decide this approval."
+      },
+      {
+        "status": 500,
+        "text": "Approval not found."
+      },
+      {
+        "status": 500,
+        "text": "Lifecycle task not found."
+      }
+    ],
+    "sample": {
+      "lifecycle_task_approval_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "approval_status": "approved",
+      "replayed": false
+    }
+  },
+  {
+    "id": "customers/list-customers",
+    "group": "mfin_customers_vendors",
+    "group_title": "MFIN customers and vendors",
+    "name": "list_customers",
+    "title": "List customers",
+    "summary": "List the customers in an organization.",
+    "method": "GET",
+    "path": "/rest/v1/customer",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/customers/list-customers",
+    "requires": "Customers: Read",
+    "calls": "mfin.customer (select)",
+    "needs_access_token": true,
+    "profile_header": "Accept-Profile",
+    "profile": "mfin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {
+        "organization_id": "eq.1042",
+        "select": "id,organization_id,customer_code,customer_name,legal_name,default_currency_code,billing_email,status",
+        "limit": "25",
+        "offset": "0"
+      },
+      "body": null
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the address and the profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": [
+      {
+        "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "organization_id": 1042,
+        "customer_code": "CUST-001",
+        "customer_name": "Contoso Traders",
+        "legal_name": "Contoso Traders Pvt Ltd",
+        "default_currency_code": "INR",
+        "billing_email": "billing@example.com",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "id": "customers/create-customer",
+    "group": "mfin_customers_vendors",
+    "group_title": "MFIN customers and vendors",
+    "name": "create_customer",
+    "title": "Create a customer",
+    "summary": "Add a customer you can invoice.",
+    "method": "POST",
+    "path": "/rest/v1/customer",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/customers/create-customer",
+    "requires": "Customers: Create",
+    "calls": "mfin.customer (insert)",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "mfin",
+    "success_status": 201,
+    "success_note": "Created. Returned because the request sends Prefer: return=representation.",
+    "example": {
+      "query": {},
+      "body": {
+        "customer_code": "CUST-001",
+        "customer_name": "Contoso Traders",
+        "legal_name": "Contoso Traders Pvt Ltd",
+        "billing_email": "billing@example.com",
+        "organization_id": 1042,
+        "legal_entity_id": "16fd2706-8baf-433b-82eb-8c7fada847da",
+        "payment_term_id": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+        "default_currency_code": "INR",
+        "tax_identifier": "29ABCDE1234F1Z5",
+        "status": "ACTIVE"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the address and the profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": [
+      {
+        "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "organization_id": 1042,
+        "customer_code": "CUST-001",
+        "customer_name": "Contoso Traders",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "id": "customers/update-customer",
+    "group": "mfin_customers_vendors",
+    "group_title": "MFIN customers and vendors",
+    "name": "update_customer",
+    "title": "Update a customer",
+    "summary": "Change a customer's details. Send only the fields you are changing.",
+    "method": "PATCH",
+    "path": "/rest/v1/customer",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/customers/update-customer",
+    "requires": "Customers: Update",
+    "calls": "mfin.customer (update)",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "mfin",
+    "success_status": 200,
+    "success_note": "Success. Returned because the request sends Prefer: return=representation.",
+    "example": {
+      "query": {
+        "id": "eq.7c9e6679-7425-40de-944b-e07fc1f90ae7"
+      },
+      "body": {
+        "billing_email": "accounts@example.com",
+        "status": "ACTIVE"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the address and the profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": [
+      {
+        "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "billing_email": "accounts@example.com",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "id": "customers/list-vendors",
+    "group": "mfin_customers_vendors",
+    "group_title": "MFIN customers and vendors",
+    "name": "list_vendors",
+    "title": "List vendors",
+    "summary": "List the vendors in an organization.",
+    "method": "GET",
+    "path": "/rest/v1/vendor",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/customers/list-vendors",
+    "requires": "Vendors: Read",
+    "calls": "mfin.vendor (select)",
+    "needs_access_token": true,
+    "profile_header": "Accept-Profile",
+    "profile": "mfin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {
+        "organization_id": "eq.1042",
+        "select": "id,organization_id,vendor_code,vendor_name,legal_name,default_currency_code,vendor_email,status",
+        "limit": "25",
+        "offset": "0"
+      },
+      "body": null
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the address and the profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": [
+      {
+        "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "organization_id": 1042,
+        "vendor_code": "VEND-001",
+        "vendor_name": "Fabrikam Supplies",
+        "legal_name": "Fabrikam Supplies LLP",
+        "default_currency_code": "INR",
+        "vendor_email": "accounts@example.com",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "id": "customers/create-vendor",
+    "group": "mfin_customers_vendors",
+    "group_title": "MFIN customers and vendors",
+    "name": "create_vendor",
+    "title": "Create a vendor",
+    "summary": "Add a vendor you can pay.",
+    "method": "POST",
+    "path": "/rest/v1/vendor",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/customers/create-vendor",
+    "requires": "Vendors: Create",
+    "calls": "mfin.vendor (insert)",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "mfin",
+    "success_status": 201,
+    "success_note": "Created. Returned because the request sends Prefer: return=representation.",
+    "example": {
+      "query": {},
+      "body": {
+        "vendor_code": "VEND-001",
+        "vendor_name": "Fabrikam Supplies",
+        "legal_name": "Fabrikam Supplies LLP",
+        "vendor_email": "accounts@example.com",
+        "is_1099": false,
+        "w9_status": "NOT_REQUIRED",
+        "organization_id": 1042,
+        "legal_entity_id": "16fd2706-8baf-433b-82eb-8c7fada847da",
+        "payment_term_id": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+        "default_currency_code": "INR",
+        "tax_identifier": "29ABCDE1234F1Z5",
+        "status": "ACTIVE"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the address and the profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": [
+      {
+        "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "organization_id": 1042,
+        "vendor_code": "VEND-001",
+        "vendor_name": "Fabrikam Supplies",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "id": "customers/update-vendor",
+    "group": "mfin_customers_vendors",
+    "group_title": "MFIN customers and vendors",
+    "name": "update_vendor",
+    "title": "Update a vendor",
+    "summary": "Change a vendor's details. Send only the fields you are changing.",
+    "method": "PATCH",
+    "path": "/rest/v1/vendor",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/customers/update-vendor",
+    "requires": "Vendors: Update",
+    "calls": "mfin.vendor (update)",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "mfin",
+    "success_status": 200,
+    "success_note": "Success. Returned because the request sends Prefer: return=representation.",
+    "example": {
+      "query": {
+        "id": "eq.7c9e6679-7425-40de-944b-e07fc1f90ae7"
+      },
+      "body": {
+        "vendor_email": "payables@example.com",
+        "status": "ACTIVE"
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the address and the profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": [
+      {
+        "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "vendor_email": "payables@example.com",
+        "status": "ACTIVE"
+      }
+    ]
+  },
+  {
+    "id": "billing/create-customer-invoice",
+    "group": "mfin_billing",
+    "group_title": "MFIN invoices and settlements",
+    "name": "create_customer_invoice",
+    "title": "Create a customer invoice",
+    "summary": "Raise an invoice and post it to the ledger. The invoice number and totals are worked out for you.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_mfin_create_ar_invoice",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/billing/create-customer-invoice",
+    "requires": "Customer Invoice: Create",
+    "calls": "mfin.fn_mfin_create_ar_invoice",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "mfin",
+    "success_status": 200,
+    "success_note": "Success. The new invoice's ID.",
+    "example": {
+      "query": {},
+      "body": {
+        "p_header": {
+          "legalEntityId": "16fd2706-8baf-433b-82eb-8c7fada847da",
+          "customerId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "accountingBookId": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+          "accountingPeriodId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "paymentTermId": "16fd2706-8baf-433b-82eb-8c7fada847da",
+          "invoiceDate": "2026-11-09",
+          "dueDate": "2026-12-09"
+        },
+        "p_lines": [
+          {
+            "description": "Consulting services",
+            "quantity": "10",
+            "unitPrice": "500.00",
+            "taxAmount": "0",
+            "projectId": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+            "revenueAccountId": "16fd2706-8baf-433b-82eb-8c7fada847da"
+          }
+        ]
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+  },
+  {
+    "id": "billing/create-vendor-invoice",
+    "group": "mfin_billing",
+    "group_title": "MFIN invoices and settlements",
+    "name": "create_vendor_invoice",
+    "title": "Create a vendor invoice",
+    "summary": "Record a bill from a vendor and post it to the ledger.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_mfin_create_ap_invoice",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/billing/create-vendor-invoice",
+    "requires": "Vendor Invoice: Create",
+    "calls": "mfin.fn_mfin_create_ap_invoice",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "mfin",
+    "success_status": 200,
+    "success_note": "Success. The new invoice's ID.",
+    "example": {
+      "query": {},
+      "body": {
+        "p_header": {
+          "legalEntityId": "16fd2706-8baf-433b-82eb-8c7fada847da",
+          "vendorId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "accountingBookId": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+          "accountingPeriodId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "paymentTermId": "16fd2706-8baf-433b-82eb-8c7fada847da",
+          "vendorInvoiceNumber": "V-2041",
+          "invoiceDate": "2026-11-09",
+          "dueDate": "2026-12-09"
+        },
+        "p_lines": [
+          {
+            "description": "Office supplies",
+            "quantity": "2",
+            "unitPrice": "1500.00",
+            "taxAmount": "0",
+            "projectId": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+            "expenseOrAssetAccountId": "16fd2706-8baf-433b-82eb-8c7fada847da"
+          }
+        ]
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+  },
+  {
+    "id": "billing/record-receipt",
+    "group": "mfin_billing",
+    "group_title": "MFIN invoices and settlements",
+    "name": "record_receipt",
+    "title": "Record money received",
+    "summary": "Record a payment from a customer. Unknown fields are refused.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_mfin_create_receipt",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/billing/record-receipt",
+    "requires": null,
+    "calls": "mfin.fn_mfin_create_receipt",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "mfin",
+    "success_status": 200,
+    "success_note": "Success. The new receipt's ID.",
+    "example": {
+      "query": {},
+      "body": {
+        "p_payload": {
+          "legalEntityId": "16fd2706-8baf-433b-82eb-8c7fada847da",
+          "customerId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "accountingBookId": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+          "accountingPeriodId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "receiptDate": "2026-11-09",
+          "transactionCurrencyCode": "INR",
+          "transactionAmount": "5000.00",
+          "paymentMethodCode": "BANK_TRANSFER",
+          "bankOrCashAccountId": "16fd2706-8baf-433b-82eb-8c7fada847da",
+          "referenceNumber": "UTR-2041"
+        }
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+  },
+  {
+    "id": "billing/allocate-receipt",
+    "group": "mfin_billing",
+    "group_title": "MFIN invoices and settlements",
+    "name": "allocate_receipt",
+    "title": "Match a receipt to an invoice",
+    "summary": "Apply money received against a customer invoice.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_mfin_allocate_receipt",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/billing/allocate-receipt",
+    "requires": null,
+    "calls": "mfin.fn_mfin_allocate_receipt",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "mfin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_payload": {
+          "receiptId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "arInvoiceId": "16fd2706-8baf-433b-82eb-8c7fada847da",
+          "allocationAmount": "5000.00",
+          "allocationDate": "2026-11-09"
+        }
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 409,
+        "text": "Conflict"
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "A receipt is required."
+      },
+      {
+        "status": 400,
+        "text": "An AR invoice is required."
+      },
+      {
+        "status": 400,
+        "text": "An allocation date is required."
+      },
+      {
+        "status": 400,
+        "text": "That is more than this receipt has left to apply. Receipt total {value}, already applied {value}, remaining {value}."
+      },
+      {
+        "status": 400,
+        "text": "That is more than this invoice has outstanding. Invoice total {value}, already paid {value}, outstanding {value}."
+      },
+      {
+        "status": 400,
+        "text": "Not authenticated."
+      },
+      {
+        "status": 400,
+        "text": "No active app user for the current session."
+      },
+      {
+        "status": 400,
+        "text": "The current session has no organization."
+      },
+      {
+        "status": 400,
+        "text": "That receipt is not active."
+      },
+      {
+        "status": 400,
+        "text": "That invoice is not active."
+      },
+      {
+        "status": 400,
+        "text": "Currency mismatch: the receipt is in {value}/{value} and the invoice is in {value}/{value}."
+      },
+      {
+        "status": 403,
+        "text": "You do not have permission to apply customer payments in this organization."
+      },
+      {
+        "status": 403,
+        "text": "The receipt or the invoice belongs to a different organization."
+      },
+      {
+        "status": 403,
+        "text": "A receipt may only settle an invoice of the same legal entity."
+      }
+    ],
+    "sample": {
+      "allocationId": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+      "arInvoiceId": "16fd2706-8baf-433b-82eb-8c7fada847da",
+      "invoicePaid": "5000.00",
+      "invoiceOutstanding": "0.00",
+      "receiptId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "receiptApplied": "5000.00",
+      "receiptUnapplied": "0.00"
+    }
+  },
+  {
+    "id": "billing/record-payment",
+    "group": "mfin_billing",
+    "group_title": "MFIN invoices and settlements",
+    "name": "record_payment",
+    "title": "Record money paid",
+    "summary": "Record a payment to a vendor. Unknown fields are refused.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_mfin_create_payment",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/billing/record-payment",
+    "requires": null,
+    "calls": "mfin.fn_mfin_create_payment",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "mfin",
+    "success_status": 200,
+    "success_note": "Success. The new payment's ID.",
+    "example": {
+      "query": {},
+      "body": {
+        "p_payload": {
+          "legalEntityId": "16fd2706-8baf-433b-82eb-8c7fada847da",
+          "vendorId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "accountingBookId": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+          "accountingPeriodId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "paymentDate": "2026-11-09",
+          "transactionCurrencyCode": "INR",
+          "transactionAmount": "3000.00",
+          "paymentMethodCode": "BANK_TRANSFER",
+          "bankOrCashAccountId": "16fd2706-8baf-433b-82eb-8c7fada847da",
+          "referenceNumber": "UTR-2042"
+        }
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": "7c9e6679-7425-40de-944b-e07fc1f90ae7"
+  },
+  {
+    "id": "billing/allocate-payment",
+    "group": "mfin_billing",
+    "group_title": "MFIN invoices and settlements",
+    "name": "allocate_payment",
+    "title": "Match a payment to an invoice",
+    "summary": "Apply money paid against a vendor invoice.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_mfin_allocate_payment",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/billing/allocate-payment",
+    "requires": null,
+    "calls": "mfin.fn_mfin_allocate_payment",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "mfin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_payload": {
+          "paymentId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "apInvoiceId": "16fd2706-8baf-433b-82eb-8c7fada847da",
+          "allocationAmount": "3000.00",
+          "allocationDate": "2026-11-09"
+        }
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed"
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 409,
+        "text": "Conflict"
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "A payment is required."
+      },
+      {
+        "status": 400,
+        "text": "An AP invoice is required."
+      },
+      {
+        "status": 400,
+        "text": "An allocation date is required."
+      },
+      {
+        "status": 400,
+        "text": "That is more than this payment has left to apply. Payment total {value}, already applied {value}, remaining {value}."
+      },
+      {
+        "status": 400,
+        "text": "That is more than this bill has outstanding. Bill total {value}, already paid {value}, outstanding {value}."
+      },
+      {
+        "status": 400,
+        "text": "Not authenticated."
+      },
+      {
+        "status": 400,
+        "text": "No active app user for the current session."
+      },
+      {
+        "status": 400,
+        "text": "The current session has no organization."
+      },
+      {
+        "status": 400,
+        "text": "That payment is not active."
+      },
+      {
+        "status": 400,
+        "text": "That invoice is not active."
+      },
+      {
+        "status": 400,
+        "text": "Currency mismatch: the payment is in {value}/{value} and the bill is in {value}/{value}."
+      },
+      {
+        "status": 403,
+        "text": "You do not have permission to apply vendor payments in this organization."
+      },
+      {
+        "status": 403,
+        "text": "The payment or the invoice belongs to a different organization."
+      },
+      {
+        "status": 403,
+        "text": "A payment may only settle a bill of the same legal entity."
+      }
+    ],
+    "sample": {
+      "allocationId": "9b2d3f1a-6a44-4c5e-8f0d-2f1f3b7c5a10",
+      "apInvoiceId": "16fd2706-8baf-433b-82eb-8c7fada847da",
+      "invoicePaid": "3000.00",
+      "invoiceOutstanding": "0.00",
+      "paymentId": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+      "paymentApplied": "3000.00",
+      "paymentUnapplied": "0.00"
+    }
+  },
+  {
+    "id": "accounting/list-journal-entries",
+    "group": "mfin_accounting",
+    "group_title": "MFIN accounting and reports",
+    "name": "list_journal_entries",
+    "title": "List journal entries",
+    "summary": "Search journal entries, one page at a time.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_mfin_list_journal_entries",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/accounting/list-journal-entries",
+    "requires": "Journal Entries: Read",
+    "calls": "mfin.fn_mfin_list_journal_entries",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "mfin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_query": {
+          "search": "invoice",
+          "dateFrom": "2026-11-01",
+          "dateTo": "2026-11-30",
+          "page": 1,
+          "pageSize": 25
+        }
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": {
+      "rows": [
+        {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "entryNumber": "JE-2026-000001",
+          "entryDate": "2026-11-09",
+          "description": "Customer invoice",
+          "status": "POSTED"
+        }
+      ],
+      "total": 1,
+      "page": 1,
+      "pageSize": 25,
+      "currency": "INR"
+    }
+  },
+  {
+    "id": "accounting/general-ledger",
+    "group": "mfin_accounting",
+    "group_title": "MFIN accounting and reports",
+    "name": "general_ledger",
+    "title": "Read the general ledger",
+    "summary": "Read posted ledger lines with running balances, one page at a time.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_mfin_general_ledger",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/accounting/general-ledger",
+    "requires": "General Ledger: Read",
+    "calls": "mfin.fn_mfin_general_ledger",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "mfin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_query": {
+          "search": "invoice",
+          "dateFrom": "2026-11-01",
+          "dateTo": "2026-11-30",
+          "page": 1,
+          "pageSize": 25
+        }
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request. Example: the request body is not valid JSON."
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [],
+    "sample": {
+      "rows": [
+        {
+          "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+          "entryDate": "2026-11-09",
+          "entryNumber": "JE-2026-000001",
+          "accountCode": "1100",
+          "accountName": "Accounts Receivable",
+          "description": "Customer invoice",
+          "debit": 5000,
+          "credit": 0,
+          "balance": 5000
+        }
+      ],
+      "total": 1,
+      "page": 1,
+      "pageSize": 25,
+      "currency": "INR"
+    }
+  },
+  {
+    "id": "accounting/run-report",
+    "group": "mfin_accounting",
+    "group_title": "MFIN accounting and reports",
+    "name": "run_report",
+    "title": "Run a financial report",
+    "summary": "Run the trial balance, balance sheet, income statement, AR aging, AP aging or project margin report.",
+    "method": "POST",
+    "path": "/rest/v1/rpc/fn_mfin_run_report",
+    "docs_url": "https://druthion-one-docs.netlify.app/apis/accounting/run-report",
+    "requires": "Reports: Read",
+    "calls": "mfin.fn_mfin_run_report",
+    "needs_access_token": true,
+    "profile_header": "Content-Profile",
+    "profile": "mfin",
+    "success_status": 200,
+    "success_note": "Success",
+    "example": {
+      "query": {},
+      "body": {
+        "p_report_key": "trial-balance",
+        "p_query": {
+          "asOf": "2026-11-30",
+          "bookCode": "PRIMARY"
+        }
+      }
+    },
+    "error_responses": [
+      {
+        "status": 400,
+        "text": "Bad request"
+      },
+      {
+        "status": 401,
+        "text": "Not signed in. Your access token is missing or has expired. Refresh it and try again."
+      },
+      {
+        "status": 403,
+        "text": "Not allowed. Your role does not allow this."
+      },
+      {
+        "status": 404,
+        "text": "Not found. Check the parameter names and the Content-Profile header."
+      },
+      {
+        "status": 500,
+        "text": "Server error. Example. Try again, and contact support if it continues."
+      }
+    ],
+    "messages": [
+      {
+        "status": 400,
+        "text": "Unknown report \"{value}\"."
+      },
+      {
+        "status": 400,
+        "text": "The start date {value} is after the end date {value}."
+      }
+    ],
+    "sample": {
+      "columns": [],
+      "rows": [],
+      "caption": "Trial balance as of 30 Nov 2026",
+      "currency": "INR"
+    }
+  }
+]

@@ -1,0 +1,1 @@
+select public.t('a second run creates nothing', (select n from public._emp_after1) = (select count(*) from wfo.wfo_employee) and (select h from public._emp_after1) = (select md5(string_agg(employee_id::text || employee_number, ',' order by employee_id)) from wfo.wfo_employee));

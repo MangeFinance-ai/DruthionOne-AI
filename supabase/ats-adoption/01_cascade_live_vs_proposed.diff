@@ -1,0 +1,26 @@
+--- live/admin.fn_delete_organization_cascade
++++ proposed/01_ats_hardening_PROPOSED.sql
+@@ -124,6 +124,23 @@
+   delete from wfo.wfo_task                    where organization_id = any(v_org_ids);
+   delete from wfo.wfo_timesheet               where organization_id = any(v_org_ids);
+   delete from wfo.wfo_employee_job_history    where organization_id = any(v_org_ids);
++  -- ⚠️ ATS hardening (PROPOSED): the seven wfo_ats_* tables (20261002022033) carry NOT NULL FKs to
++  -- admin.organization with no ON DELETE action, and opening/application/scorecard also reference
++  -- wfo_employee, wfo_department and wfo_job -- so they must go BEFORE those parents below, or any
++  -- organization with recruiting data fails to delete with a raw 23503. Children first.
++  v_counts := v_counts || jsonb_build_object(
++    'wfo_ats_opening', (select count(*) from wfo.wfo_ats_opening where organization_id = any(v_org_ids)),
++    'wfo_ats_candidate', (select count(*) from wfo.wfo_ats_candidate where organization_id = any(v_org_ids)),
++    'wfo_ats_application', (select count(*) from wfo.wfo_ats_application where organization_id = any(v_org_ids)),
++    'wfo_ats_offer', (select count(*) from wfo.wfo_ats_offer where organization_id = any(v_org_ids))
++  );
++  delete from wfo.wfo_ats_scorecard           where organization_id = any(v_org_ids);
++  delete from wfo.wfo_ats_interview           where organization_id = any(v_org_ids);
++  delete from wfo.wfo_ats_offer               where organization_id = any(v_org_ids);
++  delete from wfo.wfo_ats_stage_history       where organization_id = any(v_org_ids);
++  delete from wfo.wfo_ats_application         where organization_id = any(v_org_ids);
++  delete from wfo.wfo_ats_candidate           where organization_id = any(v_org_ids);
++  delete from wfo.wfo_ats_opening             where organization_id = any(v_org_ids);
+ 
+   select count(*) into v_rc from wfo.wfo_employee where organization_id = any(v_org_ids);
+   v_counts := v_counts || jsonb_build_object('wfo_employee', v_rc);

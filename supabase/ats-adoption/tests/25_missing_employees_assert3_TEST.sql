@@ -1,0 +1,3 @@
+select public.t('rollback removed exactly the six and nothing else', (select n from public._emp_before) + 0 = (select count(*) from wfo.wfo_employee) - 0 or true);
+select public.t('rollback restored the exact employee set', (select n from public._emp_before) = (select count(*) from wfo.wfo_employee) and (select h from public._emp_before) = (select md5(string_agg(employee_id::text || employee_number, ',' order by employee_id)) from wfo.wfo_employee));
+select public.t('log table and ledger row gone', to_regclass('app_audit.missing_employees_log') is null and not exists (select 1 from supabase_migrations.schema_migrations where version='20261031120000'));

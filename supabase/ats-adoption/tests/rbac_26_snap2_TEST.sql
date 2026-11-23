@@ -1,0 +1,2 @@
+select public.t('26 rollback removed every guard and function', not exists (select 1 from pg_trigger where tgname like 'trg\_org\_admin\_lock\_%') and not exists (select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='admin' and p.proname like 'fn\_org\_admin\_lock\_%'));
+select public.t('rollback chain 26 then 24 restores the exact pre-24 state', public.n_rows() = (select v from public._snap_before));

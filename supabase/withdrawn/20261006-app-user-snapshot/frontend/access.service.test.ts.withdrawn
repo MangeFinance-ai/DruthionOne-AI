@@ -1,0 +1,67 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+const rpc = vi.fn()
+vi.mock('../../../lib/db', () => ({ dbRpc: (fn: string, args?: Record<string, unknown>) => rpc(fn, args) }))
+
+import { getAccessSnapshot, snapshotAuthorizedApplications, snapshotMemberships } from './access.service'
+import { describeSupabaseFailure } from '../../../lib/supabase-error'
+
+const snapshot = (over: Record<string, unknown> = {}) => ({
+  identity: { auth_user_id: 'u', user_id: 7, organization_id: 120, is_system_administrator: false },
+  has_access_anywhere: true,
+  organizations: [
+    { organization_id: 120, organization_name: 'B', organization_code: 'B', logo_path: null, logo_updated_at: null, status: true, is_primary: true, is_member: true },
+    { organization_id: 2, organization_name: 'A', organization_code: 'A', logo_path: null, logo_updated_at: null, status: true, is_primary: false, is_member: false },
+  ],
+  active_context: null, expanded_organization_id: 120,
+  applications: [{ application_id: 9, application_code: 'WFO', application_name: 'Workforce', route: null, is_default: true, modules: [] }],
+  ...over,
+})
+
+beforeEach(() => { rpc.mockReset(); vi.spyOn(console, 'error').mockImplementation(() => {}) })
+
+describe('getAccessSnapshot', () => {
+  it('sends ONLY an organization id -- never a user identity', async () => {
+    rpc.mockResolvedValue({ data: snapshot(), error: null, status: 200 })
+    await getAccessSnapshot(120)
+    expect(rpc).toHaveBeenCalledWith('fn_current_access_snapshot', { p_organization_id: 120 })
+    expect(JSON.stringify(rpc.mock.calls)).not.toMatch(/user_id|auth_user/)
+  })
+
+  it('shares one request between concurrent callers, and never serves a settled result again', async () => {
+    rpc.mockResolvedValue({ data: snapshot(), error: null, status: 200 })
+    await Promise.all([getAccessSnapshot(120), getAccessSnapshot(120)])
+    expect(rpc).toHaveBeenCalledTimes(1)
+    await getAccessSnapshot(120)
+    expect(rpc).toHaveBeenCalledTimes(2)
+  })
+
+  it('throws the database error and logs a record with operation, code, status and correlation id -- and nothing sensitive', async () => {
+    const err = { code: '42501', message: 'Account is not active', hint: 'access_snapshot:inactive_auth_user', details: 'correlation_id=123e4567-e89b-12d3-a456-426614174000' }
+    rpc.mockResolvedValue({ data: null, error: err, status: 403 })
+    await expect(getAccessSnapshot(null)).rejects.toBe(err)
+    const logged = String((console.error as ReturnType<typeof vi.fn>).mock.calls[0][1])
+    expect(JSON.parse(logged)).toEqual({ operation: 'rpc:fn_current_access_snapshot', code: '42501', status: 403, hint: 'access_snapshot:inactive_auth_user', correlation_id: '123e4567-e89b-12d3-a456-426614174000', message: 'Account is not active' })
+  })
+
+  it('fails closed on an empty or malformed snapshot', async () => {
+    rpc.mockResolvedValue({ data: null, error: null, status: 200 })
+    await expect(getAccessSnapshot(null)).rejects.toThrow(/malformed/)
+  })
+})
+
+describe('snapshot mappers', () => {
+  it('a non-administrator\'s memberships exclude an organization held only through a role', () => {
+    expect(snapshotMemberships(snapshot() as never, true).map((m) => m.organization_id)).toEqual([120])
+    expect(snapshotMemberships(snapshot() as never, false).map((m) => m.organization_id)).toEqual([120, 2])
+  })
+  it('authorized applications carry the default flag', () => {
+    expect(snapshotAuthorizedApplications(snapshot() as never)).toEqual([{ application_id: 9, application_code: 'WFO', application_name: 'Workforce', route: null, is_default: true }])
+  })
+})
+
+describe('describeSupabaseFailure', () => {
+  it('drops a message that names a relation or column', () => {
+    expect(describeSupabaseFailure('x', { code: '23502', message: 'null value in column "secret" of relation "t"' }).message).toBe('')
+  })
+})

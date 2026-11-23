@@ -1,0 +1,5 @@
+-- READ-ONLY. Run ONCE BEFORE applying file 43 and ONCE AFTER; every count and md5 must be identical (columns file 43 adds, the entity column of file 41 and the audit-stamp columns are removed from the md5). Nothing here writes.
+select 'wfo_payroll_component_config' as table_name, count(*) as row_count, md5(coalesce(string_agg((to_jsonb(t) - array['code','base_code','taxable','pre_tax','recurring','proratable','proration_rule','eligibility','gl_account_role','is_custom','cap_amount','legal_entity_uuid','updated_at','updated_by','updated_by_auth_user_id'])::text, '|' order by t.config_id), '')) as md5_untouched_columns from wfo.wfo_payroll_component_config t
+union all
+select 'wfo_employee_compensation' as table_name, count(*) as row_count, md5(coalesce(string_agg((to_jsonb(t) - array['frequency','source','legal_entity_uuid','updated_at','updated_by','updated_by_auth_user_id'])::text, '|' order by t.employee_compensation_id), '')) as md5_untouched_columns from wfo.wfo_employee_compensation t
+order by 1;

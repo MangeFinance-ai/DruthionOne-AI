@@ -1,0 +1,21 @@
+Live function definitions pulled read-only from production project ftvphmlllttgtpmmgzvp on 2026-10-30.
+Each .live.sql file is the exact output of pg_get_functiondef(oid), byte for byte, written without edits.
+md5 below = md5(pg_get_functiondef(oid)) as computed by the database; the same value is the md5 of the file contents.
+Use the md5 values in the preflight drift guards (named errors PAYROLL_TEMPLATE_DRIFT and PAYROLL_CASCADE_DRIFT).
+
+admin.fn_delete_organization_cascade(bigint,text,text)
+  file: live-snapshots/fn_delete_organization_cascade.live.sql
+  chars: 19663
+  md5: e7c832dd8d10eb10b42b5145f20f96cb
+mfin.fn_mfin_build_ar_invoice_render_model(uuid,uuid,jsonb)
+  file: live-snapshots/fn_mfin_build_ar_invoice_render_model.live.sql
+  chars: 8603
+  md5: a1b0f3e14def10ff2745068593daa0d9
+mfin.fn_mfin_rip_generate(date,bigint,uuid)
+  file: live-snapshots/fn_mfin_rip_generate.live.sql
+  chars: 3525
+  md5: f0bc2bd83f71e5e485272754534b56b6
+mfin.fn_mfin_save_recurring_invoice_schedule(jsonb)
+  file: live-snapshots/fn_mfin_save_recurring_invoice_schedule.live.sql
+  chars: 6407
+  md5: bf5e9841426d76ea1a9129c54e20d174

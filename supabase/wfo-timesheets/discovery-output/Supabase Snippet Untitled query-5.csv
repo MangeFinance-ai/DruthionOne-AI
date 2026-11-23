@@ -1,0 +1,9 @@
+table_name,column_name,is_nullable,data_type
+wfo_timesheet,created_by,YES,bigint
+wfo_timesheet,updated_by,YES,bigint
+wfo_timesheet,submitted_by,YES,bigint
+wfo_timesheet,decided_by,YES,bigint
+wfo_timesheet_entry,created_by,YES,bigint
+wfo_timesheet_entry,updated_by,YES,bigint
+wfo_timesheet_history,actor_user_id,YES,bigint
+wfo_timesheet_history,actor_auth_user_id,YES,uuid

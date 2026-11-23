@@ -1,0 +1,64 @@
+import { dbRpc } from '../../../lib/db'
+import { logOperationFailure } from '../../../lib/supabase-error'
+import type { GrantedApplication, GrantedInterface, GrantedModule, Organization, OrganizationMembership, AuthorizedApplication } from '../types/auth.types'
+
+/**
+ * The one post-login read of "who am I, where may I work, and what may I do there": admin.fn_current_access_snapshot
+ * (20261006100000). Identity is auth.uid() on the server -- this module never sends a user id. It replaces the browser-side
+ * reconstruction of RBAC from user_role / role_interface_privilege / organization_application / organization_role / role_application,
+ * which was keyed on the legacy numeric user_id and evaluated through RLS per row.
+ *
+ * ⚠️ `has_access_anywhere` means "anywhere" only when no organization was requested; with one it means "in that organization".
+ */
+export type AccessSnapshot = {
+  identity: { auth_user_id: string; user_id: number; organization_id: number | null; is_system_administrator: boolean }
+  has_access_anywhere: boolean
+  organizations: (Organization & { organization_code: string; logo_path: string | null; logo_updated_at: string | null; is_primary: boolean; is_member: boolean })[]
+  active_context: { active_organization_id: number | null; active_application_id: number | null } | null
+  expanded_organization_id: number | null
+  applications: (Omit<GrantedApplication, 'modules'> & {
+    is_default: boolean
+    modules: (Omit<GrantedModule, 'interfaces'> & { interfaces: (GrantedInterface & { privilege_codes: string[] })[] })[]
+  })[]
+}
+
+// Concurrent callers asking for the same organization share ONE request (sign-in, org switch and app switch fire several loaders at once).
+// Entries are removed on settle, so nothing is ever served stale.
+const inFlight = new Map<string, Promise<AccessSnapshot>>()
+
+export function getAccessSnapshot(organizationId: number | null = null): Promise<AccessSnapshot> {
+  const key = String(organizationId)
+  const existing = inFlight.get(key)
+  if (existing) return existing
+  const request = (async () => {
+    const { data, error, status } = await dbRpc('fn_current_access_snapshot', { p_organization_id: organizationId })
+    if (error) {
+      logOperationFailure('rpc:fn_current_access_snapshot', error, status)
+      throw error
+    }
+    const snapshot = data as unknown as AccessSnapshot | null
+    if (!snapshot || !Array.isArray(snapshot.organizations) || !Array.isArray(snapshot.applications) || !snapshot.identity) {
+      const malformed = new Error('The access snapshot was empty or malformed.')
+      logOperationFailure('rpc:fn_current_access_snapshot:shape', malformed, status)
+      throw malformed
+    }
+    return snapshot
+  })().finally(() => inFlight.delete(key))
+  inFlight.set(key, request)
+  return request
+}
+
+export const snapshotOrganizations = (s: AccessSnapshot): Organization[] =>
+  s.organizations.map((o) => ({ organization_id: o.organization_id, organization_name: o.organization_name, status: o.status }))
+
+/** `membershipsOnly`: a non-administrator's list is their active user_organization rows -- an organization they hold only a ROLE in (no membership) is the broken-account case AuthContext reports. */
+export const snapshotMemberships = (s: AccessSnapshot, membershipsOnly: boolean): OrganizationMembership[] =>
+  s.organizations.filter((o) => !membershipsOnly || o.is_member).map((o) => ({
+    user_organization_id: `snapshot:${o.organization_id}`, organization_id: o.organization_id, organization_name: o.organization_name,
+    organization_code: o.organization_code, logo_path: o.logo_path, logo_updated_at: o.logo_updated_at, status: o.status, is_primary: o.is_primary,
+  }))
+
+export const snapshotGrantedApplications = (s: AccessSnapshot): GrantedApplication[] => s.applications
+
+export const snapshotAuthorizedApplications = (s: AccessSnapshot): AuthorizedApplication[] =>
+  s.applications.map((a) => ({ application_id: a.application_id, application_code: a.application_code, application_name: a.application_name, route: a.route ?? null, is_default: a.is_default }))

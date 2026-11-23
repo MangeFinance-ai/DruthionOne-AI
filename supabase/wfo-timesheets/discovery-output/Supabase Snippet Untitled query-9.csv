@@ -1,0 +1,14 @@
+table_schema,table_name
+wfo,wfo_holiday
+wfo,wfo_holiday_calendar
+wfo,wfo_leave_l2_install
+wfo,wfo_leave_ledger
+wfo,wfo_leave_policy
+wfo,wfo_leave_request
+wfo,wfo_leave_request_history
+wfo,wfo_leave_type
+wfo,wfo_payroll_component_config
+wfo,wfo_payroll_run
+wfo,wfo_payslip
+wfo,wfo_payslip_deduction
+wfo,wfo_payslip_earning

@@ -1,0 +1,12 @@
+schema_name,function_name,arguments,security_definer
+admin,fn_caller_user_id,,true
+wfo,fn_my_timesheet,p_week_start date,true
+wfo,fn_review_timesheet,"p_timesheet_id uuid, p_decision text, p_reason text",true
+wfo,fn_save_my_timesheet,"p_week_start date, p_entries jsonb, p_note text",true
+wfo,fn_submit_my_timesheet,p_week_start date,true
+wfo,fn_team_timesheets,"p_week_start date, p_status text",true
+wfo,fn_wfo_operations_stamp_audit,,true
+wfo,fn_wfo_timesheet_entry_guard,,true
+wfo,fn_wfo_timesheet_entry_total,,true
+wfo,fn_wfo_timesheet_guard,,true
+wfo,fn_wfo_timesheet_record_history,,true

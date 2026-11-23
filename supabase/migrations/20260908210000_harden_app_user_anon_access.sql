@@ -1,0 +1,16 @@
+-- Hardens admin.app_user against anon access. This table has no legitimate public
+-- surface in this application (App Users are provisioned only by an authorized administrator,
+-- through the existing RLS-gated insert/update/delete policies and the set-temporary-password
+-- Edge Function's Enable-Login flow -- there is no public self-service signup).
+--
+-- anon currently holds a blanket table-level grant (INSERT/SELECT/UPDATE/DELETE/...) left over
+-- from the project's original setup. Row Level Security already blocks anon from doing anything
+-- meaningful with it (app_user_select/insert/update/delete all require `authenticated` or a
+-- resolvable app_user row), but that's a second line of defense, not a reason to leave the raw
+-- grant in place -- revoking it removes the surface outright instead of relying solely on RLS
+-- policies never changing.
+--
+-- Verified via pg_trigger before writing this: no trigger on admin.app_user or
+-- auth.users creates an auth.users row from an app_user insert (or vice versa) -- there was
+-- never one to remove.
+revoke all on admin.app_user from anon;

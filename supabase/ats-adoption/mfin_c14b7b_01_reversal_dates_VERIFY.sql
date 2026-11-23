@@ -1,0 +1,6 @@
+-- Read-only verify for mfin_c14b7b_01_reversal_dates_PROPOSED.sql. Selects only.
+-- Before: 87bb22ef… / 9ff00b3a… / 7ccee1c8… / cb8138c2…
+-- After:  9d86bc0c… / f71dd663… / 975983f3… / 46e5a608…
+select p.oid::regprocedure as fn, md5(p.prosrc) as md5, position(E'\r' in p.prosrc) > 0 as has_cr, p.prosrc like '%i.posting_date%' as reads_posting_date
+from pg_proc p where p.oid in ('mfin.fn_mfin_void_ar_invoice(jsonb)'::regprocedure, 'mfin.fn_mfin_void_ap_invoice(jsonb)'::regprocedure,
+  'mfin.fn_mfin_create_ar_credit_note(jsonb,jsonb)'::regprocedure, 'mfin.fn_mfin_create_ap_credit_note(jsonb,jsonb)'::regprocedure) order by 1;

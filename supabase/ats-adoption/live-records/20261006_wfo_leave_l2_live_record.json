@@ -1,0 +1,3429 @@
+{
+  "record_type": "live schema adoption; documentation only",
+  "execution": "RECORD ONLY. Never apply or replay this file as SQL.",
+  "captured_from": "supabase/wfo-timesheets/discovery-output/discovery-all.csv",
+  "captured_on": "2026-10-22",
+  "tables": [
+    {
+      "name": "wfo_holiday",
+      "schema": "wfo",
+      "relkind": "r",
+      "rls_forced": false,
+      "rls_enabled": true
+    },
+    {
+      "name": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "relkind": "r",
+      "rls_forced": false,
+      "rls_enabled": true
+    },
+    {
+      "name": "wfo_leave_l2_install",
+      "schema": "wfo",
+      "relkind": "r",
+      "rls_forced": false,
+      "rls_enabled": true
+    },
+    {
+      "name": "wfo_leave_ledger",
+      "schema": "wfo",
+      "relkind": "r",
+      "rls_forced": false,
+      "rls_enabled": true
+    },
+    {
+      "name": "wfo_leave_policy",
+      "schema": "wfo",
+      "relkind": "r",
+      "rls_forced": false,
+      "rls_enabled": true
+    },
+    {
+      "name": "wfo_leave_request",
+      "schema": "wfo",
+      "relkind": "r",
+      "rls_forced": false,
+      "rls_enabled": true
+    },
+    {
+      "name": "wfo_leave_request_history",
+      "schema": "wfo",
+      "relkind": "r",
+      "rls_forced": false,
+      "rls_enabled": true
+    },
+    {
+      "name": "wfo_leave_type",
+      "schema": "wfo",
+      "relkind": "r",
+      "rls_forced": false,
+      "rls_enabled": true
+    }
+  ],
+  "columns": [
+    {
+      "name": "holiday_id",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "default": "gen_random_uuid()",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 1,
+      "numeric_precision": null
+    },
+    {
+      "name": "organization_id",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "numeric_scale": 0,
+      "ordinal_position": 2,
+      "numeric_precision": 64
+    },
+    {
+      "name": "holiday_calendar_id",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 3,
+      "numeric_precision": null
+    },
+    {
+      "name": "holiday_date",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "date",
+      "data_type": "date",
+      "numeric_scale": null,
+      "ordinal_position": 4,
+      "numeric_precision": null
+    },
+    {
+      "name": "holiday_name",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 5,
+      "numeric_precision": null
+    },
+    {
+      "name": "is_optional",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "default": "false",
+      "nullable": "NO",
+      "udt_name": "bool",
+      "data_type": "boolean",
+      "numeric_scale": null,
+      "ordinal_position": 6,
+      "numeric_precision": null
+    },
+    {
+      "name": "is_active",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "default": "true",
+      "nullable": "NO",
+      "udt_name": "bool",
+      "data_type": "boolean",
+      "numeric_scale": null,
+      "ordinal_position": 7,
+      "numeric_precision": null
+    },
+    {
+      "name": "created_at",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "default": "now()",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 8,
+      "numeric_precision": null
+    },
+    {
+      "name": "created_by",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 9,
+      "numeric_precision": null
+    },
+    {
+      "name": "updated_at",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "default": "now()",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 10,
+      "numeric_precision": null
+    },
+    {
+      "name": "updated_by",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 11,
+      "numeric_precision": null
+    },
+    {
+      "name": "holiday_calendar_id",
+      "table": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "default": "gen_random_uuid()",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 1,
+      "numeric_precision": null
+    },
+    {
+      "name": "organization_id",
+      "table": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "numeric_scale": 0,
+      "ordinal_position": 2,
+      "numeric_precision": 64
+    },
+    {
+      "name": "country_id",
+      "table": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "numeric_scale": 0,
+      "ordinal_position": 3,
+      "numeric_precision": 64
+    },
+    {
+      "name": "weekend_days",
+      "table": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "default": "'{6,7}'::smallint[]",
+      "nullable": "NO",
+      "udt_name": "_int2",
+      "data_type": "ARRAY",
+      "numeric_scale": null,
+      "ordinal_position": 4,
+      "numeric_precision": null
+    },
+    {
+      "name": "is_active",
+      "table": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "default": "true",
+      "nullable": "NO",
+      "udt_name": "bool",
+      "data_type": "boolean",
+      "numeric_scale": null,
+      "ordinal_position": 5,
+      "numeric_precision": null
+    },
+    {
+      "name": "created_at",
+      "table": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "default": "now()",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 6,
+      "numeric_precision": null
+    },
+    {
+      "name": "created_by",
+      "table": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 7,
+      "numeric_precision": null
+    },
+    {
+      "name": "updated_at",
+      "table": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "default": "now()",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 8,
+      "numeric_precision": null
+    },
+    {
+      "name": "updated_by",
+      "table": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 9,
+      "numeric_precision": null
+    },
+    {
+      "name": "installed_at",
+      "table": "wfo_leave_l2_install",
+      "schema": "wfo",
+      "default": "now()",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 1,
+      "numeric_precision": null
+    },
+    {
+      "name": "prior_policies",
+      "table": "wfo_leave_l2_install",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "jsonb",
+      "data_type": "jsonb",
+      "numeric_scale": null,
+      "ordinal_position": 2,
+      "numeric_precision": null
+    },
+    {
+      "name": "prior_grants",
+      "table": "wfo_leave_l2_install",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "jsonb",
+      "data_type": "jsonb",
+      "numeric_scale": null,
+      "ordinal_position": 3,
+      "numeric_precision": null
+    },
+    {
+      "name": "created_guards",
+      "table": "wfo_leave_l2_install",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "_text",
+      "data_type": "ARRAY",
+      "numeric_scale": null,
+      "ordinal_position": 4,
+      "numeric_precision": null
+    },
+    {
+      "name": "prior_shape",
+      "table": "wfo_leave_l2_install",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 5,
+      "numeric_precision": null
+    },
+    {
+      "name": "ledger_entry_id",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "default": "gen_random_uuid()",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 1,
+      "numeric_precision": null
+    },
+    {
+      "name": "organization_id",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "numeric_scale": 0,
+      "ordinal_position": 2,
+      "numeric_precision": 64
+    },
+    {
+      "name": "employee_id",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 3,
+      "numeric_precision": null
+    },
+    {
+      "name": "leave_type_id",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 4,
+      "numeric_precision": null
+    },
+    {
+      "name": "leave_year",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "int4",
+      "data_type": "integer",
+      "numeric_scale": 0,
+      "ordinal_position": 5,
+      "numeric_precision": 32
+    },
+    {
+      "name": "entry_type",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 6,
+      "numeric_precision": null
+    },
+    {
+      "name": "amount",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "numeric",
+      "data_type": "numeric",
+      "numeric_scale": 2,
+      "ordinal_position": 7,
+      "numeric_precision": 7
+    },
+    {
+      "name": "leave_request_id",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 8,
+      "numeric_precision": null
+    },
+    {
+      "name": "leave_policy_id",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 9,
+      "numeric_precision": null
+    },
+    {
+      "name": "reason",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 10,
+      "numeric_precision": null
+    },
+    {
+      "name": "client_request_id",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 11,
+      "numeric_precision": null
+    },
+    {
+      "name": "created_at",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "default": "now()",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 12,
+      "numeric_precision": null
+    },
+    {
+      "name": "created_by",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 13,
+      "numeric_precision": null
+    },
+    {
+      "name": "leave_policy_id",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": "gen_random_uuid()",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 1,
+      "numeric_precision": null
+    },
+    {
+      "name": "organization_id",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "numeric_scale": 0,
+      "ordinal_position": 2,
+      "numeric_precision": 64
+    },
+    {
+      "name": "leave_type_id",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 3,
+      "numeric_precision": null
+    },
+    {
+      "name": "country_id",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "numeric_scale": 0,
+      "ordinal_position": 4,
+      "numeric_precision": 64
+    },
+    {
+      "name": "employment_type",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 5,
+      "numeric_precision": null
+    },
+    {
+      "name": "effective_from",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "date",
+      "data_type": "date",
+      "numeric_scale": null,
+      "ordinal_position": 6,
+      "numeric_precision": null
+    },
+    {
+      "name": "effective_to",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "date",
+      "data_type": "date",
+      "numeric_scale": null,
+      "ordinal_position": 7,
+      "numeric_precision": null
+    },
+    {
+      "name": "annual_entitlement",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "numeric",
+      "data_type": "numeric",
+      "numeric_scale": 2,
+      "ordinal_position": 8,
+      "numeric_precision": 6
+    },
+    {
+      "name": "carry_forward_max",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": "0",
+      "nullable": "NO",
+      "udt_name": "numeric",
+      "data_type": "numeric",
+      "numeric_scale": 2,
+      "ordinal_position": 9,
+      "numeric_precision": 6
+    },
+    {
+      "name": "allow_negative",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": "false",
+      "nullable": "NO",
+      "udt_name": "bool",
+      "data_type": "boolean",
+      "numeric_scale": null,
+      "ordinal_position": 10,
+      "numeric_precision": null
+    },
+    {
+      "name": "year_start_month",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": "1",
+      "nullable": "NO",
+      "udt_name": "int2",
+      "data_type": "smallint",
+      "numeric_scale": 0,
+      "ordinal_position": 11,
+      "numeric_precision": 16
+    },
+    {
+      "name": "created_at",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": "now()",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 12,
+      "numeric_precision": null
+    },
+    {
+      "name": "created_by",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 13,
+      "numeric_precision": null
+    },
+    {
+      "name": "updated_at",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": "now()",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 14,
+      "numeric_precision": null
+    },
+    {
+      "name": "updated_by",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 15,
+      "numeric_precision": null
+    },
+    {
+      "name": "leave_request_id",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": "gen_random_uuid()",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 1,
+      "numeric_precision": null
+    },
+    {
+      "name": "organization_id",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "numeric_scale": 0,
+      "ordinal_position": 2,
+      "numeric_precision": 64
+    },
+    {
+      "name": "employee_id",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 3,
+      "numeric_precision": null
+    },
+    {
+      "name": "leave_type",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": "'annual'::text",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 4,
+      "numeric_precision": null
+    },
+    {
+      "name": "start_date",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "date",
+      "data_type": "date",
+      "numeric_scale": null,
+      "ordinal_position": 5,
+      "numeric_precision": null
+    },
+    {
+      "name": "end_date",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "date",
+      "data_type": "date",
+      "numeric_scale": null,
+      "ordinal_position": 6,
+      "numeric_precision": null
+    },
+    {
+      "name": "days",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "numeric",
+      "data_type": "numeric",
+      "numeric_scale": null,
+      "ordinal_position": 7,
+      "numeric_precision": null
+    },
+    {
+      "name": "reason",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 8,
+      "numeric_precision": null
+    },
+    {
+      "name": "status",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": "'pending'::text",
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 9,
+      "numeric_precision": null
+    },
+    {
+      "name": "decided_at",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 10,
+      "numeric_precision": null
+    },
+    {
+      "name": "decision_note",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 11,
+      "numeric_precision": null
+    },
+    {
+      "name": "created_at",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": "now()",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 12,
+      "numeric_precision": null
+    },
+    {
+      "name": "updated_at",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": "now()",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 13,
+      "numeric_precision": null
+    },
+    {
+      "name": "created_by",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "numeric_scale": 0,
+      "ordinal_position": 14,
+      "numeric_precision": 64
+    },
+    {
+      "name": "updated_by",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "numeric_scale": 0,
+      "ordinal_position": 15,
+      "numeric_precision": 64
+    },
+    {
+      "name": "leave_type_id",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 16,
+      "numeric_precision": null
+    },
+    {
+      "name": "leave_policy_id",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 17,
+      "numeric_precision": null
+    },
+    {
+      "name": "holiday_calendar_id",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 18,
+      "numeric_precision": null
+    },
+    {
+      "name": "leave_year",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "int4",
+      "data_type": "integer",
+      "numeric_scale": 0,
+      "ordinal_position": 19,
+      "numeric_precision": 32
+    },
+    {
+      "name": "client_request_id",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 20,
+      "numeric_precision": null
+    },
+    {
+      "name": "revision_number",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": "1",
+      "nullable": "NO",
+      "udt_name": "int4",
+      "data_type": "integer",
+      "numeric_scale": 0,
+      "ordinal_position": 21,
+      "numeric_precision": 32
+    },
+    {
+      "name": "submitted_at",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": "now()",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 22,
+      "numeric_precision": null
+    },
+    {
+      "name": "decided_by",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 23,
+      "numeric_precision": null
+    },
+    {
+      "name": "cancelled_at",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 24,
+      "numeric_precision": null
+    },
+    {
+      "name": "cancelled_by",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 25,
+      "numeric_precision": null
+    },
+    {
+      "name": "cancellation_reason",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 26,
+      "numeric_precision": null
+    },
+    {
+      "name": "created_by_auth_user_id",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 27,
+      "numeric_precision": null
+    },
+    {
+      "name": "updated_by_auth_user_id",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 28,
+      "numeric_precision": null
+    },
+    {
+      "name": "history_id",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "default": "gen_random_uuid()",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 1,
+      "numeric_precision": null
+    },
+    {
+      "name": "organization_id",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "numeric_scale": 0,
+      "ordinal_position": 2,
+      "numeric_precision": 64
+    },
+    {
+      "name": "leave_request_id",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 3,
+      "numeric_precision": null
+    },
+    {
+      "name": "employee_id",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 4,
+      "numeric_precision": null
+    },
+    {
+      "name": "event_type",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 5,
+      "numeric_precision": null
+    },
+    {
+      "name": "from_status",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 6,
+      "numeric_precision": null
+    },
+    {
+      "name": "to_status",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 7,
+      "numeric_precision": null
+    },
+    {
+      "name": "revision_number",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "int4",
+      "data_type": "integer",
+      "numeric_scale": 0,
+      "ordinal_position": 8,
+      "numeric_precision": 32
+    },
+    {
+      "name": "reason",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 9,
+      "numeric_precision": null
+    },
+    {
+      "name": "actor_auth_user_id",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 10,
+      "numeric_precision": null
+    },
+    {
+      "name": "actor_employee_id",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 11,
+      "numeric_precision": null
+    },
+    {
+      "name": "occurred_at",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "default": "now()",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 12,
+      "numeric_precision": null
+    },
+    {
+      "name": "leave_type_id",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "default": "gen_random_uuid()",
+      "nullable": "NO",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 1,
+      "numeric_precision": null
+    },
+    {
+      "name": "organization_id",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "int8",
+      "data_type": "bigint",
+      "numeric_scale": 0,
+      "ordinal_position": 2,
+      "numeric_precision": 64
+    },
+    {
+      "name": "leave_type_code",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 3,
+      "numeric_precision": null
+    },
+    {
+      "name": "leave_type_name",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "NO",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 4,
+      "numeric_precision": null
+    },
+    {
+      "name": "description",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "text",
+      "data_type": "text",
+      "numeric_scale": null,
+      "ordinal_position": 5,
+      "numeric_precision": null
+    },
+    {
+      "name": "is_paid",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "default": "true",
+      "nullable": "NO",
+      "udt_name": "bool",
+      "data_type": "boolean",
+      "numeric_scale": null,
+      "ordinal_position": 6,
+      "numeric_precision": null
+    },
+    {
+      "name": "is_active",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "default": "true",
+      "nullable": "NO",
+      "udt_name": "bool",
+      "data_type": "boolean",
+      "numeric_scale": null,
+      "ordinal_position": 7,
+      "numeric_precision": null
+    },
+    {
+      "name": "requires_attachment",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "default": "false",
+      "nullable": "NO",
+      "udt_name": "bool",
+      "data_type": "boolean",
+      "numeric_scale": null,
+      "ordinal_position": 8,
+      "numeric_precision": null
+    },
+    {
+      "name": "min_notice_days",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "default": "0",
+      "nullable": "NO",
+      "udt_name": "int4",
+      "data_type": "integer",
+      "numeric_scale": 0,
+      "ordinal_position": 9,
+      "numeric_precision": 32
+    },
+    {
+      "name": "max_consecutive_days",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "int4",
+      "data_type": "integer",
+      "numeric_scale": 0,
+      "ordinal_position": 10,
+      "numeric_precision": 32
+    },
+    {
+      "name": "created_at",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "default": "now()",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 11,
+      "numeric_precision": null
+    },
+    {
+      "name": "created_by",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 12,
+      "numeric_precision": null
+    },
+    {
+      "name": "updated_at",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "default": "now()",
+      "nullable": "NO",
+      "udt_name": "timestamptz",
+      "data_type": "timestamp with time zone",
+      "numeric_scale": null,
+      "ordinal_position": 13,
+      "numeric_precision": null
+    },
+    {
+      "name": "updated_by",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "default": null,
+      "nullable": "YES",
+      "udt_name": "uuid",
+      "data_type": "uuid",
+      "numeric_scale": null,
+      "ordinal_position": 14,
+      "numeric_precision": null
+    }
+  ],
+  "constraints": [
+    {
+      "name": "wfo_holiday_calendar_date_key",
+      "type": "u",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "UNIQUE (organization_id, holiday_calendar_id, holiday_date)"
+    },
+    {
+      "name": "wfo_holiday_calendar_fkey",
+      "type": "f",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id, holiday_calendar_id) REFERENCES wfo.wfo_holiday_calendar(organization_id, holiday_calendar_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_holiday_name_check",
+      "type": "c",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (btrim(holiday_name) <> ''::text AND char_length(holiday_name) <= 120)"
+    },
+    {
+      "name": "wfo_holiday_org_id_key",
+      "type": "u",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "UNIQUE (organization_id, holiday_id)"
+    },
+    {
+      "name": "wfo_holiday_organization_fkey",
+      "type": "f",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id) REFERENCES admin.organization(organization_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_holiday_pkey",
+      "type": "p",
+      "table": "wfo_holiday",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "PRIMARY KEY (holiday_id)"
+    },
+    {
+      "name": "wfo_holiday_calendar_country_fkey",
+      "type": "f",
+      "table": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (country_id) REFERENCES admin.country(country_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_holiday_calendar_org_id_key",
+      "type": "u",
+      "table": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "UNIQUE (organization_id, holiday_calendar_id)"
+    },
+    {
+      "name": "wfo_holiday_calendar_organization_fkey",
+      "type": "f",
+      "table": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id) REFERENCES admin.organization(organization_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_holiday_calendar_pkey",
+      "type": "p",
+      "table": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "PRIMARY KEY (holiday_calendar_id)"
+    },
+    {
+      "name": "wfo_holiday_calendar_weekend_days_check",
+      "type": "c",
+      "table": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (COALESCE(array_ndims(weekend_days), 1) = 1 AND weekend_days <@ '{1,2,3,4,5,6,7}'::smallint[] AND cardinality(weekend_days) <= 6)"
+    },
+    {
+      "name": "wfo_leave_ledger_amount_sign_check",
+      "type": "c",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (\nCASE entry_type\n    WHEN 'USAGE'::text THEN amount < 0::numeric\n    WHEN 'EXPIRY'::text THEN amount < 0::numeric\n    WHEN 'ADJUSTMENT'::text THEN amount <> 0::numeric\n    ELSE amount > 0::numeric\nEND)"
+    },
+    {
+      "name": "wfo_leave_ledger_employee_fkey",
+      "type": "f",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id, employee_id) REFERENCES wfo.wfo_employee(organization_id, employee_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_leave_ledger_entry_type_check",
+      "type": "c",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (entry_type = ANY (ARRAY['OPENING'::text, 'ENTITLEMENT'::text, 'CARRY_FORWARD'::text, 'ADJUSTMENT'::text, 'USAGE'::text, 'USAGE_REVERSAL'::text, 'EXPIRY'::text]))"
+    },
+    {
+      "name": "wfo_leave_ledger_leave_policy_fkey",
+      "type": "f",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id, leave_policy_id) REFERENCES wfo.wfo_leave_policy(organization_id, leave_policy_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_leave_ledger_leave_request_fkey",
+      "type": "f",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id, leave_request_id) REFERENCES wfo.wfo_leave_request(organization_id, leave_request_id) ON DELETE CASCADE"
+    },
+    {
+      "name": "wfo_leave_ledger_leave_type_fkey",
+      "type": "f",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id, leave_type_id) REFERENCES wfo.wfo_leave_type(organization_id, leave_type_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_leave_ledger_organization_fkey",
+      "type": "f",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id) REFERENCES admin.organization(organization_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_leave_ledger_pkey",
+      "type": "p",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "PRIMARY KEY (ledger_entry_id)"
+    },
+    {
+      "name": "wfo_leave_ledger_reason_check",
+      "type": "c",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK ((entry_type = ANY (ARRAY['ENTITLEMENT'::text, 'USAGE'::text, 'USAGE_REVERSAL'::text])) OR btrim(COALESCE(reason, ''::text)) <> ''::text AND char_length(reason) <= 2000)"
+    },
+    {
+      "name": "wfo_leave_ledger_request_link_check",
+      "type": "c",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK ((entry_type = ANY (ARRAY['USAGE'::text, 'USAGE_REVERSAL'::text])) = (leave_request_id IS NOT NULL))"
+    },
+    {
+      "name": "wfo_leave_ledger_year_check",
+      "type": "c",
+      "table": "wfo_leave_ledger",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (leave_year >= 2000 AND leave_year <= 2100)"
+    },
+    {
+      "name": "wfo_leave_policy_carry_forward_check",
+      "type": "c",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (carry_forward_max >= 0::numeric AND carry_forward_max <= 366::numeric)"
+    },
+    {
+      "name": "wfo_leave_policy_country_fkey",
+      "type": "f",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (country_id) REFERENCES admin.country(country_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_leave_policy_dates_check",
+      "type": "c",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (effective_to IS NULL OR effective_to >= effective_from)"
+    },
+    {
+      "name": "wfo_leave_policy_employment_type_check",
+      "type": "c",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (employment_type IS NULL OR employment_type = btrim(employment_type) AND employment_type <> ''::text AND char_length(employment_type) <= 60)"
+    },
+    {
+      "name": "wfo_leave_policy_entitlement_check",
+      "type": "c",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (annual_entitlement >= 0::numeric AND annual_entitlement <= 366::numeric)"
+    },
+    {
+      "name": "wfo_leave_policy_leave_type_fkey",
+      "type": "f",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id, leave_type_id) REFERENCES wfo.wfo_leave_type(organization_id, leave_type_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_leave_policy_org_id_key",
+      "type": "u",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "UNIQUE (organization_id, leave_policy_id)"
+    },
+    {
+      "name": "wfo_leave_policy_organization_fkey",
+      "type": "f",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id) REFERENCES admin.organization(organization_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_leave_policy_pkey",
+      "type": "p",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "PRIMARY KEY (leave_policy_id)"
+    },
+    {
+      "name": "wfo_leave_policy_year_start_month_check",
+      "type": "c",
+      "table": "wfo_leave_policy",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (year_start_month >= 1 AND year_start_month <= 12)"
+    },
+    {
+      "name": "wfo_leave_request_calendar_fkey",
+      "type": "f",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id, holiday_calendar_id) REFERENCES wfo.wfo_holiday_calendar(organization_id, holiday_calendar_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_leave_request_client_request_key",
+      "type": "u",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "UNIQUE (organization_id, client_request_id)"
+    },
+    {
+      "name": "wfo_leave_request_created_by_auth_user_id_fkey",
+      "type": "f",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (created_by_auth_user_id) REFERENCES auth.users(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "wfo_leave_request_days_check",
+      "type": "c",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (days > 0::numeric)"
+    },
+    {
+      "name": "wfo_leave_request_days_within_period",
+      "type": "c",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (days <= (end_date - start_date + 1)::numeric)"
+    },
+    {
+      "name": "wfo_leave_request_employee_fkey",
+      "type": "f",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id, employee_id) REFERENCES wfo.wfo_employee(organization_id, employee_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_leave_request_employee_fkey_l2",
+      "type": "f",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id, employee_id) REFERENCES wfo.wfo_employee(organization_id, employee_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_leave_request_leave_policy_fkey",
+      "type": "f",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id, leave_policy_id) REFERENCES wfo.wfo_leave_policy(organization_id, leave_policy_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_leave_request_leave_type_fkey",
+      "type": "f",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id, leave_type_id) REFERENCES wfo.wfo_leave_type(organization_id, leave_type_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_leave_request_org_id_key",
+      "type": "u",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "UNIQUE (organization_id, leave_request_id)"
+    },
+    {
+      "name": "wfo_leave_request_organization_id_fkey",
+      "type": "f",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id) REFERENCES admin.organization(organization_id)"
+    },
+    {
+      "name": "wfo_leave_request_pkey",
+      "type": "p",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "PRIMARY KEY (leave_request_id)"
+    },
+    {
+      "name": "wfo_leave_request_reason_check",
+      "type": "c",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (reason IS NULL OR char_length(reason) <= 2000)"
+    },
+    {
+      "name": "wfo_leave_request_revision_check",
+      "type": "c",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (revision_number >= 1)"
+    },
+    {
+      "name": "wfo_leave_request_state_check",
+      "type": "c",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (status = 'pending'::text AND decided_at IS NULL AND decided_by IS NULL AND cancelled_at IS NULL AND cancelled_by IS NULL OR status = 'approved'::text AND decided_at IS NOT NULL AND decided_by IS NOT NULL AND cancelled_at IS NULL OR status = 'rejected'::text AND decided_at IS NOT NULL AND decided_by IS NOT NULL AND cancelled_at IS NULL AND btrim(COALESCE(decision_note, ''::text)) <> ''::text OR status = 'cancelled'::text AND cancelled_at IS NOT NULL AND cancelled_by IS NOT NULL)"
+    },
+    {
+      "name": "wfo_leave_request_status_check",
+      "type": "c",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text, 'cancelled'::text]))"
+    },
+    {
+      "name": "wfo_leave_request_status_v1_check",
+      "type": "c",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text, 'cancelled'::text]))"
+    },
+    {
+      "name": "wfo_leave_request_updated_by_auth_user_id_fkey",
+      "type": "f",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (updated_by_auth_user_id) REFERENCES auth.users(id) ON DELETE SET NULL"
+    },
+    {
+      "name": "wfo_leave_request_whole_days_check",
+      "type": "c",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (days = trunc(days))"
+    },
+    {
+      "name": "wfo_leave_request_year_check",
+      "type": "c",
+      "table": "wfo_leave_request",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (leave_year >= 2000 AND leave_year <= 2100)"
+    },
+    {
+      "name": "wfo_leave_request_history_event_check",
+      "type": "c",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (event_type = ANY (ARRAY['SUBMITTED'::text, 'APPROVED'::text, 'REJECTED'::text, 'CANCELLED'::text]))"
+    },
+    {
+      "name": "wfo_leave_request_history_organization_fkey",
+      "type": "f",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id) REFERENCES admin.organization(organization_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_leave_request_history_pkey",
+      "type": "p",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "PRIMARY KEY (history_id)"
+    },
+    {
+      "name": "wfo_leave_request_history_request_fkey",
+      "type": "f",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id, leave_request_id) REFERENCES wfo.wfo_leave_request(organization_id, leave_request_id) ON DELETE CASCADE"
+    },
+    {
+      "name": "wfo_leave_request_history_status_check",
+      "type": "c",
+      "table": "wfo_leave_request_history",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK ((to_status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text, 'cancelled'::text])) AND (from_status IS NULL OR (from_status = ANY (ARRAY['pending'::text, 'approved'::text]))))"
+    },
+    {
+      "name": "wfo_leave_type_code_check",
+      "type": "c",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (leave_type_code ~ '^[A-Z][A-Z0-9_]{1,39}$'::text)"
+    },
+    {
+      "name": "wfo_leave_type_description_check",
+      "type": "c",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (description IS NULL OR char_length(description) <= 2000)"
+    },
+    {
+      "name": "wfo_leave_type_max_consecutive_check",
+      "type": "c",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (max_consecutive_days IS NULL OR max_consecutive_days >= 1 AND max_consecutive_days <= 366)"
+    },
+    {
+      "name": "wfo_leave_type_min_notice_check",
+      "type": "c",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (min_notice_days >= 0 AND min_notice_days <= 365)"
+    },
+    {
+      "name": "wfo_leave_type_name_check",
+      "type": "c",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "CHECK (btrim(leave_type_name) <> ''::text AND char_length(leave_type_name) <= 120)"
+    },
+    {
+      "name": "wfo_leave_type_org_code_key",
+      "type": "u",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "UNIQUE (organization_id, leave_type_code)"
+    },
+    {
+      "name": "wfo_leave_type_org_id_key",
+      "type": "u",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "UNIQUE (organization_id, leave_type_id)"
+    },
+    {
+      "name": "wfo_leave_type_organization_fkey",
+      "type": "f",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "FOREIGN KEY (organization_id) REFERENCES admin.organization(organization_id) ON DELETE RESTRICT"
+    },
+    {
+      "name": "wfo_leave_type_pkey",
+      "type": "p",
+      "table": "wfo_leave_type",
+      "schema": "wfo",
+      "validated": true,
+      "definition": "PRIMARY KEY (leave_type_id)"
+    }
+  ],
+  "triggers": [
+    {
+      "table": "wfo_holiday",
+      "trigger": "trg_wfo_holiday_guard",
+      "function": "fn_wfo_leave_config_guard",
+      "function_md5": "09c961665260861a803c496db2c81ecf",
+      "table_schema": "wfo",
+      "function_schema": "wfo",
+      "trigger_definition": "CREATE TRIGGER trg_wfo_holiday_guard BEFORE INSERT OR UPDATE ON wfo.wfo_holiday FOR EACH ROW EXECUTE FUNCTION wfo.fn_wfo_leave_config_guard('holiday_calendar_id')",
+      "function_definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_leave_config_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'pg_temp'\nAS $function$\ndeclare\n  v_col text;\nbegin\n  if tg_op = 'INSERT' then\n    new.created_at := now();\n    new.created_by := auth.uid();\n  else\n    if new.organization_id is distinct from old.organization_id then\n      raise exception 'Organization ownership of leave configuration cannot be changed.' using errcode = '42501';\n    end if;\n    foreach v_col in array tg_argv loop\n      if (to_jsonb(new) -> v_col) is distinct from (to_jsonb(old) -> v_col) then\n        raise exception '% cannot be changed after creation.', v_col using errcode = '23514';\n      end if;\n    end loop;\n    new.created_at := old.created_at;\n    new.created_by := old.created_by;\n  end if;\n  new.updated_at := now();\n  new.updated_by := auth.uid();\n  return new;\nend $function$\n"
+    },
+    {
+      "table": "wfo_holiday_calendar",
+      "trigger": "trg_wfo_holiday_calendar_guard",
+      "function": "fn_wfo_leave_config_guard",
+      "function_md5": "09c961665260861a803c496db2c81ecf",
+      "table_schema": "wfo",
+      "function_schema": "wfo",
+      "trigger_definition": "CREATE TRIGGER trg_wfo_holiday_calendar_guard BEFORE INSERT OR UPDATE ON wfo.wfo_holiday_calendar FOR EACH ROW EXECUTE FUNCTION wfo.fn_wfo_leave_config_guard('country_id')",
+      "function_definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_leave_config_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'pg_temp'\nAS $function$\ndeclare\n  v_col text;\nbegin\n  if tg_op = 'INSERT' then\n    new.created_at := now();\n    new.created_by := auth.uid();\n  else\n    if new.organization_id is distinct from old.organization_id then\n      raise exception 'Organization ownership of leave configuration cannot be changed.' using errcode = '42501';\n    end if;\n    foreach v_col in array tg_argv loop\n      if (to_jsonb(new) -> v_col) is distinct from (to_jsonb(old) -> v_col) then\n        raise exception '% cannot be changed after creation.', v_col using errcode = '23514';\n      end if;\n    end loop;\n    new.created_at := old.created_at;\n    new.created_by := old.created_by;\n  end if;\n  new.updated_at := now();\n  new.updated_by := auth.uid();\n  return new;\nend $function$\n"
+    },
+    {
+      "table": "wfo_leave_ledger",
+      "trigger": "trg_wfo_leave_ledger_append_only",
+      "function": "fn_wfo_leave_append_only",
+      "function_md5": "a464d3136139007a215c021b65a4d1c2",
+      "table_schema": "wfo",
+      "function_schema": "wfo",
+      "trigger_definition": "CREATE TRIGGER trg_wfo_leave_ledger_append_only BEFORE INSERT OR DELETE OR UPDATE ON wfo.wfo_leave_ledger FOR EACH ROW EXECUTE FUNCTION wfo.fn_wfo_leave_append_only()",
+      "function_definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_leave_append_only()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'pg_temp'\nAS $function$\nbegin\n  if tg_op = 'INSERT' then\n    -- Server-stamped, never client-supplied: the ledger's created_at/created_by, the history's occurred_at.\n    if tg_table_name = 'wfo_leave_ledger' then\n      new.created_at := now();\n      new.created_by := auth.uid();\n    else\n      new.occurred_at := now();\n    end if;\n    return new;\n  end if;\n  if tg_op = 'DELETE' and pg_trigger_depth() > 1 then return old; end if;\n  raise exception '% is append-only.', tg_table_name using errcode = '55000';\nend $function$\n"
+    },
+    {
+      "table": "wfo_leave_ledger",
+      "trigger": "trg_wfo_leave_ledger_no_truncate",
+      "function": "fn_wfo_leave_append_only",
+      "function_md5": "a464d3136139007a215c021b65a4d1c2",
+      "table_schema": "wfo",
+      "function_schema": "wfo",
+      "trigger_definition": "CREATE TRIGGER trg_wfo_leave_ledger_no_truncate BEFORE TRUNCATE ON wfo.wfo_leave_ledger FOR EACH STATEMENT EXECUTE FUNCTION wfo.fn_wfo_leave_append_only()",
+      "function_definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_leave_append_only()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'pg_temp'\nAS $function$\nbegin\n  if tg_op = 'INSERT' then\n    -- Server-stamped, never client-supplied: the ledger's created_at/created_by, the history's occurred_at.\n    if tg_table_name = 'wfo_leave_ledger' then\n      new.created_at := now();\n      new.created_by := auth.uid();\n    else\n      new.occurred_at := now();\n    end if;\n    return new;\n  end if;\n  if tg_op = 'DELETE' and pg_trigger_depth() > 1 then return old; end if;\n  raise exception '% is append-only.', tg_table_name using errcode = '55000';\nend $function$\n"
+    },
+    {
+      "table": "wfo_leave_policy",
+      "trigger": "trg_wfo_leave_policy_guard",
+      "function": "fn_wfo_leave_config_guard",
+      "function_md5": "09c961665260861a803c496db2c81ecf",
+      "table_schema": "wfo",
+      "function_schema": "wfo",
+      "trigger_definition": "CREATE TRIGGER trg_wfo_leave_policy_guard BEFORE INSERT OR UPDATE ON wfo.wfo_leave_policy FOR EACH ROW EXECUTE FUNCTION wfo.fn_wfo_leave_config_guard('leave_type_id', 'country_id', 'employment_type')",
+      "function_definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_leave_config_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'pg_temp'\nAS $function$\ndeclare\n  v_col text;\nbegin\n  if tg_op = 'INSERT' then\n    new.created_at := now();\n    new.created_by := auth.uid();\n  else\n    if new.organization_id is distinct from old.organization_id then\n      raise exception 'Organization ownership of leave configuration cannot be changed.' using errcode = '42501';\n    end if;\n    foreach v_col in array tg_argv loop\n      if (to_jsonb(new) -> v_col) is distinct from (to_jsonb(old) -> v_col) then\n        raise exception '% cannot be changed after creation.', v_col using errcode = '23514';\n      end if;\n    end loop;\n    new.created_at := old.created_at;\n    new.created_by := old.created_by;\n  end if;\n  new.updated_at := now();\n  new.updated_by := auth.uid();\n  return new;\nend $function$\n"
+    },
+    {
+      "table": "wfo_leave_request",
+      "trigger": "trg_wfo_leave_request_guard",
+      "function": "fn_wfo_leave_request_guard",
+      "function_md5": "e972d906aa3d9abcb557095ab0025231",
+      "table_schema": "wfo",
+      "function_schema": "wfo",
+      "trigger_definition": "CREATE TRIGGER trg_wfo_leave_request_guard BEFORE INSERT OR UPDATE ON wfo.wfo_leave_request FOR EACH ROW EXECUTE FUNCTION wfo.fn_wfo_leave_request_guard()",
+      "function_definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_leave_request_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'pg_temp'\nAS $function$\nbegin\n  if tg_op = 'INSERT' then\n    if new.status is distinct from 'pending' then\n      raise exception 'A leave request is created as pending.' using errcode = '23514';\n    end if;\n    new.revision_number := 1;\n    new.submitted_at := now();\n    return new;\n  end if;\n  if old.status in ('rejected', 'cancelled') then\n    raise exception 'A % leave request is final.', old.status using errcode = '55000';\n  end if;\n  if (new.organization_id, new.employee_id, new.leave_type, new.leave_type_id, new.leave_policy_id, new.holiday_calendar_id,\n      new.leave_year, new.start_date, new.end_date, new.days, new.reason, new.client_request_id, new.created_by_auth_user_id,\n      new.submitted_at, new.created_at)\n     is distinct from\n     (old.organization_id, old.employee_id, old.leave_type, old.leave_type_id, old.leave_policy_id, old.holiday_calendar_id,\n      old.leave_year, old.start_date, old.end_date, old.days, old.reason, old.client_request_id, old.created_by_auth_user_id,\n      old.submitted_at, old.created_at) then\n    raise exception 'A submitted leave request cannot be edited; cancel it and submit a new one.' using errcode = '23514';\n  end if;\n  if new.status is not distinct from old.status then\n    raise exception 'Only a status transition may change a leave request.' using errcode = '23514';\n  end if;\n  if not ((old.status = 'pending' and new.status in ('approved', 'rejected', 'cancelled'))\n          or (old.status = 'approved' and new.status = 'cancelled')) then\n    raise exception 'Invalid leave request transition % -> %.', old.status, new.status using errcode = '55000';\n  end if;\n  if new.revision_number is distinct from old.revision_number + 1 then\n    raise exception 'revision_number must advance by exactly one on a status change.' using errcode = '23514';\n  end if;\n  return new;\nend $function$\n"
+    },
+    {
+      "table": "wfo_leave_request",
+      "trigger": "trg_wfo_leave_request_record_history",
+      "function": "fn_wfo_leave_request_record_history",
+      "function_md5": "a53d663c19ca50bfe60f58897705390c",
+      "table_schema": "wfo",
+      "function_schema": "wfo",
+      "trigger_definition": "CREATE TRIGGER trg_wfo_leave_request_record_history AFTER INSERT OR UPDATE ON wfo.wfo_leave_request FOR EACH ROW EXECUTE FUNCTION wfo.fn_wfo_leave_request_record_history()",
+      "function_definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_leave_request_record_history()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'pg_temp'\nAS $function$\nbegin\n  insert into wfo.wfo_leave_request_history (organization_id, leave_request_id, employee_id, event_type, from_status, to_status,\n                                             revision_number, reason, actor_auth_user_id, actor_employee_id)\n  values (new.organization_id, new.leave_request_id, new.employee_id,\n          case when tg_op = 'INSERT' then 'SUBMITTED' else upper(new.status) end,\n          case when tg_op = 'UPDATE' then old.status end, new.status, new.revision_number,\n          case new.status when 'cancelled' then new.cancellation_reason when 'pending' then null else new.decision_note end,\n          auth.uid(), wfo.fn_current_employee_id());\n  return null;\nend $function$\n"
+    },
+    {
+      "table": "wfo_leave_request",
+      "trigger": "trg_wfo_leave_request_stamp_audit",
+      "function": "fn_wfo_operations_stamp_audit",
+      "function_md5": "0d5bd9976ad28dab2cc752b376e8591d",
+      "table_schema": "wfo",
+      "function_schema": "wfo",
+      "trigger_definition": "CREATE TRIGGER trg_wfo_leave_request_stamp_audit BEFORE INSERT OR UPDATE ON wfo.wfo_leave_request FOR EACH ROW EXECUTE FUNCTION wfo.fn_wfo_operations_stamp_audit('leave_request_id', 'employee_id')",
+      "function_definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_operations_stamp_audit()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'wfo', 'pg_temp'\nAS $function$\nDECLARE\n  v_user_id uuid := auth.uid();\n  v_col     text;\nBEGIN\n  IF tg_op = 'INSERT' THEN\n    NEW.created_by_auth_user_id := v_user_id;\n    NEW.created_at := now();\n  ELSE\n    IF NEW.organization_id IS DISTINCT FROM OLD.organization_id THEN\n      RAISE EXCEPTION '%.organization_id is immutable.',\n        tg_table_name USING errcode = '23514';\n    END IF;\n\n    FOREACH v_col IN ARRAY COALESCE(tg_argv, '{}'::text[]) LOOP\n      IF (to_jsonb(NEW) ->> v_col)\n         IS DISTINCT FROM (to_jsonb(OLD) ->> v_col) THEN\n        RAISE EXCEPTION '%.% is immutable.',\n          tg_table_name, v_col USING errcode = '23514';\n      END IF;\n    END LOOP;\n\n    NEW.created_by_auth_user_id := OLD.created_by_auth_user_id;\n    NEW.created_at := OLD.created_at;\n  END IF;\n\n  NEW.updated_by_auth_user_id := v_user_id;\n  NEW.updated_at := now();\n  RETURN NEW;\nEND;\n$function$\n"
+    },
+    {
+      "table": "wfo_leave_request_history",
+      "trigger": "trg_wfo_leave_request_history_append_only",
+      "function": "fn_wfo_leave_append_only",
+      "function_md5": "a464d3136139007a215c021b65a4d1c2",
+      "table_schema": "wfo",
+      "function_schema": "wfo",
+      "trigger_definition": "CREATE TRIGGER trg_wfo_leave_request_history_append_only BEFORE INSERT OR DELETE OR UPDATE ON wfo.wfo_leave_request_history FOR EACH ROW EXECUTE FUNCTION wfo.fn_wfo_leave_append_only()",
+      "function_definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_leave_append_only()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'pg_temp'\nAS $function$\nbegin\n  if tg_op = 'INSERT' then\n    -- Server-stamped, never client-supplied: the ledger's created_at/created_by, the history's occurred_at.\n    if tg_table_name = 'wfo_leave_ledger' then\n      new.created_at := now();\n      new.created_by := auth.uid();\n    else\n      new.occurred_at := now();\n    end if;\n    return new;\n  end if;\n  if tg_op = 'DELETE' and pg_trigger_depth() > 1 then return old; end if;\n  raise exception '% is append-only.', tg_table_name using errcode = '55000';\nend $function$\n"
+    },
+    {
+      "table": "wfo_leave_request_history",
+      "trigger": "trg_wfo_leave_request_history_no_truncate",
+      "function": "fn_wfo_leave_append_only",
+      "function_md5": "a464d3136139007a215c021b65a4d1c2",
+      "table_schema": "wfo",
+      "function_schema": "wfo",
+      "trigger_definition": "CREATE TRIGGER trg_wfo_leave_request_history_no_truncate BEFORE TRUNCATE ON wfo.wfo_leave_request_history FOR EACH STATEMENT EXECUTE FUNCTION wfo.fn_wfo_leave_append_only()",
+      "function_definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_leave_append_only()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'pg_temp'\nAS $function$\nbegin\n  if tg_op = 'INSERT' then\n    -- Server-stamped, never client-supplied: the ledger's created_at/created_by, the history's occurred_at.\n    if tg_table_name = 'wfo_leave_ledger' then\n      new.created_at := now();\n      new.created_by := auth.uid();\n    else\n      new.occurred_at := now();\n    end if;\n    return new;\n  end if;\n  if tg_op = 'DELETE' and pg_trigger_depth() > 1 then return old; end if;\n  raise exception '% is append-only.', tg_table_name using errcode = '55000';\nend $function$\n"
+    },
+    {
+      "table": "wfo_leave_type",
+      "trigger": "trg_wfo_leave_type_guard",
+      "function": "fn_wfo_leave_config_guard",
+      "function_md5": "09c961665260861a803c496db2c81ecf",
+      "table_schema": "wfo",
+      "function_schema": "wfo",
+      "trigger_definition": "CREATE TRIGGER trg_wfo_leave_type_guard BEFORE INSERT OR UPDATE ON wfo.wfo_leave_type FOR EACH ROW EXECUTE FUNCTION wfo.fn_wfo_leave_config_guard('leave_type_code')",
+      "function_definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_leave_config_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'pg_temp'\nAS $function$\ndeclare\n  v_col text;\nbegin\n  if tg_op = 'INSERT' then\n    new.created_at := now();\n    new.created_by := auth.uid();\n  else\n    if new.organization_id is distinct from old.organization_id then\n      raise exception 'Organization ownership of leave configuration cannot be changed.' using errcode = '42501';\n    end if;\n    foreach v_col in array tg_argv loop\n      if (to_jsonb(new) -> v_col) is distinct from (to_jsonb(old) -> v_col) then\n        raise exception '% cannot be changed after creation.', v_col using errcode = '23514';\n      end if;\n    end loop;\n    new.created_at := old.created_at;\n    new.created_by := old.created_by;\n  end if;\n  new.updated_at := now();\n  new.updated_by := auth.uid();\n  return new;\nend $function$\n"
+    }
+  ],
+  "policies": [
+    {
+      "name": "active_organization_only",
+      "check": "(organization_id = ( SELECT admin.fn_caller_organization_id() AS fn_caller_organization_id))",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_holiday",
+      "using": "(organization_id = ( SELECT admin.fn_caller_organization_id() AS fn_caller_organization_id))",
+      "schema": "wfo",
+      "command": "ALL",
+      "permissive": "RESTRICTIVE"
+    },
+    {
+      "name": "must_change_password_guard",
+      "check": "(( SELECT admin.fn_session_must_change_password() AS fn_session_must_change_password) IS NOT TRUE)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_holiday",
+      "using": "(( SELECT admin.fn_session_must_change_password() AS fn_session_must_change_password) IS NOT TRUE)",
+      "schema": "wfo",
+      "command": "ALL",
+      "permissive": "RESTRICTIVE"
+    },
+    {
+      "name": "wfo_holiday_cfg_select",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_holiday",
+      "using": "( SELECT admin.fn_has_interface_privilege_in_org(admin.fn_caller_organization_id(), ARRAY['WFO_CFG_HOLIDAY'::text, 'WFO_HR_LEAVE'::text], 'READ'::text) AS fn_has_interface_privilege_in_org)",
+      "schema": "wfo",
+      "command": "SELECT",
+      "permissive": "PERMISSIVE"
+    },
+    {
+      "name": "active_organization_only",
+      "check": "(organization_id = ( SELECT admin.fn_caller_organization_id() AS fn_caller_organization_id))",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_holiday_calendar",
+      "using": "(organization_id = ( SELECT admin.fn_caller_organization_id() AS fn_caller_organization_id))",
+      "schema": "wfo",
+      "command": "ALL",
+      "permissive": "RESTRICTIVE"
+    },
+    {
+      "name": "must_change_password_guard",
+      "check": "(( SELECT admin.fn_session_must_change_password() AS fn_session_must_change_password) IS NOT TRUE)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_holiday_calendar",
+      "using": "(( SELECT admin.fn_session_must_change_password() AS fn_session_must_change_password) IS NOT TRUE)",
+      "schema": "wfo",
+      "command": "ALL",
+      "permissive": "RESTRICTIVE"
+    },
+    {
+      "name": "wfo_holiday_calendar_cfg_select",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_holiday_calendar",
+      "using": "( SELECT admin.fn_has_interface_privilege_in_org(admin.fn_caller_organization_id(), ARRAY['WFO_CFG_HOLIDAY'::text, 'WFO_HR_LEAVE'::text], 'READ'::text) AS fn_has_interface_privilege_in_org)",
+      "schema": "wfo",
+      "command": "SELECT",
+      "permissive": "PERMISSIVE"
+    },
+    {
+      "name": "active_organization_only",
+      "check": "(organization_id = ( SELECT admin.fn_caller_organization_id() AS fn_caller_organization_id))",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_ledger",
+      "using": "(organization_id = ( SELECT admin.fn_caller_organization_id() AS fn_caller_organization_id))",
+      "schema": "wfo",
+      "command": "ALL",
+      "permissive": "RESTRICTIVE"
+    },
+    {
+      "name": "must_change_password_guard",
+      "check": "(( SELECT admin.fn_session_must_change_password() AS fn_session_must_change_password) IS NOT TRUE)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_ledger",
+      "using": "(( SELECT admin.fn_session_must_change_password() AS fn_session_must_change_password) IS NOT TRUE)",
+      "schema": "wfo",
+      "command": "ALL",
+      "permissive": "RESTRICTIVE"
+    },
+    {
+      "name": "wfo_leave_ledger_hr_select",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_ledger",
+      "using": "( SELECT admin.fn_has_interface_privilege_in_org(admin.fn_caller_organization_id(), ARRAY['WFO_HR_LEAVE'::text], 'READ'::text) AS fn_has_interface_privilege_in_org)",
+      "schema": "wfo",
+      "command": "SELECT",
+      "permissive": "PERMISSIVE"
+    },
+    {
+      "name": "wfo_leave_ledger_self_select",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_ledger",
+      "using": "((employee_id = ( SELECT wfo.fn_current_employee_id() AS fn_current_employee_id)) AND ( SELECT admin.fn_has_interface_privilege_in_org(admin.fn_caller_organization_id(), ARRAY['WFO_MY_LEAVE'::text], 'READ'::text) AS fn_has_interface_privilege_in_org))",
+      "schema": "wfo",
+      "command": "SELECT",
+      "permissive": "PERMISSIVE"
+    },
+    {
+      "name": "wfo_leave_ledger_team_select",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_ledger",
+      "using": "((employee_id = ANY (ARRAY( SELECT wfo.fn_leave_caller_direct_report_ids() AS fn_leave_caller_direct_report_ids))) AND ( SELECT admin.fn_has_interface_privilege_in_org(admin.fn_caller_organization_id(), ARRAY['WFO_TEAM_LEAVE'::text], 'READ'::text) AS fn_has_interface_privilege_in_org))",
+      "schema": "wfo",
+      "command": "SELECT",
+      "permissive": "PERMISSIVE"
+    },
+    {
+      "name": "active_organization_only",
+      "check": "(organization_id = ( SELECT admin.fn_caller_organization_id() AS fn_caller_organization_id))",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_policy",
+      "using": "(organization_id = ( SELECT admin.fn_caller_organization_id() AS fn_caller_organization_id))",
+      "schema": "wfo",
+      "command": "ALL",
+      "permissive": "RESTRICTIVE"
+    },
+    {
+      "name": "must_change_password_guard",
+      "check": "(( SELECT admin.fn_session_must_change_password() AS fn_session_must_change_password) IS NOT TRUE)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_policy",
+      "using": "(( SELECT admin.fn_session_must_change_password() AS fn_session_must_change_password) IS NOT TRUE)",
+      "schema": "wfo",
+      "command": "ALL",
+      "permissive": "RESTRICTIVE"
+    },
+    {
+      "name": "wfo_leave_policy_cfg_select",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_policy",
+      "using": "( SELECT admin.fn_has_interface_privilege_in_org(admin.fn_caller_organization_id(), ARRAY['WFO_CFG_LEAVE_TYPE'::text, 'WFO_HR_LEAVE'::text], 'READ'::text) AS fn_has_interface_privilege_in_org)",
+      "schema": "wfo",
+      "command": "SELECT",
+      "permissive": "PERMISSIVE"
+    },
+    {
+      "name": "active_organization_only",
+      "check": "((organization_id IS NULL) OR (organization_id = ( SELECT admin.fn_caller_organization_id() AS fn_caller_organization_id)))",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_request",
+      "using": "((organization_id IS NULL) OR (organization_id = ( SELECT admin.fn_caller_organization_id() AS fn_caller_organization_id)))",
+      "schema": "wfo",
+      "command": "ALL",
+      "permissive": "RESTRICTIVE"
+    },
+    {
+      "name": "must_change_password_guard",
+      "check": "(( SELECT admin.fn_session_must_change_password() AS fn_session_must_change_password) IS NOT TRUE)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_request",
+      "using": "(( SELECT admin.fn_session_must_change_password() AS fn_session_must_change_password) IS NOT TRUE)",
+      "schema": "wfo",
+      "command": "ALL",
+      "permissive": "RESTRICTIVE"
+    },
+    {
+      "name": "wfo_leave_request_hr_select",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_request",
+      "using": "( SELECT admin.fn_has_interface_privilege_in_org(admin.fn_caller_organization_id(), ARRAY['WFO_HR_LEAVE'::text], 'READ'::text) AS fn_has_interface_privilege_in_org)",
+      "schema": "wfo",
+      "command": "SELECT",
+      "permissive": "PERMISSIVE"
+    },
+    {
+      "name": "wfo_leave_request_self_select",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_request",
+      "using": "((employee_id = ( SELECT wfo.fn_current_employee_id() AS fn_current_employee_id)) AND ( SELECT admin.fn_has_interface_privilege_in_org(admin.fn_caller_organization_id(), ARRAY['WFO_MY_LEAVE'::text], 'READ'::text) AS fn_has_interface_privilege_in_org))",
+      "schema": "wfo",
+      "command": "SELECT",
+      "permissive": "PERMISSIVE"
+    },
+    {
+      "name": "wfo_leave_request_team_select",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_request",
+      "using": "((employee_id = ANY (ARRAY( SELECT wfo.fn_leave_caller_direct_report_ids() AS fn_leave_caller_direct_report_ids))) AND ( SELECT admin.fn_has_interface_privilege_in_org(admin.fn_caller_organization_id(), ARRAY['WFO_TEAM_LEAVE'::text], 'READ'::text) AS fn_has_interface_privilege_in_org))",
+      "schema": "wfo",
+      "command": "SELECT",
+      "permissive": "PERMISSIVE"
+    },
+    {
+      "name": "active_organization_only",
+      "check": "(organization_id = ( SELECT admin.fn_caller_organization_id() AS fn_caller_organization_id))",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_request_history",
+      "using": "(organization_id = ( SELECT admin.fn_caller_organization_id() AS fn_caller_organization_id))",
+      "schema": "wfo",
+      "command": "ALL",
+      "permissive": "RESTRICTIVE"
+    },
+    {
+      "name": "must_change_password_guard",
+      "check": "(( SELECT admin.fn_session_must_change_password() AS fn_session_must_change_password) IS NOT TRUE)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_request_history",
+      "using": "(( SELECT admin.fn_session_must_change_password() AS fn_session_must_change_password) IS NOT TRUE)",
+      "schema": "wfo",
+      "command": "ALL",
+      "permissive": "RESTRICTIVE"
+    },
+    {
+      "name": "wfo_leave_request_history_hr_select",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_request_history",
+      "using": "( SELECT admin.fn_has_interface_privilege_in_org(admin.fn_caller_organization_id(), ARRAY['WFO_HR_LEAVE'::text], 'READ'::text) AS fn_has_interface_privilege_in_org)",
+      "schema": "wfo",
+      "command": "SELECT",
+      "permissive": "PERMISSIVE"
+    },
+    {
+      "name": "wfo_leave_request_history_self_select",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_request_history",
+      "using": "((employee_id = ( SELECT wfo.fn_current_employee_id() AS fn_current_employee_id)) AND ( SELECT admin.fn_has_interface_privilege_in_org(admin.fn_caller_organization_id(), ARRAY['WFO_MY_LEAVE'::text], 'READ'::text) AS fn_has_interface_privilege_in_org))",
+      "schema": "wfo",
+      "command": "SELECT",
+      "permissive": "PERMISSIVE"
+    },
+    {
+      "name": "wfo_leave_request_history_team_select",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_request_history",
+      "using": "((employee_id = ANY (ARRAY( SELECT wfo.fn_leave_caller_direct_report_ids() AS fn_leave_caller_direct_report_ids))) AND ( SELECT admin.fn_has_interface_privilege_in_org(admin.fn_caller_organization_id(), ARRAY['WFO_TEAM_LEAVE'::text], 'READ'::text) AS fn_has_interface_privilege_in_org))",
+      "schema": "wfo",
+      "command": "SELECT",
+      "permissive": "PERMISSIVE"
+    },
+    {
+      "name": "active_organization_only",
+      "check": "(organization_id = ( SELECT admin.fn_caller_organization_id() AS fn_caller_organization_id))",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_type",
+      "using": "(organization_id = ( SELECT admin.fn_caller_organization_id() AS fn_caller_organization_id))",
+      "schema": "wfo",
+      "command": "ALL",
+      "permissive": "RESTRICTIVE"
+    },
+    {
+      "name": "must_change_password_guard",
+      "check": "(( SELECT admin.fn_session_must_change_password() AS fn_session_must_change_password) IS NOT TRUE)",
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_type",
+      "using": "(( SELECT admin.fn_session_must_change_password() AS fn_session_must_change_password) IS NOT TRUE)",
+      "schema": "wfo",
+      "command": "ALL",
+      "permissive": "RESTRICTIVE"
+    },
+    {
+      "name": "wfo_leave_type_cfg_select",
+      "check": null,
+      "roles": [
+        "authenticated"
+      ],
+      "table": "wfo_leave_type",
+      "using": "( SELECT admin.fn_has_interface_privilege_in_org(admin.fn_caller_organization_id(), ARRAY['WFO_CFG_LEAVE_TYPE'::text, 'WFO_HR_LEAVE'::text], 'READ'::text) AS fn_has_interface_privilege_in_org)",
+      "schema": "wfo",
+      "command": "SELECT",
+      "permissive": "PERMISSIVE"
+    }
+  ],
+  "grants": [
+    {
+      "kind": "function",
+      "object": "fn_adjust_leave_balance(p_employee_id uuid, p_leave_type_id uuid, p_leave_year integer, p_entry_type text, p_amount numeric, p_reason text, p_client_request_id uuid)",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_adjust_leave_balance(p_employee_id uuid, p_leave_type_id uuid, p_leave_year integer, p_entry_type text, p_amount numeric, p_reason text, p_client_request_id uuid)",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_cancel_leave_request(p_leave_request_id uuid, p_expected_revision integer, p_reason text)",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_cancel_leave_request(p_leave_request_id uuid, p_expected_revision integer, p_reason text)",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_decide_leave_request(p_leave_request_id uuid, p_decision text, p_expected_revision integer, p_reason text)",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_decide_leave_request(p_leave_request_id uuid, p_decision text, p_expected_revision integer, p_reason text)",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_leave_caller_direct_report_ids()",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_leave_caller_direct_report_ids()",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_leave_resolve_request(p_org bigint, p_employee_id uuid, p_leave_type_id uuid, p_start date, p_end date, p_exclude_request_id uuid, p_check_notice boolean, OUT o_leave_policy_id uuid, OUT o_holiday_calendar_id uuid, OUT o_leave_year integer, OUT o_working_days numeric, OUT o_leave_type_code text, OUT o_allow_negative boolean, OUT o_balance numeric, OUT o_pending_days numeric, OUT o_available numeric)",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_my_leave_dashboard()",
+      "schema": "wfo",
+      "grantee": "PUBLIC",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_my_leave_dashboard()",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_my_leave_dashboard()",
+      "schema": "wfo",
+      "grantee": "service_role",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_my_leave_types()",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_my_leave_types()",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_preview_my_leave_request(p_leave_type_id uuid, p_start_date date, p_end_date date)",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_preview_my_leave_request(p_leave_type_id uuid, p_start_date date, p_end_date date)",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_save_holiday(p_holiday_id uuid, p_values jsonb)",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_save_holiday(p_holiday_id uuid, p_values jsonb)",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_save_holiday_calendar(p_holiday_calendar_id uuid, p_values jsonb)",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_save_holiday_calendar(p_holiday_calendar_id uuid, p_values jsonb)",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_save_leave_policy(p_leave_policy_id uuid, p_values jsonb)",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_save_leave_policy(p_leave_policy_id uuid, p_values jsonb)",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_save_leave_type(p_leave_type_id uuid, p_values jsonb)",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_save_leave_type(p_leave_type_id uuid, p_values jsonb)",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_submit_my_leave_request(p_leave_type_id uuid, p_start_date date, p_end_date date, p_reason text, p_client_request_id uuid)",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_submit_my_leave_request(p_leave_type_id uuid, p_start_date date, p_end_date date, p_reason text, p_client_request_id uuid)",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_wfo_leave_append_only()",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_wfo_leave_config_guard()",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_wfo_leave_request_guard()",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_wfo_leave_request_record_history()",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_wfo_team_leave_calendar(p_start date, p_end date)",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_wfo_team_leave_calendar(p_start date, p_end date)",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "function",
+      "object": "fn_wfo_team_leave_calendar(p_start date, p_end date)",
+      "schema": "wfo",
+      "grantee": "service_role",
+      "grantable": false,
+      "privilege": "EXECUTE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": "NO",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "DELETE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "INSERT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "REFERENCES"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRIGGER"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "UPDATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": "NO",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "DELETE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "INSERT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "REFERENCES"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRIGGER"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_holiday_calendar",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "UPDATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_l2_install",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "DELETE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_l2_install",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "INSERT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_l2_install",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "REFERENCES"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_l2_install",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_l2_install",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRIGGER"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_l2_install",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_l2_install",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "UPDATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_ledger",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": "NO",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_ledger",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "DELETE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_ledger",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "INSERT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_ledger",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "REFERENCES"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_ledger",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_ledger",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRIGGER"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_ledger",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_ledger",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "UPDATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_policy",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": "NO",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_policy",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "DELETE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_policy",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "INSERT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_policy",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "REFERENCES"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_policy",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_policy",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRIGGER"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_policy",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_policy",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "UPDATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": "NO",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "DELETE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "INSERT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "REFERENCES"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRIGGER"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "UPDATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "service_role",
+      "grantable": "NO",
+      "privilege": "DELETE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "service_role",
+      "grantable": "NO",
+      "privilege": "INSERT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "service_role",
+      "grantable": "NO",
+      "privilege": "REFERENCES"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "service_role",
+      "grantable": "NO",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "service_role",
+      "grantable": "NO",
+      "privilege": "TRIGGER"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "service_role",
+      "grantable": "NO",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request",
+      "schema": "wfo",
+      "grantee": "service_role",
+      "grantable": "NO",
+      "privilege": "UPDATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request_history",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": "NO",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request_history",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "DELETE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request_history",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "INSERT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request_history",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "REFERENCES"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request_history",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request_history",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRIGGER"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request_history",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_request_history",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "UPDATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_type",
+      "schema": "wfo",
+      "grantee": "authenticated",
+      "grantable": "NO",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_type",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "DELETE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_type",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "INSERT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_type",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "REFERENCES"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_type",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "SELECT"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_type",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRIGGER"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_type",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "TRUNCATE"
+    },
+    {
+      "kind": "table",
+      "object": "wfo_leave_type",
+      "schema": "wfo",
+      "grantee": "postgres",
+      "grantable": "YES",
+      "privilege": "UPDATE"
+    }
+  ],
+  "functions": [
+    {
+      "md5": "6be99dda63a9252272aa4ab389901c8b",
+      "name": "fn_adjust_leave_balance",
+      "result": "jsonb",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, admin, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_adjust_leave_balance(p_employee_id uuid, p_leave_type_id uuid, p_leave_year integer, p_entry_type text, p_amount numeric, p_reason text, p_client_request_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'admin', 'pg_temp'\nAS $function$\ndeclare\n  v_org      bigint;\n  v_existing wfo.wfo_leave_ledger;\n  v_id       uuid;\nbegin\n  if admin.fn_session_must_change_password() then\n    raise exception 'You must change your temporary password before using this service.' using errcode = '42501', hint = 'must_change_password';\n  end if;\n  v_org := admin.fn_caller_organization_id();\n  if v_org is null then raise exception 'No active organization.' using errcode = '42501'; end if;\n  if not admin.fn_has_interface_privilege_in_org(v_org, array['WFO_HR_LEAVE'], 'UPDATE') then\n    raise exception 'Not authorized to adjust leave balances.' using errcode = '42501';\n  end if;\n  if p_entry_type is null or p_entry_type not in ('OPENING', 'CARRY_FORWARD', 'ADJUSTMENT', 'EXPIRY') then\n    raise exception 'entry_type must be OPENING, CARRY_FORWARD, ADJUSTMENT or EXPIRY.' using errcode = '22023';\n  end if;\n  if p_client_request_id is null then raise exception 'client_request_id is required.' using errcode = '22023'; end if;\n  if btrim(coalesce(p_reason, '')) = '' then raise exception 'A balance adjustment needs a reason.' using errcode = '23514'; end if;\n  if p_leave_year is null or p_leave_year not between 2000 and 2100 then raise exception 'leave_year must be between 2000 and 2100.' using errcode = '22023'; end if;\n  if not exists (select 1 from wfo.wfo_employee where organization_id = v_org and employee_id = p_employee_id) then\n    raise exception 'Employee not found in the active organization.' using errcode = 'P0002';\n  end if;\n  if p_employee_id = wfo.fn_current_employee_id() then\n    raise exception 'You cannot adjust your own leave balance.' using errcode = '42501';\n  end if;\n  if not exists (select 1 from wfo.wfo_leave_type where organization_id = v_org and leave_type_id = p_leave_type_id) then\n    raise exception 'Leave type not found.' using errcode = 'P0002';\n  end if;\n\n  select * into v_existing from wfo.wfo_leave_ledger where organization_id = v_org and client_request_id = p_client_request_id;\n  if found then\n    if v_existing.employee_id <> p_employee_id or v_existing.leave_type_id <> p_leave_type_id or v_existing.leave_year <> p_leave_year\n       or v_existing.entry_type <> p_entry_type or v_existing.amount <> p_amount then\n      raise exception 'This client_request_id is already used by a different balance entry.' using errcode = '23505';\n    end if;\n    return jsonb_build_object('ledger_entry_id', v_existing.ledger_entry_id, 'replayed', true);\n  end if;\n\n  perform pg_advisory_xact_lock(hashtextextended('wfo.leave:' || p_employee_id::text, 0));\n  -- The handler covers this INSERT only, so the explicit 23505 above keeps its own message.\n  begin\n    insert into wfo.wfo_leave_ledger (organization_id, employee_id, leave_type_id, leave_year, entry_type, amount, reason, client_request_id)\n    values (v_org, p_employee_id, p_leave_type_id, p_leave_year, p_entry_type, p_amount, btrim(p_reason), p_client_request_id)\n    returning ledger_entry_id into v_id;\n  exception\n    when unique_violation then\n      raise exception 'An % entry already exists for this employee, leave type and year (or the client_request_id is in use).', p_entry_type using errcode = '23505';\n  end;\n  return jsonb_build_object('ledger_entry_id', v_id, 'replayed', false);\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": "p_employee_id uuid, p_leave_type_id uuid, p_leave_year integer, p_entry_type text, p_amount numeric, p_reason text, p_client_request_id uuid"
+    },
+    {
+      "md5": "62d2863b000174d72f96425f7ce1c305",
+      "name": "fn_cancel_leave_request",
+      "result": "jsonb",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, admin, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_cancel_leave_request(p_leave_request_id uuid, p_expected_revision integer, p_reason text DEFAULT NULL::text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'admin', 'pg_temp'\nAS $function$\ndeclare\n  v_org    bigint;\n  v_caller uuid;\n  v_req    wfo.wfo_leave_request;\n  v_owner  boolean;\n  v_hr     boolean;\nbegin\n  if admin.fn_session_must_change_password() then\n    raise exception 'You must change your temporary password before using this service.' using errcode = '42501', hint = 'must_change_password';\n  end if;\n  v_org := admin.fn_caller_organization_id();\n  if v_org is null then raise exception 'No active organization.' using errcode = '42501'; end if;\n\n  select * into v_req from wfo.wfo_leave_request where organization_id = v_org and leave_request_id = p_leave_request_id for update;\n  if not found then raise exception 'Leave request not found.' using errcode = 'P0002'; end if;\n  v_caller := wfo.fn_current_employee_id();\n  v_owner := v_caller is not null and v_req.employee_id = v_caller\n             and admin.fn_has_interface_privilege_in_org(v_org, array['WFO_MY_LEAVE'], 'UPDATE');\n  v_hr := admin.fn_has_interface_privilege_in_org(v_org, array['WFO_HR_LEAVE'], 'UPDATE');\n  if not (v_owner or v_hr) then\n    raise exception 'Not authorized to cancel this leave request.' using errcode = '42501';\n  end if;\n  if v_req.status not in ('pending', 'approved') then\n    raise exception 'Only pending or approved leave can be cancelled (this one is %).', v_req.status using errcode = '55000';\n  end if;\n  if p_expected_revision is distinct from v_req.revision_number then\n    raise exception 'This leave request has changed (now revision %); reload and try again.', v_req.revision_number using errcode = '40001';\n  end if;\n  if v_req.status = 'approved' and not v_hr and v_req.start_date <= current_date then\n    raise exception 'Approved leave that has already started can only be cancelled by HR.' using errcode = '55000';\n  end if;\n  if not v_owner and btrim(coalesce(p_reason, '')) = '' then\n    raise exception 'A reason is required to cancel another employee''s leave.' using errcode = '23514';\n  end if;\n\n  if v_req.status = 'approved' then\n    perform pg_advisory_xact_lock(hashtextextended('wfo.leave:' || v_req.employee_id::text, 0));\n    insert into wfo.wfo_leave_ledger (organization_id, employee_id, leave_type_id, leave_year, entry_type, amount, leave_request_id, leave_policy_id)\n    values (v_org, v_req.employee_id, v_req.leave_type_id, v_req.leave_year, 'USAGE_REVERSAL', v_req.days, v_req.leave_request_id, v_req.leave_policy_id);\n  end if;\n  update wfo.wfo_leave_request\n     set status = 'cancelled', cancelled_at = now(), cancelled_by = auth.uid(), cancellation_reason = nullif(btrim(p_reason), ''),\n         revision_number = revision_number + 1\n   where leave_request_id = v_req.leave_request_id;\n  return jsonb_build_object('leave_request_id', v_req.leave_request_id, 'status', 'cancelled', 'revision_number', v_req.revision_number + 1,\n                            'reversed_days', case when v_req.status = 'approved' then v_req.days else 0 end);\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": "p_leave_request_id uuid, p_expected_revision integer, p_reason text"
+    },
+    {
+      "md5": "eebc5596035f4bd415cea5a3f00d5dee",
+      "name": "fn_decide_leave_request",
+      "result": "jsonb",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, admin, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_decide_leave_request(p_leave_request_id uuid, p_decision text, p_expected_revision integer, p_reason text DEFAULT NULL::text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'admin', 'pg_temp'\nAS $function$\ndeclare\n  v_org      bigint;\n  v_caller   uuid;\n  v_req      wfo.wfo_leave_request;\n  v_emp      record;\n  v_hr       boolean;\n  v_mgr      boolean;\n  v_balance  numeric;\n  v_entitled boolean;\n  v_pending  numeric;\n  v_pol      record;\nbegin\n  if admin.fn_session_must_change_password() then\n    raise exception 'You must change your temporary password before using this service.' using errcode = '42501', hint = 'must_change_password';\n  end if;\n  v_org := admin.fn_caller_organization_id();\n  if v_org is null then raise exception 'No active organization.' using errcode = '42501'; end if;\n  if p_decision is null or p_decision not in ('approved', 'rejected') then\n    raise exception 'Decision must be approved or rejected.' using errcode = '22023';\n  end if;\n\n  select * into v_req from wfo.wfo_leave_request where organization_id = v_org and leave_request_id = p_leave_request_id for update;\n  if not found then raise exception 'Leave request not found.' using errcode = 'P0002'; end if;\n\n  v_caller := wfo.fn_current_employee_id();\n  select e.manager_employee_id, e.auth_user_id into v_emp from wfo.wfo_employee e\n   where e.organization_id = v_org and e.employee_id = v_req.employee_id;\n  if v_req.employee_id = v_caller or v_emp.auth_user_id = auth.uid() then\n    raise exception 'You cannot decide your own leave request.' using errcode = '42501';\n  end if;\n  v_hr  := admin.fn_has_interface_privilege_in_org(v_org, array['WFO_HR_LEAVE'], 'APPROVE');\n  v_mgr := v_caller is not null and v_emp.manager_employee_id = v_caller\n           and admin.fn_has_interface_privilege_in_org(v_org, array['WFO_TEAM_LEAVE'], 'APPROVE');\n  if not (v_hr or v_mgr) then\n    raise exception 'Not authorized to decide this leave request.' using errcode = '42501';\n  end if;\n  if v_req.status <> 'pending' then\n    raise exception 'Only pending leave requests can be decided (this one is %).', v_req.status using errcode = '55000';\n  end if;\n  if p_expected_revision is distinct from v_req.revision_number then\n    raise exception 'This leave request has changed (now revision %); reload and try again.', v_req.revision_number using errcode = '40001';\n  end if;\n\n  if p_decision = 'rejected' then\n    if btrim(coalesce(p_reason, '')) = '' then raise exception 'A rejection needs a reason.' using errcode = '23514'; end if;\n    update wfo.wfo_leave_request\n       set status = 'rejected', decided_at = now(), decided_by = auth.uid(), decision_note = btrim(p_reason),\n           revision_number = revision_number + 1\n     where leave_request_id = v_req.leave_request_id;\n  else\n    perform pg_advisory_xact_lock(hashtextextended('wfo.leave:' || v_req.employee_id::text, 0));\n    select p.allow_negative, p.annual_entitlement into v_pol from wfo.wfo_leave_policy p where p.leave_policy_id = v_req.leave_policy_id;\n    select coalesce(sum(l.amount), 0), coalesce(bool_or(l.entry_type = 'ENTITLEMENT'), false) into v_balance, v_entitled\n      from wfo.wfo_leave_ledger l\n     where l.organization_id = v_org and l.employee_id = v_req.employee_id and l.leave_type_id = v_req.leave_type_id\n       and l.leave_year = v_req.leave_year;\n    if not v_entitled then v_balance := v_balance + v_pol.annual_entitlement; end if;\n    select coalesce(sum(q.days), 0) into v_pending\n      from wfo.wfo_leave_request q\n     where q.organization_id = v_org and q.employee_id = v_req.employee_id and q.leave_type_id = v_req.leave_type_id\n       and q.leave_year = v_req.leave_year and q.status = 'pending' and q.leave_request_id <> v_req.leave_request_id;\n    if not v_pol.allow_negative and v_balance - v_pending < v_req.days then\n      raise exception 'Insufficient leave balance to approve: % day(s) available, % requested.', v_balance - v_pending, v_req.days using errcode = '23514';\n    end if;\n    insert into wfo.wfo_leave_ledger (organization_id, employee_id, leave_type_id, leave_year, entry_type, amount, leave_request_id, leave_policy_id)\n    values (v_org, v_req.employee_id, v_req.leave_type_id, v_req.leave_year, 'USAGE', -v_req.days, v_req.leave_request_id, v_req.leave_policy_id);\n    update wfo.wfo_leave_request\n       set status = 'approved', decided_at = now(), decided_by = auth.uid(), decision_note = nullif(btrim(p_reason), ''),\n           revision_number = revision_number + 1\n     where leave_request_id = v_req.leave_request_id;\n  end if;\n  return jsonb_build_object('leave_request_id', v_req.leave_request_id, 'status', p_decision, 'revision_number', v_req.revision_number + 1);\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": "p_leave_request_id uuid, p_decision text, p_expected_revision integer, p_reason text"
+    },
+    {
+      "md5": "2bc0d88ad127bc39b61b02896a7dfb65",
+      "name": "fn_leave_caller_direct_report_ids",
+      "result": "SETOF uuid",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, admin, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_leave_caller_direct_report_ids()\n RETURNS SETOF uuid\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'admin', 'pg_temp'\nAS $function$\n  select e.employee_id\n  from wfo.wfo_employee e\n  where e.organization_id = admin.fn_caller_organization_id()\n    and wfo.fn_current_employee_id() is not null\n    and e.manager_employee_id = wfo.fn_current_employee_id();\n$function$\n",
+      "security_definer": true,
+      "identity_arguments": ""
+    },
+    {
+      "md5": "91bcd2fac399d65dec600c63f743020b",
+      "name": "fn_leave_resolve_request",
+      "result": "record",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, admin, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_leave_resolve_request(p_org bigint, p_employee_id uuid, p_leave_type_id uuid, p_start date, p_end date, p_exclude_request_id uuid, p_check_notice boolean, OUT o_leave_policy_id uuid, OUT o_holiday_calendar_id uuid, OUT o_leave_year integer, OUT o_working_days numeric, OUT o_leave_type_code text, OUT o_allow_negative boolean, OUT o_balance numeric, OUT o_pending_days numeric, OUT o_available numeric)\n RETURNS record\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'admin', 'pg_temp'\nAS $function$\ndeclare\n  v_emp       record;\n  v_type      wfo.wfo_leave_type;\n  v_country   bigint;\n  v_pol       record;\n  v_ties      integer;\n  v_cal       wfo.wfo_holiday_calendar;\n  v_end_year  integer;\n  v_entitled  boolean;\nbegin\n  if p_start is null or p_end is null then\n    raise exception 'start_date and end_date are required.' using errcode = '22023';\n  end if;\n  if p_end < p_start then\n    raise exception 'end_date cannot be before start_date.' using errcode = '23514';\n  end if;\n  if p_end - p_start > 366 then\n    raise exception 'A leave request cannot span more than a year.' using errcode = '23514';\n  end if;\n\n  select e.employee_id, e.employment_type, e.employment_status, e.hire_date, e.work_location_id into v_emp\n  from wfo.wfo_employee e where e.organization_id = p_org and e.employee_id = p_employee_id;\n  if not found then raise exception 'Employee not found in the active organization.' using errcode = 'P0002'; end if;\n  if v_emp.employment_status not in ('active', 'on_leave', 'on_notice') then\n    raise exception 'The employee is not eligible for leave (employment status %).', v_emp.employment_status using errcode = '23514';\n  end if;\n  if v_emp.hire_date is not null and p_start < v_emp.hire_date then\n    raise exception 'Leave cannot start before the hire date (%).', v_emp.hire_date using errcode = '23514';\n  end if;\n\n  select * into v_type from wfo.wfo_leave_type where organization_id = p_org and leave_type_id = p_leave_type_id;\n  if not found then raise exception 'Leave type not found.' using errcode = 'P0002'; end if;\n  if not v_type.is_active then raise exception 'Leave type % is not active.', v_type.leave_type_code using errcode = '23514'; end if;\n  o_leave_type_code := v_type.leave_type_code;\n  if p_check_notice and p_start < current_date + v_type.min_notice_days then\n    raise exception 'Leave type % needs % day(s) notice.', v_type.leave_type_code, v_type.min_notice_days using errcode = '23514';\n  end if;\n\n  -- Country: work location -> organization_location.country_id. No location -> organization default.\n  if v_emp.work_location_id is not null then\n    select ol.country_id into v_country from admin.organization_location ol where ol.id = v_emp.work_location_id;\n  end if;\n\n  -- Policy: covering the whole request; most specific first; ties at the top are ambiguous.\n  select p.leave_policy_id, p.allow_negative, p.year_start_month, p.annual_entitlement,\n         (case when p.country_id is not null then 2 else 0 end) + (case when p.employment_type is not null then 1 else 0 end) as specificity\n    into v_pol\n    from wfo.wfo_leave_policy p\n   where p.organization_id = p_org and p.leave_type_id = p_leave_type_id\n     and (p.country_id is null or p.country_id = v_country)\n     and (p.employment_type is null or p.employment_type = v_emp.employment_type)\n     and p.effective_from <= p_start and (p.effective_to is null or p.effective_to >= p_end)\n   order by specificity desc, p.effective_from desc\n   limit 1;\n  if not found then\n    raise exception 'No leave policy for % covers % to % for this employee.', v_type.leave_type_code, p_start, p_end using errcode = '23514';\n  end if;\n  select count(*) into v_ties\n    from wfo.wfo_leave_policy p\n   where p.organization_id = p_org and p.leave_type_id = p_leave_type_id\n     and (p.country_id is null or p.country_id = v_country)\n     and (p.employment_type is null or p.employment_type = v_emp.employment_type)\n     and p.effective_from <= p_start and (p.effective_to is null or p.effective_to >= p_end)\n     and (case when p.country_id is not null then 2 else 0 end) + (case when p.employment_type is not null then 1 else 0 end) = v_pol.specificity;\n  if v_ties > 1 then\n    raise exception 'More than one leave policy for % matches this employee equally; the configuration must be corrected.', v_type.leave_type_code using errcode = '23514';\n  end if;\n  o_leave_policy_id := v_pol.leave_policy_id;\n  o_allow_negative := v_pol.allow_negative;\n\n  o_leave_year := extract(year from p_start)::integer - case when extract(month from p_start) < v_pol.year_start_month then 1 else 0 end;\n  v_end_year   := extract(year from p_end)::integer - case when extract(month from p_end) < v_pol.year_start_month then 1 else 0 end;\n  if v_end_year <> o_leave_year then\n    raise exception 'A leave request cannot cross the leave-year boundary; split it into two requests.' using errcode = '23514';\n  end if;\n\n  -- Calendar: the employee's country calendar, else the organization default.\n  select * into v_cal from wfo.wfo_holiday_calendar c\n   where c.organization_id = p_org and c.is_active and (c.country_id = v_country or c.country_id is null)\n   order by (c.country_id is not null) desc\n   limit 1;\n  if not found then\n    raise exception 'No active holiday calendar applies to this employee; configure one first.' using errcode = '23514';\n  end if;\n  o_holiday_calendar_id := v_cal.holiday_calendar_id;\n\n  select count(*) into o_working_days\n    from generate_series(p_start, p_end, interval '1 day') as g(d)\n   where not (extract(isodow from g.d)::smallint = any (v_cal.weekend_days))\n     and not exists (select 1 from wfo.wfo_holiday h\n                      where h.organization_id = p_org and h.holiday_calendar_id = v_cal.holiday_calendar_id\n                        and h.holiday_date = g.d::date and h.is_active and not h.is_optional);\n  if o_working_days = 0 then\n    raise exception 'The requested period contains no working days.' using errcode = '23514';\n  end if;\n  if v_type.max_consecutive_days is not null and o_working_days > v_type.max_consecutive_days then\n    raise exception 'Leave type % allows at most % consecutive working day(s); % requested.', v_type.leave_type_code,\n      v_type.max_consecutive_days, o_working_days using errcode = '23514';\n  end if;\n\n  -- Balance: ledger + the policy's up-front entitlement until it has been written to the ledger.\n  select coalesce(sum(l.amount), 0), coalesce(bool_or(l.entry_type = 'ENTITLEMENT'), false) into o_balance, v_entitled\n    from wfo.wfo_leave_ledger l\n   where l.organization_id = p_org and l.employee_id = p_employee_id and l.leave_type_id = p_leave_type_id and l.leave_year = o_leave_year;\n  if not v_entitled then o_balance := o_balance + v_pol.annual_entitlement; end if;\n  select coalesce(sum(r.days), 0) into o_pending_days\n    from wfo.wfo_leave_request r\n   where r.organization_id = p_org and r.employee_id = p_employee_id and r.leave_type_id = p_leave_type_id\n     and r.leave_year = o_leave_year and r.status = 'pending' and r.leave_request_id is distinct from p_exclude_request_id;\n  o_available := o_balance - o_pending_days;\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": "p_org bigint, p_employee_id uuid, p_leave_type_id uuid, p_start date, p_end date, p_exclude_request_id uuid, p_check_notice boolean, OUT o_leave_policy_id uuid, OUT o_holiday_calendar_id uuid, OUT o_leave_year integer, OUT o_working_days numeric, OUT o_leave_type_code text, OUT o_allow_negative boolean, OUT o_balance numeric, OUT o_pending_days numeric, OUT o_available numeric"
+    },
+    {
+      "md5": "cb8bc80a32a66a28790cc28c371e0b92",
+      "name": "fn_my_leave_dashboard",
+      "result": "jsonb",
+      "schema": "wfo",
+      "settings": [
+        "search_path=wfo, admin, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_my_leave_dashboard()\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'wfo', 'admin', 'pg_temp'\nAS $function$\nDECLARE\n    v_org  bigint := admin.fn_caller_organization_id();\n    v_emp  uuid   := wfo.fn_current_employee_id();\n    v_year int    := EXTRACT(YEAR FROM CURRENT_DATE);\nBEGIN\n    IF v_org IS NULL OR v_emp IS NULL THEN\n        RAISE EXCEPTION 'Active organization or employee not found.' USING ERRCODE = '42501';\n    END IF;\n\n    RETURN jsonb_build_object(\n        'balances', COALESCE((\n            SELECT jsonb_agg(\n                jsonb_build_object(\n                    'leave_type_id',   lt.leave_type_id,\n                    'leave_type_code', lt.leave_type_code,\n                    'leave_type_name', lt.leave_type_name,\n                    'is_paid',         lt.is_paid,\n                    'leave_year',      v_year,\n                    'accrued',  COALESCE(SUM(ll.amount) FILTER (WHERE ll.entry_type IN ('accrual','opening','adjustment','carry_forward')), 0),\n                    'used',    -COALESCE(SUM(ll.amount) FILTER (WHERE ll.entry_type = 'debit'), 0),\n                    'balance',  COALESCE(SUM(ll.amount), 0),\n                    'pending_days', COALESCE((\n                        SELECT SUM(lr.days)\n                        FROM wfo.wfo_leave_request lr\n                        WHERE lr.employee_id = v_emp\n                          AND lr.leave_type_id = lt.leave_type_id\n                          AND lr.leave_year = v_year\n                          AND lr.status = 'pending'\n                    ), 0)\n                ) ORDER BY lt.leave_type_name\n            )\n            FROM wfo.wfo_leave_type lt\n            LEFT JOIN wfo.wfo_leave_ledger ll\n                ON ll.leave_type_id = lt.leave_type_id\n               AND ll.employee_id = v_emp\n               AND ll.organization_id = v_org\n               AND ll.leave_year = v_year\n            WHERE lt.organization_id = v_org\n              AND lt.is_active = true\n            GROUP BY lt.leave_type_id, lt.leave_type_code, lt.leave_type_name, lt.is_paid\n        ), '[]'::jsonb),\n\n        'history', COALESCE((\n            SELECT jsonb_agg(\n                jsonb_build_object(\n                    'leave_request_id', lr.leave_request_id,\n                    'leave_type',       lr.leave_type,\n                    'leave_type_id',    lr.leave_type_id,\n                    'start_date',       lr.start_date,\n                    'end_date',         lr.end_date,\n                    'days',             lr.days,\n                    'reason',           lr.reason,\n                    'status',           lr.status,\n                    'submitted_at',     lr.submitted_at,\n                    'decided_at',       lr.decided_at,\n                    'decision_note',    lr.decision_note,\n                    'cancellable',      lr.status = 'pending'\n                ) ORDER BY lr.submitted_at DESC\n            )\n            FROM (\n                SELECT * FROM wfo.wfo_leave_request\n                WHERE employee_id = v_emp AND organization_id = v_org\n                ORDER BY submitted_at DESC LIMIT 50\n            ) lr\n        ), '[]'::jsonb)\n    );\nEND;\n$function$\n",
+      "security_definer": true,
+      "identity_arguments": ""
+    },
+    {
+      "md5": "f3f43cc5eec1bc37872f3942211123f7",
+      "name": "fn_my_leave_types",
+      "result": "TABLE(leave_type_id uuid, leave_type_code text, leave_type_name text, description text, is_paid boolean, requires_attachment boolean, min_notice_days integer, max_consecutive_days integer)",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, admin, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_my_leave_types()\n RETURNS TABLE(leave_type_id uuid, leave_type_code text, leave_type_name text, description text, is_paid boolean, requires_attachment boolean, min_notice_days integer, max_consecutive_days integer)\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'admin', 'pg_temp'\nAS $function$\n#variable_conflict use_column\ndeclare\n  v_org     bigint;\n  v_emp     uuid;\n  v_row     record;\n  v_country bigint;\n  v_from    date;\nbegin\n  -- Guards, in L2's order and with L2's messages and SQLSTATEs.\n  if admin.fn_session_must_change_password() then\n    raise exception 'You must change your temporary password before using this service.' using errcode = '42501', hint = 'must_change_password';\n  end if;\n  v_org := admin.fn_caller_organization_id();\n  if v_org is null then raise exception 'No active organization.' using errcode = '42501'; end if;\n  if not admin.fn_has_interface_privilege_in_org(v_org, array['WFO_MY_LEAVE'], 'READ') then\n    raise exception 'Not authorized to view your leave.' using errcode = '42501';\n  end if;\n  v_emp := wfo.fn_current_employee_id();\n  if v_emp is null then raise exception 'No employee record for the signed-in user in the active organization.' using errcode = 'P0002'; end if;\n\n  -- The employee, exactly as wfo.fn_leave_resolve_request reads it.\n  select e.employment_type, e.employment_status, e.hire_date, e.work_location_id into v_row\n  from wfo.wfo_employee e where e.organization_id = v_org and e.employee_id = v_emp;\n  if not found then raise exception 'Employee not found in the active organization.' using errcode = 'P0002'; end if;\n  if v_row.employment_status not in ('active', 'on_leave', 'on_notice') then\n    raise exception 'The employee is not eligible for leave (employment status %).', v_row.employment_status using errcode = '23514';\n  end if;\n\n  -- Country: work location -> organization_location.country_id. No location -> organization default only.\n  if v_row.work_location_id is not null then\n    select ol.country_id into v_country from admin.organization_location ol where ol.id = v_row.work_location_id;\n  end if;\n\n  -- A policy is still usable if it has not ended before the first date the resolver would accept.\n  v_from := greatest(current_date, coalesce(v_row.hire_date, current_date));\n\n  return query\n  select t.leave_type_id, t.leave_type_code, t.leave_type_name, t.description,\n         t.is_paid, t.requires_attachment, t.min_notice_days, t.max_consecutive_days\n  from wfo.wfo_leave_type t\n  where t.organization_id = v_org\n    and t.is_active\n    and exists (select 1 from wfo.wfo_leave_policy p\n                where p.organization_id = v_org and p.leave_type_id = t.leave_type_id\n                  and (p.country_id is null or p.country_id = v_country)\n                  and (p.employment_type is null or p.employment_type = v_row.employment_type)\n                  and (p.effective_to is null or p.effective_to >= v_from))\n  order by t.leave_type_name, t.leave_type_code;\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": ""
+    },
+    {
+      "md5": "eec0253975d73f0c949ea3de4cb95a3d",
+      "name": "fn_preview_my_leave_request",
+      "result": "jsonb",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, admin, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_preview_my_leave_request(p_leave_type_id uuid, p_start_date date, p_end_date date)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'admin', 'pg_temp'\nAS $function$\ndeclare\n  v_org bigint;\n  v_emp uuid;\n  r     record;\nbegin\n  if admin.fn_session_must_change_password() then\n    raise exception 'You must change your temporary password before using this service.' using errcode = '42501', hint = 'must_change_password';\n  end if;\n  v_org := admin.fn_caller_organization_id();\n  if v_org is null then raise exception 'No active organization.' using errcode = '42501'; end if;\n  if not admin.fn_has_interface_privilege_in_org(v_org, array['WFO_MY_LEAVE'], 'READ') then\n    raise exception 'Not authorized to view your leave.' using errcode = '42501';\n  end if;\n  v_emp := wfo.fn_current_employee_id();\n  if v_emp is null then raise exception 'No employee record for the signed-in user in the active organization.' using errcode = 'P0002'; end if;\n  select * into r from wfo.fn_leave_resolve_request(v_org, v_emp, p_leave_type_id, p_start_date, p_end_date, null, true);\n  return jsonb_build_object(\n    'leave_type_code', r.o_leave_type_code, 'working_days', r.o_working_days, 'leave_year', r.o_leave_year,\n    'balance', r.o_balance, 'pending_days', r.o_pending_days, 'available', r.o_available, 'allow_negative', r.o_allow_negative,\n    'sufficient', r.o_allow_negative or r.o_available >= r.o_working_days,\n    'overlaps', exists (select 1 from wfo.wfo_leave_request q where q.organization_id = v_org and q.employee_id = v_emp\n                        and q.status in ('pending', 'approved') and q.start_date <= p_end_date and q.end_date >= p_start_date));\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": "p_leave_type_id uuid, p_start_date date, p_end_date date"
+    },
+    {
+      "md5": "3fc972852dc7ecf2c6181068cae70d49",
+      "name": "fn_save_holiday",
+      "result": "uuid",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, admin, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_save_holiday(p_holiday_id uuid, p_values jsonb)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'admin', 'pg_temp'\nAS $function$\ndeclare\n  v_org      bigint;\n  v_row      wfo.wfo_holiday;\n  v_calendar uuid;\n  v_id       uuid;\nbegin\n  if admin.fn_session_must_change_password() then\n    raise exception 'You must change your temporary password before using this service.' using errcode = '42501', hint = 'must_change_password';\n  end if;\n  v_org := admin.fn_caller_organization_id();\n  if v_org is null then raise exception 'No active organization.' using errcode = '42501'; end if;\n  if p_values is null or jsonb_typeof(p_values) <> 'object' then\n    raise exception 'Holiday values must be a JSON object.' using errcode = '22023';\n  end if;\n\n  if p_holiday_id is null then\n    if not admin.fn_has_interface_privilege_in_org(v_org, array['WFO_CFG_HOLIDAY'], 'CREATE') then\n      raise exception 'Not authorized to create holidays.' using errcode = '42501';\n    end if;\n    v_calendar := (p_values ->> 'holiday_calendar_id')::uuid;\n    if v_calendar is null or (p_values ->> 'holiday_date') is null then\n      raise exception 'holiday_calendar_id and holiday_date are required.' using errcode = '22023';\n    end if;\n    -- The calendar must belong to THIS organization (the composite FK enforces the same at table level).\n    perform 1 from wfo.wfo_holiday_calendar where holiday_calendar_id = v_calendar and organization_id = v_org for share;\n    if not found then raise exception 'Holiday calendar not found.' using errcode = 'P0002'; end if;\n    insert into wfo.wfo_holiday (organization_id, holiday_calendar_id, holiday_date, holiday_name, is_optional, is_active)\n    values (v_org, v_calendar, (p_values ->> 'holiday_date')::date, btrim(p_values ->> 'holiday_name'),\n            coalesce((p_values ->> 'is_optional')::boolean, false), coalesce((p_values ->> 'is_active')::boolean, true))\n    returning holiday_id into v_id;\n    return v_id;\n  end if;\n\n  if not admin.fn_has_interface_privilege_in_org(v_org, array['WFO_CFG_HOLIDAY'], 'UPDATE') then\n    raise exception 'Not authorized to update holidays.' using errcode = '42501';\n  end if;\n  select * into v_row from wfo.wfo_holiday where holiday_id = p_holiday_id and organization_id = v_org for update;\n  if not found then raise exception 'Holiday not found.' using errcode = 'P0002'; end if;\n  if p_values ? 'holiday_calendar_id' and (p_values ->> 'holiday_calendar_id')::uuid is distinct from v_row.holiday_calendar_id then\n    raise exception 'A holiday cannot be moved to another calendar.' using errcode = '23514';\n  end if;\n  update wfo.wfo_holiday set\n    holiday_date = case when p_values ? 'holiday_date' then (p_values ->> 'holiday_date')::date else holiday_date end,\n    holiday_name = case when p_values ? 'holiday_name' then btrim(p_values ->> 'holiday_name') else holiday_name end,\n    is_optional  = case when p_values ? 'is_optional' then (p_values ->> 'is_optional')::boolean else is_optional end,\n    is_active    = case when p_values ? 'is_active' then (p_values ->> 'is_active')::boolean else is_active end\n  where holiday_id = v_row.holiday_id;\n  return v_row.holiday_id;\nexception\n  when unique_violation then\n    raise exception 'This calendar already has a holiday on that date.' using errcode = '23505';\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": "p_holiday_id uuid, p_values jsonb"
+    },
+    {
+      "md5": "dc67ece9d5d4fcda1efe9970895434f6",
+      "name": "fn_save_holiday_calendar",
+      "result": "uuid",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, admin, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_save_holiday_calendar(p_holiday_calendar_id uuid, p_values jsonb)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'admin', 'pg_temp'\nAS $function$\ndeclare\n  v_org     bigint;\n  v_row     wfo.wfo_holiday_calendar;\n  v_country bigint;\n  v_active  boolean;\n  v_weekend smallint[];\n  v_id      uuid;\nbegin\n  if admin.fn_session_must_change_password() then\n    raise exception 'You must change your temporary password before using this service.' using errcode = '42501', hint = 'must_change_password';\n  end if;\n  v_org := admin.fn_caller_organization_id();\n  if v_org is null then raise exception 'No active organization.' using errcode = '42501'; end if;\n  if p_values is null or jsonb_typeof(p_values) <> 'object' then\n    raise exception 'Holiday calendar values must be a JSON object.' using errcode = '22023';\n  end if;\n  if p_values ? 'weekend_days' then\n    if jsonb_typeof(p_values -> 'weekend_days') <> 'array' then\n      raise exception 'weekend_days must be an array of ISO day numbers (1 = Monday ... 7 = Sunday).' using errcode = '22023';\n    end if;\n    -- Normalized: distinct and sorted. Range and count are enforced by the table CHECK.\n    v_weekend := array(select distinct d::smallint from jsonb_array_elements_text(p_values -> 'weekend_days') d order by 1);\n  end if;\n\n  if p_holiday_calendar_id is null then\n    if not admin.fn_has_interface_privilege_in_org(v_org, array['WFO_CFG_HOLIDAY'], 'CREATE') then\n      raise exception 'Not authorized to create holiday calendars.' using errcode = '42501';\n    end if;\n    v_country := (p_values ->> 'country_id')::bigint;\n    if v_country is not null then\n      select status into v_active from admin.country where country_id = v_country;\n      if not found then raise exception 'Country not found.' using errcode = 'P0002'; end if;\n      if v_active is not true then raise exception 'Country is not active.' using errcode = '23514'; end if;\n    end if;\n    insert into wfo.wfo_holiday_calendar (organization_id, country_id, weekend_days, is_active)\n    values (v_org, v_country, coalesce(v_weekend, '{6,7}'::smallint[]),\n            coalesce((p_values ->> 'is_active')::boolean, true))\n    returning holiday_calendar_id into v_id;\n    return v_id;\n  end if;\n\n  if not admin.fn_has_interface_privilege_in_org(v_org, array['WFO_CFG_HOLIDAY'], 'UPDATE') then\n    raise exception 'Not authorized to update holiday calendars.' using errcode = '42501';\n  end if;\n  select * into v_row from wfo.wfo_holiday_calendar where holiday_calendar_id = p_holiday_calendar_id and organization_id = v_org for update;\n  if not found then raise exception 'Holiday calendar not found.' using errcode = 'P0002'; end if;\n  if p_values ? 'country_id' and (p_values ->> 'country_id')::bigint is distinct from v_row.country_id then\n    raise exception 'A calendar''s country cannot be changed; create a new calendar.' using errcode = '23514';\n  end if;\n  update wfo.wfo_holiday_calendar set\n    weekend_days  = coalesce(v_weekend, weekend_days),\n    is_active     = case when p_values ? 'is_active' then (p_values ->> 'is_active')::boolean else is_active end\n  where holiday_calendar_id = v_row.holiday_calendar_id;\n  return v_row.holiday_calendar_id;\nexception\n  when unique_violation then\n    raise exception 'An active holiday calendar already exists for this country (or for the organization default).' using errcode = '23505';\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": "p_holiday_calendar_id uuid, p_values jsonb"
+    },
+    {
+      "md5": "ce05eb5bafac1d623b596dcf07742131",
+      "name": "fn_save_leave_policy",
+      "result": "uuid",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, admin, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_save_leave_policy(p_leave_policy_id uuid, p_values jsonb)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'admin', 'pg_temp'\nAS $function$\ndeclare\n  v_org     bigint;\n  v_row     wfo.wfo_leave_policy;\n  v_type    uuid;\n  v_country bigint;\n  v_emp     text;\n  v_from    date;\n  v_to      date;\n  v_active  boolean;\n  v_id      uuid;\nbegin\n  if admin.fn_session_must_change_password() then\n    raise exception 'You must change your temporary password before using this service.' using errcode = '42501', hint = 'must_change_password';\n  end if;\n  v_org := admin.fn_caller_organization_id();\n  if v_org is null then raise exception 'No active organization.' using errcode = '42501'; end if;\n  if p_values is null or jsonb_typeof(p_values) <> 'object' then\n    raise exception 'Leave policy values must be a JSON object.' using errcode = '22023';\n  end if;\n  if not admin.fn_has_interface_privilege_in_org(v_org, array['WFO_CFG_LEAVE_TYPE'],\n                                                  case when p_leave_policy_id is null then 'CREATE' else 'UPDATE' end) then\n    raise exception 'Not authorized to % leave policies.', case when p_leave_policy_id is null then 'create' else 'update' end using errcode = '42501';\n  end if;\n\n  if p_leave_policy_id is null then\n    v_type    := (p_values ->> 'leave_type_id')::uuid;\n    v_country := (p_values ->> 'country_id')::bigint;\n    v_emp     := nullif(btrim(p_values ->> 'employment_type'), '');\n    v_from    := (p_values ->> 'effective_from')::date;\n    v_to      := (p_values ->> 'effective_to')::date;\n    if v_type is null or v_from is null then\n      raise exception 'leave_type_id and effective_from are required.' using errcode = '22023';\n    end if;\n  else\n    select * into v_row from wfo.wfo_leave_policy where leave_policy_id = p_leave_policy_id and organization_id = v_org for update;\n    if not found then raise exception 'Leave policy not found.' using errcode = 'P0002'; end if;\n    if (p_values ? 'leave_type_id' and (p_values ->> 'leave_type_id')::uuid is distinct from v_row.leave_type_id)\n       or (p_values ? 'country_id' and (p_values ->> 'country_id')::bigint is distinct from v_row.country_id)\n       or (p_values ? 'employment_type' and nullif(btrim(p_values ->> 'employment_type'), '') is distinct from v_row.employment_type) then\n      raise exception 'A policy''s leave type, country and employment type cannot be changed; end-date it and create a new one.' using errcode = '23514';\n    end if;\n    v_type    := v_row.leave_type_id;\n    v_country := v_row.country_id;\n    v_emp     := v_row.employment_type;\n    v_from    := case when p_values ? 'effective_from' then (p_values ->> 'effective_from')::date else v_row.effective_from end;\n    v_to      := case when p_values ? 'effective_to' then (p_values ->> 'effective_to')::date else v_row.effective_to end;\n    if v_from is null then raise exception 'effective_from is required.' using errcode = '22023'; end if;\n  end if;\n\n  -- The leave type must belong to THIS organization. Locking it serializes every policy write for the\n  -- type, so two concurrent saves cannot both pass the overlap check below.\n  perform 1 from wfo.wfo_leave_type where leave_type_id = v_type and organization_id = v_org for update;\n  if not found then raise exception 'Leave type not found.' using errcode = 'P0002'; end if;\n\n  if v_country is not null then\n    select status into v_active from admin.country where country_id = v_country;\n    if not found then raise exception 'Country not found.' using errcode = 'P0002'; end if;\n    if p_leave_policy_id is null and v_active is not true then\n      raise exception 'Country is not active.' using errcode = '23514';\n    end if;\n  end if;\n  if v_to is not null and v_to < v_from then\n    raise exception 'effective_to cannot be before effective_from.' using errcode = '23514';\n  end if;\n\n  -- No two policies of the same scope may be in effect on the same day. NULL scope values compare as\n  -- equal here (IS NOT DISTINCT FROM): the organization default and \"all types\" are scopes of their own.\n  if exists (select 1 from wfo.wfo_leave_policy p\n             where p.organization_id = v_org and p.leave_type_id = v_type\n               and p.country_id is not distinct from v_country and p.employment_type is not distinct from v_emp\n               and p.leave_policy_id is distinct from p_leave_policy_id\n               and daterange(p.effective_from, p.effective_to, '[]') && daterange(v_from, v_to, '[]')) then\n    raise exception 'Another policy for this leave type, country and employment type is already in effect in that period.' using errcode = '23514';\n  end if;\n\n  if p_leave_policy_id is null then\n    insert into wfo.wfo_leave_policy (organization_id, leave_type_id, country_id, employment_type, effective_from, effective_to,\n                                      annual_entitlement, carry_forward_max, allow_negative, year_start_month)\n    values (v_org, v_type, v_country, v_emp, v_from, v_to,\n            (p_values ->> 'annual_entitlement')::numeric, coalesce((p_values ->> 'carry_forward_max')::numeric, 0),\n            coalesce((p_values ->> 'allow_negative')::boolean, false), coalesce((p_values ->> 'year_start_month')::smallint, 1))\n    returning leave_policy_id into v_id;\n    return v_id;\n  end if;\n\n  update wfo.wfo_leave_policy set\n    effective_from     = v_from,\n    effective_to       = v_to,\n    annual_entitlement = case when p_values ? 'annual_entitlement' then (p_values ->> 'annual_entitlement')::numeric else annual_entitlement end,\n    carry_forward_max  = case when p_values ? 'carry_forward_max' then (p_values ->> 'carry_forward_max')::numeric else carry_forward_max end,\n    allow_negative     = case when p_values ? 'allow_negative' then (p_values ->> 'allow_negative')::boolean else allow_negative end,\n    year_start_month   = case when p_values ? 'year_start_month' then (p_values ->> 'year_start_month')::smallint else year_start_month end\n  where leave_policy_id = v_row.leave_policy_id;\n  return v_row.leave_policy_id;\nexception\n  when unique_violation then\n    raise exception 'A policy for this leave type, country and employment type already starts on that date.' using errcode = '23505';\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": "p_leave_policy_id uuid, p_values jsonb"
+    },
+    {
+      "md5": "17209838ea82dab92f54a642a4043bb1",
+      "name": "fn_save_leave_type",
+      "result": "uuid",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, admin, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_save_leave_type(p_leave_type_id uuid, p_values jsonb)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'admin', 'pg_temp'\nAS $function$\ndeclare\n  v_org bigint;\n  v_row wfo.wfo_leave_type;\n  v_id  uuid;\nbegin\n  if admin.fn_session_must_change_password() then\n    raise exception 'You must change your temporary password before using this service.' using errcode = '42501', hint = 'must_change_password';\n  end if;\n  v_org := admin.fn_caller_organization_id();\n  if v_org is null then raise exception 'No active organization.' using errcode = '42501'; end if;\n  if p_values is null or jsonb_typeof(p_values) <> 'object' then\n    raise exception 'Leave type values must be a JSON object.' using errcode = '22023';\n  end if;\n\n  if p_leave_type_id is null then\n    if not admin.fn_has_interface_privilege_in_org(v_org, array['WFO_CFG_LEAVE_TYPE'], 'CREATE') then\n      raise exception 'Not authorized to create leave types.' using errcode = '42501';\n    end if;\n    insert into wfo.wfo_leave_type (organization_id, leave_type_code, leave_type_name, description, is_paid, is_active,\n                                    requires_attachment, min_notice_days, max_consecutive_days)\n    values (v_org, btrim(p_values ->> 'leave_type_code'), btrim(p_values ->> 'leave_type_name'), nullif(btrim(p_values ->> 'description'), ''),\n            coalesce((p_values ->> 'is_paid')::boolean, true), coalesce((p_values ->> 'is_active')::boolean, true),\n            coalesce((p_values ->> 'requires_attachment')::boolean, false), coalesce((p_values ->> 'min_notice_days')::integer, 0),\n            (p_values ->> 'max_consecutive_days')::integer)\n    returning leave_type_id into v_id;\n    return v_id;\n  end if;\n\n  if not admin.fn_has_interface_privilege_in_org(v_org, array['WFO_CFG_LEAVE_TYPE'], 'UPDATE') then\n    raise exception 'Not authorized to update leave types.' using errcode = '42501';\n  end if;\n  select * into v_row from wfo.wfo_leave_type where leave_type_id = p_leave_type_id and organization_id = v_org for update;\n  if not found then raise exception 'Leave type not found.' using errcode = 'P0002'; end if;\n  if p_values ? 'leave_type_code' and btrim(p_values ->> 'leave_type_code') is distinct from v_row.leave_type_code then\n    raise exception 'A leave type code cannot be changed after creation.' using errcode = '23514';\n  end if;\n  update wfo.wfo_leave_type set\n    leave_type_name      = case when p_values ? 'leave_type_name' then btrim(p_values ->> 'leave_type_name') else leave_type_name end,\n    description          = case when p_values ? 'description' then nullif(btrim(p_values ->> 'description'), '') else description end,\n    is_paid              = case when p_values ? 'is_paid' then (p_values ->> 'is_paid')::boolean else is_paid end,\n    is_active            = case when p_values ? 'is_active' then (p_values ->> 'is_active')::boolean else is_active end,\n    requires_attachment  = case when p_values ? 'requires_attachment' then (p_values ->> 'requires_attachment')::boolean else requires_attachment end,\n    min_notice_days      = case when p_values ? 'min_notice_days' then (p_values ->> 'min_notice_days')::integer else min_notice_days end,\n    max_consecutive_days = case when p_values ? 'max_consecutive_days' then (p_values ->> 'max_consecutive_days')::integer else max_consecutive_days end\n  where leave_type_id = v_row.leave_type_id;\n  return v_row.leave_type_id;\nexception\n  when unique_violation then\n    raise exception 'A leave type with this code already exists in the organization.' using errcode = '23505';\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": "p_leave_type_id uuid, p_values jsonb"
+    },
+    {
+      "md5": "a8b528fcb6f66f987a6e8f2cba683c95",
+      "name": "fn_submit_my_leave_request",
+      "result": "jsonb",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, admin, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_submit_my_leave_request(p_leave_type_id uuid, p_start_date date, p_end_date date, p_reason text, p_client_request_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'admin', 'pg_temp'\nAS $function$\ndeclare\n  v_org      bigint;\n  v_emp      uuid;\n  v_existing wfo.wfo_leave_request;\n  r          record;\n  v_id       uuid;\nbegin\n  if admin.fn_session_must_change_password() then\n    raise exception 'You must change your temporary password before using this service.' using errcode = '42501', hint = 'must_change_password';\n  end if;\n  v_org := admin.fn_caller_organization_id();\n  if v_org is null then raise exception 'No active organization.' using errcode = '42501'; end if;\n  if not admin.fn_has_interface_privilege_in_org(v_org, array['WFO_MY_LEAVE'], 'CREATE') then\n    raise exception 'Not authorized to request leave.' using errcode = '42501';\n  end if;\n  v_emp := wfo.fn_current_employee_id();\n  if v_emp is null then raise exception 'No employee record for the signed-in user in the active organization.' using errcode = 'P0002'; end if;\n  if p_client_request_id is null then raise exception 'client_request_id is required.' using errcode = '22023'; end if;\n  if p_reason is not null and char_length(p_reason) > 2000 then raise exception 'The reason is too long (2000 characters at most).' using errcode = '23514'; end if;\n\n  -- Serialize this employee's leave writes: overlap and balance checks below cannot race.\n  perform pg_advisory_xact_lock(hashtextextended('wfo.leave:' || v_emp::text, 0));\n\n  -- Idempotent replay: the same client_request_id returns the original request.\n  select * into v_existing from wfo.wfo_leave_request where organization_id = v_org and client_request_id = p_client_request_id;\n  if found then\n    if v_existing.employee_id <> v_emp then\n      raise exception 'This client_request_id is already used by another request.' using errcode = '23505';\n    end if;\n    return jsonb_build_object('leave_request_id', v_existing.leave_request_id, 'status', v_existing.status, 'days', v_existing.days,\n                              'leave_year', v_existing.leave_year, 'revision_number', v_existing.revision_number, 'replayed', true);\n  end if;\n\n  select * into r from wfo.fn_leave_resolve_request(v_org, v_emp, p_leave_type_id, p_start_date, p_end_date, null, true);\n\n  if exists (select 1 from wfo.wfo_leave_request q where q.organization_id = v_org and q.employee_id = v_emp\n             and q.status in ('pending', 'approved') and q.start_date <= p_end_date and q.end_date >= p_start_date) then\n    raise exception 'You already have pending or approved leave overlapping % to %.', p_start_date, p_end_date using errcode = '23514';\n  end if;\n  if not r.o_allow_negative and r.o_available < r.o_working_days then\n    raise exception 'Insufficient leave balance: % day(s) available, % requested.', r.o_available, r.o_working_days using errcode = '23514';\n  end if;\n\n  -- Up-front annual entitlement, written once per employee, type and leave year (unique index).\n  insert into wfo.wfo_leave_ledger (organization_id, employee_id, leave_type_id, leave_year, entry_type, amount, leave_policy_id, reason)\n  select v_org, v_emp, p_leave_type_id, r.o_leave_year, 'ENTITLEMENT', p.annual_entitlement, p.leave_policy_id, 'Annual entitlement from leave policy'\n  from wfo.wfo_leave_policy p\n  where p.leave_policy_id = r.o_leave_policy_id and p.annual_entitlement > 0\n  on conflict do nothing;\n\n  insert into wfo.wfo_leave_request (organization_id, employee_id, leave_type, leave_type_id, leave_policy_id, holiday_calendar_id,\n                                     leave_year, start_date, end_date, days, reason, status, client_request_id)\n  values (v_org, v_emp, r.o_leave_type_code, p_leave_type_id, r.o_leave_policy_id, r.o_holiday_calendar_id,\n          r.o_leave_year, p_start_date, p_end_date, r.o_working_days, nullif(btrim(p_reason), ''), 'pending', p_client_request_id)\n  returning leave_request_id into v_id;\n\n  return jsonb_build_object('leave_request_id', v_id, 'status', 'pending', 'days', r.o_working_days, 'leave_year', r.o_leave_year,\n                            'revision_number', 1, 'replayed', false);\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": "p_leave_type_id uuid, p_start_date date, p_end_date date, p_reason text, p_client_request_id uuid"
+    },
+    {
+      "md5": "a464d3136139007a215c021b65a4d1c2",
+      "name": "fn_wfo_leave_append_only",
+      "result": "trigger",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_leave_append_only()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'pg_temp'\nAS $function$\nbegin\n  if tg_op = 'INSERT' then\n    -- Server-stamped, never client-supplied: the ledger's created_at/created_by, the history's occurred_at.\n    if tg_table_name = 'wfo_leave_ledger' then\n      new.created_at := now();\n      new.created_by := auth.uid();\n    else\n      new.occurred_at := now();\n    end if;\n    return new;\n  end if;\n  if tg_op = 'DELETE' and pg_trigger_depth() > 1 then return old; end if;\n  raise exception '% is append-only.', tg_table_name using errcode = '55000';\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": ""
+    },
+    {
+      "md5": "09c961665260861a803c496db2c81ecf",
+      "name": "fn_wfo_leave_config_guard",
+      "result": "trigger",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_leave_config_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'pg_temp'\nAS $function$\ndeclare\n  v_col text;\nbegin\n  if tg_op = 'INSERT' then\n    new.created_at := now();\n    new.created_by := auth.uid();\n  else\n    if new.organization_id is distinct from old.organization_id then\n      raise exception 'Organization ownership of leave configuration cannot be changed.' using errcode = '42501';\n    end if;\n    foreach v_col in array tg_argv loop\n      if (to_jsonb(new) -> v_col) is distinct from (to_jsonb(old) -> v_col) then\n        raise exception '% cannot be changed after creation.', v_col using errcode = '23514';\n      end if;\n    end loop;\n    new.created_at := old.created_at;\n    new.created_by := old.created_by;\n  end if;\n  new.updated_at := now();\n  new.updated_by := auth.uid();\n  return new;\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": ""
+    },
+    {
+      "md5": "e972d906aa3d9abcb557095ab0025231",
+      "name": "fn_wfo_leave_request_guard",
+      "result": "trigger",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_leave_request_guard()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'pg_temp'\nAS $function$\nbegin\n  if tg_op = 'INSERT' then\n    if new.status is distinct from 'pending' then\n      raise exception 'A leave request is created as pending.' using errcode = '23514';\n    end if;\n    new.revision_number := 1;\n    new.submitted_at := now();\n    return new;\n  end if;\n  if old.status in ('rejected', 'cancelled') then\n    raise exception 'A % leave request is final.', old.status using errcode = '55000';\n  end if;\n  if (new.organization_id, new.employee_id, new.leave_type, new.leave_type_id, new.leave_policy_id, new.holiday_calendar_id,\n      new.leave_year, new.start_date, new.end_date, new.days, new.reason, new.client_request_id, new.created_by_auth_user_id,\n      new.submitted_at, new.created_at)\n     is distinct from\n     (old.organization_id, old.employee_id, old.leave_type, old.leave_type_id, old.leave_policy_id, old.holiday_calendar_id,\n      old.leave_year, old.start_date, old.end_date, old.days, old.reason, old.client_request_id, old.created_by_auth_user_id,\n      old.submitted_at, old.created_at) then\n    raise exception 'A submitted leave request cannot be edited; cancel it and submit a new one.' using errcode = '23514';\n  end if;\n  if new.status is not distinct from old.status then\n    raise exception 'Only a status transition may change a leave request.' using errcode = '23514';\n  end if;\n  if not ((old.status = 'pending' and new.status in ('approved', 'rejected', 'cancelled'))\n          or (old.status = 'approved' and new.status = 'cancelled')) then\n    raise exception 'Invalid leave request transition % -> %.', old.status, new.status using errcode = '55000';\n  end if;\n  if new.revision_number is distinct from old.revision_number + 1 then\n    raise exception 'revision_number must advance by exactly one on a status change.' using errcode = '23514';\n  end if;\n  return new;\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": ""
+    },
+    {
+      "md5": "a53d663c19ca50bfe60f58897705390c",
+      "name": "fn_wfo_leave_request_record_history",
+      "result": "trigger",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, pg_temp"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_leave_request_record_history()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'pg_temp'\nAS $function$\nbegin\n  insert into wfo.wfo_leave_request_history (organization_id, leave_request_id, employee_id, event_type, from_status, to_status,\n                                             revision_number, reason, actor_auth_user_id, actor_employee_id)\n  values (new.organization_id, new.leave_request_id, new.employee_id,\n          case when tg_op = 'INSERT' then 'SUBMITTED' else upper(new.status) end,\n          case when tg_op = 'UPDATE' then old.status end, new.status, new.revision_number,\n          case new.status when 'cancelled' then new.cancellation_reason when 'pending' then null else new.decision_note end,\n          auth.uid(), wfo.fn_current_employee_id());\n  return null;\nend $function$\n",
+      "security_definer": true,
+      "identity_arguments": ""
+    },
+    {
+      "md5": "b0dde9ae3f414befb4bdebf08269d35d",
+      "name": "fn_wfo_team_leave_calendar",
+      "result": "TABLE(leave_request_id uuid, employee_id uuid, employee_name text, leave_type text, start_date date, end_date date, days numeric, status text)",
+      "schema": "wfo",
+      "settings": [
+        "search_path=pg_catalog, wfo, admin"
+      ],
+      "definition": "CREATE OR REPLACE FUNCTION wfo.fn_wfo_team_leave_calendar(p_start date, p_end date)\n RETURNS TABLE(leave_request_id uuid, employee_id uuid, employee_name text, leave_type text, start_date date, end_date date, days numeric, status text)\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO 'pg_catalog', 'wfo', 'admin'\nAS $function$\ndeclare v_org bigint; v_manager uuid;\nbegin\n  if admin.fn_session_must_change_password() then raise exception using errcode='42501', message='Password change required.'; end if;\n  if p_start is null or p_end is null or p_end < p_start or p_end > p_start + 62 then raise exception using errcode='22023', message='Choose a valid calendar range of 63 days or fewer.'; end if;\n  v_org := admin.fn_caller_organization_id();\n  if v_org is null or not admin.fn_has_interface_privilege_in_org(v_org,array['WFO_TEAM_LEAVE'],'READ') then raise exception using errcode='42501', message='Team leave access denied.'; end if;\n  select e.employee_id into v_manager from wfo.wfo_employee e where e.organization_id=v_org and e.auth_user_id=auth.uid() and e.employment_status in ('active','on_leave','on_notice') limit 1;\n  if v_manager is null then return; end if;\n  return query select l.leave_request_id,l.employee_id,concat_ws(' ',coalesce(nullif(e.preferred_name,''),e.first_name),e.last_name),l.leave_type,l.start_date,l.end_date,l.days,l.status from wfo.wfo_leave_request l join wfo.wfo_employee e on e.employee_id=l.employee_id and e.organization_id=l.organization_id where l.organization_id=v_org and e.manager_employee_id=v_manager and l.end_date>=p_start and l.start_date<=p_end and l.status in ('pending','approved') order by l.start_date,e.first_name,e.last_name;\nend;\n$function$\n",
+      "security_definer": true,
+      "identity_arguments": "p_start date, p_end date"
+    }
+  ],
+  "install_rows": [
+    {
+      "prior_shape": "e70f983360bcbed9df163f030d5d0b3a",
+      "installed_at": "2026-10-06T20:29:16.140545+00:00",
+      "prior_grants": [
+        {
+          "grantee": "authenticated",
+          "privilege": "DELETE"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "INSERT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "SELECT"
+        },
+        {
+          "grantee": "authenticated",
+          "privilege": "UPDATE"
+        }
+      ],
+      "created_guards": [],
+      "prior_policies": [
+        {
+          "cmd": "DELETE",
+          "name": "wfo_leave_request_delete",
+          "check": null,
+          "roles": [
+            "authenticated"
+          ],
+          "using": "admin.fn_has_interface_privilege_in_org(organization_id, ARRAY['WFO_LEAVE'::text], 'DELETE'::text)",
+          "permissive": "PERMISSIVE"
+        },
+        {
+          "cmd": "INSERT",
+          "name": "wfo_leave_request_insert",
+          "check": "admin.fn_has_interface_privilege_in_org(organization_id, ARRAY['WFO_LEAVE'::text], 'CREATE'::text)",
+          "roles": [
+            "authenticated"
+          ],
+          "using": null,
+          "permissive": "PERMISSIVE"
+        },
+        {
+          "cmd": "SELECT",
+          "name": "wfo_leave_request_select",
+          "check": null,
+          "roles": [
+            "authenticated"
+          ],
+          "using": "admin.fn_has_interface_privilege_in_org(organization_id, ARRAY['WFO_LEAVE'::text], 'READ'::text)",
+          "permissive": "PERMISSIVE"
+        },
+        {
+          "cmd": "UPDATE",
+          "name": "wfo_leave_request_update",
+          "check": "admin.fn_has_interface_privilege_in_org(organization_id, ARRAY['WFO_LEAVE'::text], 'UPDATE'::text)",
+          "roles": [
+            "authenticated"
+          ],
+          "using": "admin.fn_has_interface_privilege_in_org(organization_id, ARRAY['WFO_LEAVE'::text], 'UPDATE'::text)",
+          "permissive": "PERMISSIVE"
+        }
+      ]
+    }
+  ]
+}

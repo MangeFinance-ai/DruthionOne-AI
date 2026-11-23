@@ -1,0 +1,8 @@
+schema_name,function_name,function_definition
+admin,fn_caller_user_id,"CREATE OR REPLACE FUNCTION admin.fn_caller_user_id()
+ RETURNS bigint
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'admin', 'pg_temp'
+AS $function$ SELECT NULL::bigint; $function$
+"

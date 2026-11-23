@@ -1,0 +1,51 @@
+# Cloud Run service spec for the Druthion One backend (the documented API and the AI routes).
+# Applied with:
+#   gcloud run services replace backend/deploy/service.yaml --region us-central1 --project druthionone-508521
+# Replace every *_PLACEHOLDER first. The edge layer in front of it: deploy/edge/edge.sh.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: druthion-backend
+  labels:
+    cloud.googleapis.com/location: us-central1
+  annotations:
+    # ⚠️ ONLY THROUGH THE EDGE. The load balancer, with its Cloud Armor policy, is the one
+    #    way in; the run.app address refuses the internet. It is set here as well as by
+    #    deploy/edge/edge.sh because `services replace` resets anything the spec leaves out,
+    #    and a deploy without this line would silently reopen the bypass.
+    run.googleapis.com/ingress: internal-and-cloud-load-balancing
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/maxScale: '10'
+    spec:
+      containerConcurrency: 80
+      # Reading a scanned document can take a while; the AI routes need more than the default.
+      timeoutSeconds: 120
+      containers:
+        - image: IMAGE_PLACEHOLDER
+          ports:
+            - containerPort: 8080
+          env:
+            - name: AI_ENV
+              value: production
+            - name: AI_ALLOWED_ORIGINS
+              value: APP_ORIGIN_PLACEHOLDER
+            - name: SUPABASE_URL
+              value: SUPABASE_URL_PLACEHOLDER
+            # The project's PUBLIC key (anon / publishable). Never the service-role key.
+            - name: SUPABASE_ANON_KEY
+              value: SUPABASE_ANON_KEY_PLACEHOLDER
+            - name: ANTHROPIC_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ANTHROPIC_SECRET_NAME_PLACEHOLDER
+                  key: latest
+          resources:
+            limits:
+              cpu: '1'
+              memory: 512Mi
+  traffic:
+    - percent: 100
+      latestRevision: true

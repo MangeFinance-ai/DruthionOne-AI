@@ -1,0 +1,22 @@
+-- Rollback for 20260924100000_record_login_event_canonical.sql
+--
+-- ⚠️ THIS FILE DELIBERATELY CHANGES NOTHING, AND THAT IS THE HONEST ROLLBACK.
+--
+--    The migration it reverses introduced no object, no column, no grant and no
+--    behaviour. It re-stated a function definition that
+--    20260916160000_dts_core_mfin_identity_and_views.sql had already installed,
+--    so on any database where both have run, "undoing" it would restore a state
+--    identical to the one it left.
+--
+--    The one thing it must NOT do is install the OTHER body -- the
+--    20260916140000 version that does not stamp app_user.last_login_at. That is
+--    the regression the forward migration exists to prevent, and a rollback that
+--    reintroduced it on purpose would be a defect wearing a helpful name. To
+--    genuinely remove the last_login_at stamping, roll back
+--    20260916160000 instead: its own rollback restores the earlier bodies and
+--    then drops the column, in that order, leaving the database consistent.
+--
+--    To confirm what a database currently holds, run
+--    supabase/probes/record_login_event_canonical_verify.sql -- it is read-only.
+
+\echo 'No action. See the comment above: 20260924100000 re-stated an existing definition and has nothing to undo.'
