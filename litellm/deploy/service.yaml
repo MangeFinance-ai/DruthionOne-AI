@@ -1,0 +1,41 @@
+# Cloud Run service spec for the LiteLLM gateway. Applied with:
+#   gcloud run services replace litellm/deploy/service.yaml --region us-central1 --project druthionone-508521
+# Replace every *_PLACEHOLDER first.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: druthion-litellm
+  labels:
+    cloud.googleapis.com/location: us-central1
+  annotations:
+    # ⚠️ INTERNAL ONLY. Only Druthion services (the backend) call the gateway; the internet never does.
+    #    The master key is an admin credential, so the gateway is not given a public address.
+    run.googleapis.com/ingress: internal
+spec:
+  template:
+    metadata:
+      annotations:
+        # Keep one instance warm; LiteLLM's start-up is slow and it holds in-memory rate-limit state.
+        autoscaling.knative.dev/minScale: '1'
+        autoscaling.knative.dev/maxScale: '5'
+    spec:
+      containerConcurrency: 80
+      timeoutSeconds: 120
+      containers:
+        - image: IMAGE_PLACEHOLDER
+          ports:
+            - containerPort: 4000
+          env:
+            - name: LITELLM_MASTER_KEY
+              valueFrom: {secretKeyRef: {name: LITELLM_MASTER_KEY_SECRET_PLACEHOLDER, key: latest}}
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: LITELLM_DATABASE_URL_SECRET_PLACEHOLDER, key: latest}}
+            - name: ANTHROPIC_API_KEY
+              valueFrom: {secretKeyRef: {name: ANTHROPIC_SECRET_NAME_PLACEHOLDER, key: latest}}
+          resources:
+            limits:
+              cpu: '1'
+              memory: 1Gi
+  traffic:
+    - percent: 100
+      latestRevision: true

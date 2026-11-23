@@ -1,0 +1,39 @@
+# LiteLLM proxy config for Druthion One: one OpenAI-compatible gateway in front of every LLM provider.
+# Callers use the *model_name* on the left (a stable alias); which provider/model answers is decided here,
+# so a model change is a config change, not a code change.
+#
+# Secrets are never written in this file: `os.environ/NAME` makes LiteLLM read the environment at start-up.
+
+model_list:
+  # --- Anthropic (the provider the backend uses today) ---
+  - model_name: druthion-smart          # hardest tasks: document reading, report proposals
+    litellm_params:
+      model: anthropic/claude-opus-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: druthion-balanced       # default for chat and agents
+    litellm_params:
+      model: anthropic/claude-sonnet-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: druthion-fast           # classification, routing, short answers
+    litellm_params:
+      model: anthropic/claude-haiku-5-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+
+  # --- Optional second provider: uncomment, set OPENAI_API_KEY, and add it to a fallback below ---
+  # - model_name: druthion-balanced-alt
+  #   litellm_params:
+  #     model: openai/gpt-4o
+  #     api_key: os.environ/OPENAI_API_KEY
+
+litellm_settings:
+  drop_params: true          # silently drop parameters a given provider does not support
+  num_retries: 2
+  request_timeout: 120       # matches the backend's 120 s Cloud Run timeout
+  # If the smart model is unavailable, degrade rather than fail the request.
+  fallbacks:
+    - druthion-smart: [druthion-balanced]
+
+general_settings:
+  # Virtual keys, per-key budgets and spend tracking all need a database.
+  master_key: os.environ/LITELLM_MASTER_KEY       # admin key; callers get virtual keys minted from it
+  database_url: os.environ/DATABASE_URL
