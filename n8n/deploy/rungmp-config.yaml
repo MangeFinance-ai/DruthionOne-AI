@@ -1,0 +1,11 @@
+# Scrape config for the Cloud Run Managed Prometheus sidecar (mounted at /etc/rungmp/config.yaml).
+# Terraform stores this in Secret Manager (secrets.tf); edit here and re-apply.
+apiVersion: monitoring.googleapis.com/v1beta
+kind: RunMonitoring
+metadata:
+  name: n8n
+spec:
+  endpoints:
+    - port: 5678
+      path: /metrics
+      interval: 30s

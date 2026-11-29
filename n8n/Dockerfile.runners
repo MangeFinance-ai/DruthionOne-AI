@@ -1,0 +1,18 @@
+# n8n task runners (Code node sandbox), deployed as a sidecar next to the n8n container.
+#   docker build -t druthion-n8n-runners -f n8n/Dockerfile.runners n8n/
+#
+# ⚠️ N8N_VERSION must equal the one in n8n/Dockerfile.
+# Why a separate container: Code-node JavaScript/Python runs here, without n8n's environment
+# (no encryption key, no DB password); the launcher only passes an allow-list of variables through.
+ARG N8N_VERSION=2.49.8
+FROM n8nio/runners:${N8N_VERSION}
+
+# n8n and this container share localhost (Cloud Run sidecar / compose network_mode: service:n8n).
+ENV N8N_RUNNERS_TASK_BROKER_URI=http://127.0.0.1:5679 \
+    N8N_RUNNERS_LAUNCHER_LOG_LEVEL=info \
+    N8N_RUNNERS_AUTO_SHUTDOWN_TIMEOUT=15 \
+    N8N_RUNNERS_MAX_CONCURRENCY=5 \
+    N8N_RUNNERS_TASK_TIMEOUT=300 \
+    GENERIC_TIMEZONE=UTC
+# N8N_RUNNERS_AUTH_TOKEN is injected at runtime (Secret Manager / .env). Base image runs as `runner`.
+USER runner

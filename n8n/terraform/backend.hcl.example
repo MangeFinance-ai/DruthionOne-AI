@@ -1,0 +1,5 @@
+# Copy to backend.hcl (git-ignored). Create the bucket once, with versioning and uniform access:
+#   gcloud storage buckets create gs://BUCKET --location=us-central1 --uniform-bucket-level-access \
+#     --public-access-prevention && gcloud storage buckets update gs://BUCKET --versioning
+bucket = "druthionone-tfstate"
+prefix = "n8n"

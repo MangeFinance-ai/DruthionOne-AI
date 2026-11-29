@@ -1,0 +1,7 @@
+# Only the Dockerfiles are needed by Cloud Build. Never upload local secrets or Terraform state.
+.env
+.env.*
+terraform/
+deploy/
+README.md
+docker-compose.yml

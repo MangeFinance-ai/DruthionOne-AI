@@ -1,0 +1,17 @@
+# Builds both images and pushes them to Artifact Registry (scanned for vulnerabilities on push).
+#   gcloud builds submit n8n --config n8n/deploy/cloudbuild.yaml \
+#     --substitutions=_REGISTRY=us-central1-docker.pkg.dev/PROJECT/druthion-n8n,_TAG=<git sha>
+# n8n/.gcloudignore keeps .env and Terraform files out of the upload.
+steps:
+  - id: n8n
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_REGISTRY}/n8n:${_TAG}", "-f", "Dockerfile", "."]
+  - id: runners
+    name: gcr.io/cloud-builders/docker
+    waitFor: ["-"]
+    args: ["build", "-t", "${_REGISTRY}/n8n-runners:${_TAG}", "-f", "Dockerfile.runners", "."]
+images:
+  - ${_REGISTRY}/n8n:${_TAG}
+  - ${_REGISTRY}/n8n-runners:${_TAG}
+options:
+  logging: CLOUD_LOGGING_ONLY
